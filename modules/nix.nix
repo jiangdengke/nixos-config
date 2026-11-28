@@ -7,6 +7,7 @@
       "nix-command"
       "flakes"
     ];
+    auto-optimise-store = true;
     substituters = [
       "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
       "https://cache.nixos.org/"
@@ -21,13 +22,4 @@
   };
 
   nixpkgs.config.allowUnfree = true;
-
-  # 兼容仍引用 libsForQt5.fcitx5-with-addons 的旧代码，指向 Qt6 版本
-  nixpkgs.overlays = [
-    (final: prev: {
-      libsForQt5 = (prev.libsForQt5 or { }) // {
-        fcitx5-with-addons = prev.qt6Packages.fcitx5-with-addons;
-      };
-    })
-  ];
 }

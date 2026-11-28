@@ -6,9 +6,6 @@
     # 基础工具
     wget # 命令行下载工具
     git # Git 版本控制工具
-    wl-clipboard
-    niri
-    waybar
 
     pamixer
     alsa-utils
@@ -22,7 +19,7 @@
 
     # 格式化工具
     stylua # Lua 代码格式化工具
-    nixfmt-rfc-style # Nix 语言的官方格式化器，自动格式化 Nix 配置文件
+    nixfmt # Nix 官方格式化器（与 flake.nix formatter 保持一致）
     prettier # JavaScript、CSS、HTML、JSON、YAML 和 Markdown 格式化工具
     taplo # TOML 文件格式化工具
   ];

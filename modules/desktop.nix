@@ -19,6 +19,18 @@
     };
   };
 
+  # 音频服务（PipeWire + WirePlumber + PulseAudio 兼容层）
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+  };
+
+  # Home Manager 启用 swaylock 时需系统层注册 PAM，否则锁屏后无法解锁。
+  security.pam.services.swaylock = { };
+
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
 
@@ -29,11 +41,5 @@
   programs.localsend = {
     enable = true;
     openFirewall = true;
-  };
-
-  environment.variables = {
-    EDITOR = "nvim";
-    XCURSOR_THEME = "Bibata-Modern-Ice";
-    XCURSOR_SIZE = "24";
   };
 }

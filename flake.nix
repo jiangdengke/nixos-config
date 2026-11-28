@@ -10,8 +10,21 @@
 
   outputs =
     { nixpkgs, home-manager, ... }:
+    let
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
+    in
     {
-      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt;
+      formatter.${system} = pkgs.nixfmt;
+
+      devShells.${system}.default = pkgs.mkShell {
+        packages = with pkgs; [
+          nixfmt
+          nil
+          statix
+          deadnix
+        ];
+      };
 
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         # 平台由主机的 hardware-configuration.nix 决定。

@@ -9,12 +9,12 @@
     extraPackages = with pkgs; [
       egl-wayland
       nvidia-vaapi-driver
-      libva-vdpau-driver
     ];
   };
 
   hardware.nvidia = {
     modesetting.enable = true;
+    powerManagement.enable = true;
     open = true;
     nvidiaSettings = true;
     package = config.boot.kernelPackages.nvidiaPackages.latest;

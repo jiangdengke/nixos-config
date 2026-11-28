@@ -16,13 +16,41 @@ in
 
   networking.hostName = "nixos";
 
+  # 与 hardware-configuration.nix 的 subvol 列表合并，确保重启后启用 Btrfs 透明压缩。
+  fileSystems."/".options = [
+    "compress=zstd"
+    "noatime"
+  ];
+  fileSystems."/home".options = [
+    "compress=zstd"
+    "noatime"
+  ];
+  fileSystems."/nix".options = [
+    "compress=zstd"
+    "noatime"
+  ];
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "monthly";
+    fileSystems = [ "/" ];
+  };
+
   users.users.${username} = {
     isNormalUser = true;
     shell = pkgs.zsh;
-    extraGroups = [ "wheel" ];
+    extraGroups = [
+      "wheel"
+      "docker"
+    ];
     # 密码由安装时的 passwd 设置，不写入仓库。
   };
   home-manager.users.${username} = ../../home;
+
+  # 按需通过 systemd socket 激活 Docker，匹配用户环境中的 docker-compose。
+  virtualisation.docker = {
+    enable = true;
+    enableOnBoot = false;
+  };
 
   # 只自动登录 TTY1；桌面由用户手动执行 niri-session 启动。
   services.getty.autologinUser = username;
