@@ -26,6 +26,8 @@ return {
 			yaml = { "prettier" },
 			markdown = { "prettier" },
 			python = { "ruff_format" },
+			sh = { "shfmt" },
+			bash = { "shfmt" },
 			nix = { "nixfmt" },
 		},
 
@@ -41,6 +43,9 @@ return {
 			-- 使用系统安装的二进制文件
 			stylua = {
 				command = "stylua",
+			},
+			shfmt = {
+				command = "shfmt",
 			},
 			nixfmt = {
 				command = "nixfmt",

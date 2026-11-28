@@ -10,7 +10,7 @@
     extraConfig = {
       modi = "drun,run,window,ssh";
       show-icons = true;         # 显示应用图标
-      icon-theme = "Papirus";    # 使用 Papirus 图标主题
+      icon-theme = "Papirus-Dark"; # 与 GTK 深色图标主题保持一致
       display-drun = "󰀻";        # 应用启动器的标签图标
       drun-display-format = "{name}";
       sidebar-mode = true;
