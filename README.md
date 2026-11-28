@@ -5,25 +5,26 @@
 ## 配置结构
 
 ```text
-flake.nix                       # 输入、格式化器和主机输出
+flake.nix                       # 输入、格式化器、devShell 和主机输出
 hosts/nixos/
-  default.nix                   # 本机硬件模块、账户、Home Manager 用户绑定
+  default.nix                   # 本机硬件模块、Btrfs 选项、按需 Docker、账户与 HM 绑定
   hardware-configuration.nix    # 当前机器生成的磁盘与平台配置
 modules/
   default.nix                   # 通用系统模块入口
   home-manager.nix              # Home Manager 通用集成设置
   users.nix                     # 系统级 Shell 设置
-  desktop.nix                   # Portal、蓝牙和输入设备
-  nix.nix                       # Flakes、缓存、GC 和兼容 overlay
+  desktop.nix                   # PipeWire 音频、swaylock PAM、Portal、蓝牙、输入与 LocalSend
+  nix.nix                       # Flakes、缓存、存储自动去重与每周 GC
   boot.nix / power.nix           # 引导与电源管理
   dae/default.nix               # 可选 DAE 服务，读取运行时私有配置
 home/
   default.nix                   # 通用环境、PATH 和模块入口
+  theme.nix                     # Catppuccin Mocha Teal 统一配色入口（catppuccin/nix）
   desktop.nix                   # 图形应用与桌面组件入口
   dev/                          # Go、Python、PHP
-  programs/                     # 通用工具与 Git
+  programs/                     # 通用工具、剪贴板脚本与 Git/Delta
   nvim/ / zsh/ / yazi/           # 编辑器、Shell 和文件管理器
-  waybar/                       # 状态栏配置与独立脚本
+  waybar/                       # 状态栏配置与样式
 ```
 
 `flake.nix` 负责装配；主机配置决定账户、GPU 和 DAE 服务；`modules/` 提供通用系统设置；`home/` 管理用户环境。用户名只在主机配置中定义，Home Manager 从系统账户继承用户名与主目录。
@@ -167,9 +168,9 @@ reboot
 niri-session
 ```
 
-当前没有配置自动启动 Niri。Waybar、Polkit 随图形会话的 systemd 用户服务启动。XWayland Satellite 由 Niri 25.08 按需启动，不再额外运行用户服务。
+当前没有配置自动启动 Niri。Waybar、Polkit、Fcitx5（Wayland 原生前端）、cliphist 与 swaybg-random 均随图形会话的 systemd 用户服务启动（swaybg-random 仅在 `~/Pictures/Wallpapers` 存在时运行）。XWayland Satellite 由 Niri 25.08 按需启动，不再额外运行用户服务。
 
-Zim 框架由锁定的 nixpkgs 提供，模块版本与哈希记录在 `home/zsh/zim-sources.json`。首次登录只在用户缓存目录生成初始化文件，无需克隆 `~/zimfw`，也不在 Shell 启动时下载模块。
+Zim 框架由锁定的 nixpkgs 提供，模块版本与哈希记录在 `home/zsh/zim-sources.json`。首次登录只在用户缓存目录生成初始化文件，无需克隆 `~/zimfw`，也不在 Shell 启动时下载模块。Zsh 已集成 `zoxide`、`fzf`（`Ctrl+R` / `Ctrl+T` / `Alt+C`）与 Yazi 的 `y` 目录同步包装函数。
 
 ## 从旧配置迁移 Neovim
 
@@ -190,15 +191,17 @@ if [ -d "$config_root/nvim" ] && [ ! -L "$config_root/nvim" ]; then
 fi
 ```
 
-此后修改仓库的 `home/nvim/nvim/` 并重新构建。Lazy 的可写锁文件位于 `$XDG_STATE_HOME/nvim/lazy-lock.json`（默认 `~/.local/state/nvim/lazy-lock.json`），不会被切换覆盖。语言服务器由 Nix 提供，通过 Neovim 0.11 内置 LSP 启用，不再通过 Mason 重复安装。
+此后修改仓库的 `home/nvim/nvim/` 并重新构建。Lazy 的可写锁文件位于 `$XDG_STATE_HOME/nvim/lazy-lock.json`（默认 `~/.local/state/nvim/lazy-lock.json`），不会被切换覆盖。语言服务器由 Nix 提供，通过 Neovim 0.11 内置 LSP 启用，不再通过 Mason 重复安装；`K` 保留 5 行快速上移，LSP Hover 绑定在 `gh`。配色使用 `catppuccin/nvim`（Mocha），首次切换后在 Neovim 中执行 `:Lazy sync` 拉取主题插件。
 
-## 桌面软件源覆盖
+## 主题、系统服务与桌面软件源覆盖
+
+全桌面通过 `catppuccin/nix`（`home/theme.nix`）统一为 **Catppuccin Mocha Teal**，并同步了 Niri、Waybar、Rofi、SwayNC 与 Neovim 配色。首次引入或升级输入后，需先执行 `nix flake update` 更新 `flake.lock`。
+
+系统模块已启用 PipeWire（ALSA / PulseAudio 兼容 / WirePlumber）、RTKit、`swaylock` PAM 认证与 UDisks2；LocalSend 由系统模块管理并开放 TCP/UDP 53317。主机配置已为 Btrfs 挂载叠加 `compress=zstd,noatime` 与按月 `autoScrub`，并启用按需 socket 激活的 Docker（`enableOnBoot = false`）。
 
 QQ 和 Chrome 当前暂停安装：`home/apps.nix` 的两个安装项及 `modules/default.nix` 的源覆盖模块导入均已注释，构建不再包含这两个应用。
 
 `modules/desktop-packages.nix` 保留了两个应用的固定版本、下载源及 SHA-256，但当前不启用。后续恢复时，需要同时取消安装项和模块导入的注释，并完成下载、哈希校验及打包验证。升级 nixpkgs 后，应核对并移除已不需要的覆盖。
-
-LocalSend 由系统模块管理，并开放 TCP/UDP 53317；UDisks2 为用户的 udiskie 服务提供自动挂载后端。
 
 ## 日常检查与更新
 
@@ -219,9 +222,9 @@ sudo nixos-rebuild test --flake '.#nixos'
 sudo nixos-rebuild switch --flake '.#nixos'
 ```
 
-Home Manager 随 NixOS 一起部署，不单独执行 `home-manager switch`。Zsh 的 `update` 和 `hmupdate` 都在仓库根目录调用 `nixos-rebuild --flake .`，按本机主机名选择输出。`nixconf` 编辑仓库根目录的 `flake.nix`。
+Home Manager 随 NixOS 一起部署，不单独执行 `home-manager switch`。Zsh 的 `update` 和 `hmupdate` 都在仓库根目录调用 `nixos-rebuild --flake .`，按本机主机名选择输出；`nixconf` 编辑仓库根目录的 `flake.nix`，`zshrc` 编辑本机可写的 `~/.config/zsh/local.zsh`。
 
-格式化 Nix 文件可以执行 `nix fmt <文件路径>`。
+格式化 Nix 文件可以执行 `nix fmt <文件路径>`；运行 `nix develop` 可进入包含 `nixfmt`、`nil`、`statix` 与 `deadnix` 的检查环境。
 
 参考资料：
 
