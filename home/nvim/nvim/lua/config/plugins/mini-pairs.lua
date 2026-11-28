@@ -23,8 +23,8 @@ return {
 			["}"] = { action = "close", pair = "{}", neigh_pattern = "[^\\]." },
 			['"'] = { action = "closeopen", pair = '""', neigh_pattern = "[^\\].", register = { cr = false } },
 			["'"] = { action = "closeopen", pair = "''", neigh_pattern = "[^%a\\].", register = { cr = false } },
-            -- 设置` 不生效
-			["`"] = { action = "closeopen", pair = "`", neigh_pattern = "[\\^]." }, 
+			-- 禁用反引号自动配对（官方写法为 false）
+			["`"] = false,
             
 		},
 	},

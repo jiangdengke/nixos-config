@@ -92,21 +92,16 @@ vim.o.updatetime = 100
 vim.cmd([[au BufReadPost * if line("'\"") > 1 && line("'\"") <= line("$") | exe "normal! g'\"" | endif]])
 
 -- ==================== 输入法自动切换 ====================
--- Fcitx5 输入法自动管理配置
--- 在 Normal 模式下自动切换为英文输入法
--- 这样在命令模式下不会受到中文输入法的干扰
-
--- InsertLeave：离开插入模式时（进入 Normal 模式）
--- BufCreate：创建新缓冲区时
--- BufEnter：进入缓冲区时
--- BufLeave：离开缓冲区时
--- fcitx5-remote -c：关闭 fcitx5 输入法（切换到英文）
-vim.cmd([[
-autocmd InsertLeave * :silent !fcitx5-remote -c
-autocmd BufCreate *  :silent !fcitx5-remote -c
-autocmd BufEnter *  :silent !fcitx5-remote -c
-autocmd BufLeave *  :silent !fcitx5-remote -c
-]])
+-- Fcitx5 输入法自动管理：退出插入模式或切换缓冲区时异步切回英文，避免同步 shell 阻塞。
+if vim.fn.executable("fcitx5-remote") == 1 then
+    local fcitx_group = vim.api.nvim_create_augroup("UserFcitx5AutoSwitch", { clear = true })
+    vim.api.nvim_create_autocmd({ "InsertLeave", "BufEnter" }, {
+        group = fcitx_group,
+        callback = function()
+            vim.system({ "fcitx5-remote", "-c" })
+        end,
+    })
+end
 
 -- ==================== 配色方案设置 ====================
 -- 设置 Neovim 的配色方案

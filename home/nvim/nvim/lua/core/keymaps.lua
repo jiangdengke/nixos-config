@@ -76,12 +76,6 @@ keymap.set("n", "K", "5k")
 -- 效果：清除搜索后黄色的高亮标记
 keymap.set("n", "<leader>nh", ":nohl<CR>")
 
--- ===== Markdown 预览 =====
--- 打开 Markdown 预览（<leader>m = Space + m）
--- :MarkdownPreview：启动 Markdown 实时预览
--- 需要安装 markdown-preview.nvim 插件
-keymap.set("n", "<leader>m", ":MarkdownPreview<CR>")
-
 -- ===== 缓冲区管理 =====
 -- 关闭当前缓冲区（<leader>c = Space + c）
 -- :bd：buffer delete，关闭当前缓冲区（文件）
@@ -104,16 +98,6 @@ keymap.set("n", "<C-L>", ":bnext<CR>")
 -- 效果：在多个打开的文件之间向后切换
 keymap.set("n", "<C-H>", ":bprevious<CR>")
 
--- ==================== 插件相关快捷键 ====================
--- 这部分包含需要插件支持的快捷键
-
--- ===== Neo-tree 文件浏览器 =====
--- 打开/关闭文件浏览器（<leader>e = Space + e）
--- :Neotree：打开 Neo-tree 文件浏览器插件
--- Neo-tree 是一个现代化的文件管理器，类似 VSCode 的侧边栏
--- 可以浏览、创建、删除、重命名文件和目录
-keymap.set("n", "<leader>e", ":Neotree<CR>")
-
 -- ==================== 快捷键总结 ====================
 -- 窗口管理：
 --   <Space>sv - 垂直分割
@@ -126,13 +110,13 @@ keymap.set("n", "<leader>e", ":Neotree<CR>")
 --   <Space>c  - 关闭缓冲区
 --
 -- 移动导航：
---   J/K - 快速向下/上移动5行
+--   J/K - 快速向下/上移动5行（LSP Hover 已另绑到 gh）
 --   Ctrl+L/H - 切换缓冲区
 --
 -- 功能快捷键：
 --   <Space>nh - 取消搜索高亮
---   <Space>m  - Markdown 预览
---   <Space>e  - 文件浏览器
+--   <Space>m  - Markdown 预览（由 markdown-preview.nvim 懒加载绑定）
+--   <Space>-  - Yazi 文件管理器（由 yazi.nvim 绑定）
 --   <Space>la - 插件管理器
 --
 -- 视觉模式：

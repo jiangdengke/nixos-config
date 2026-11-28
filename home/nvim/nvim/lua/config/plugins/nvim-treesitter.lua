@@ -1,4 +1,33 @@
 -- 提供语法高亮，代码折叠，函数跳转等功能。
-return{
+return {
   "nvim-treesitter/nvim-treesitter",
+  branch = "master",
+  build = ":TSUpdate",
+  main = "nvim-treesitter.configs",
+  opts = {
+    ensure_installed = {
+      "bash",
+      "css",
+      "go",
+      "gomod",
+      "html",
+      "javascript",
+      "json",
+      "kdl",
+      "lua",
+      "markdown",
+      "markdown_inline",
+      "nix",
+      "php",
+      "python",
+      "toml",
+      "typescript",
+      "vim",
+      "vimdoc",
+      "yaml",
+    },
+    auto_install = false,
+    highlight = { enable = true },
+    indent = { enable = true },
+  },
 }

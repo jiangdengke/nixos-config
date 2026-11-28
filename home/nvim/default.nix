@@ -23,107 +23,26 @@
     # unwrapped 版本允许我们自己管理插件和配置
     package = pkgs.neovim-unwrapped;
 
-    # 显式保留旧默认值，避免 Home Manager 26.05 之后默认值变化带来的 warning。
-    withRuby = true;
-    withPython3 = true;
+    # 不使用 Ruby / Python3 远程插件宿主，避免引入多余运行时闭包。
+    withRuby = false;
+    withPython3 = false;
 
     # ==================== 额外工具包 ====================
-    # 这些包会被添加到 Neovim 的运行时环境中
-    # 插件可以直接调用这些工具，无需单独安装
+    # 仅保留 Neovim 专用的 LSP 与插件编译依赖；
+    # Go/Python/PHP/Node/格式化器与常用 CLI 已由 modules/packages.nix、home/dev/ 与 home/programs/ 注入 PATH。
     extraPackages = with pkgs; [
-      # ===== 代码格式化工具 =====
-      # Nix 代码格式化器（RFC 风格）
-      nixfmt-rfc-style
-
-      # Lua 代码格式化器
-      stylua
-
-      # ===== 系统依赖 =====
-      # SQLite 数据库（用于某些插件存储数据）
-      sqlite
-
-      # C 编译器（编译某些 Neovim 插件需要）
+      # 插件编译与网络依赖（Treesitter 解析器等）
       gcc
-
-      # Make 构建工具（编译插件依赖）
       gnumake
-
-      # ===== Neovim 核心依赖工具 =====
-      # Lua Language Server（Lua 语言支持）
-      lua-language-server
-
-      # Markdown LSP 与 shell 格式化器由 Nix 提供。
-      marksman
-      shfmt
-
-      # 快速文本搜索工具（Telescope 等插件依赖）
-      ripgrep
-
-      # 快速文件查找工具（Telescope 等插件依赖）
-      fd
-
-      # 网络下载工具
       curl
-      wget
 
-      # 解压工具（Mason 等插件管理器需要）
-      unzip
-
-      # 版本控制工具（Git 集成插件需要）
-      git
-
-      # ===== Go 语言开发工具链 =====
-      # Go Language Server（Go 代码补全和诊断）
-      gopls
-
-      # Go 代码检查工具（多种 linter 集合）
-      golangci-lint
-
-      # Go 调试器
-      delve
-
-      # Go 编译器和运行时
-      go
-
-      # ===== Python 语言开发工具链 =====
-      # Python Language Server（Python 代码补全和诊断）
-      pyright
-
-      # Python 3 解释器
-      python3
-
-      # Python 代码格式化器（官方推荐）
-      python3Packages.black
-
-      # Python 代码风格检查工具
-      python3Packages.flake8
-
-      # Python import 语句排序工具
-      python3Packages.isort
-
-      # Python 代码质量检查工具
-      python3Packages.pylint
-
-      # ===== Nix 语言开发工具链 =====
-      # Nix 代码格式化器
-      nixpkgs-fmt
-
-      # Nix Language Server（Nix 代码补全和诊断）
+      # Neovim 专用语言服务器与格式化器
+      lua-language-server
+      marksman
       nil
-
-      # ===== TypeScript/JavaScript 开发工具链 =====
-      # TypeScript 编译器
+      shfmt
       typescript
-
-      # TypeScript Language Server（TS/JS 代码补全）
       typescript-language-server
-
-      # Node.js 运行时（运行 JavaScript 代码）
-      nodejs
-
-      # ===== PHP 开发工具链 =====
-      # PHP Language Server（PHP 代码补全和诊断）
-      phpactor
     ];
   };
 

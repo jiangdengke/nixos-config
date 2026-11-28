@@ -53,3 +53,14 @@ for name, config in pairs(servers) do
   vim.lsp.config(name, config)
   vim.lsp.enable(name)
 end
+
+-- 普通模式下 K 已用于向上快移 5 行，将 LSP Hover 文档绑定到 gh。
+vim.api.nvim_create_autocmd("LspAttach", {
+  group = vim.api.nvim_create_augroup("UserLspKeymaps", { clear = true }),
+  callback = function(args)
+    vim.keymap.set("n", "gh", vim.lsp.buf.hover, {
+      buffer = args.buf,
+      desc = "LSP 悬停文档",
+    })
+  end,
+})

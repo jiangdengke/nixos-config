@@ -3,12 +3,13 @@ return {
 	"stevearc/conform.nvim",
 	-- 我们将使用系统安装的工具
 	lazy = true,
+	event = { "BufWritePre" },
 	cmd = { "ConformInfo" },
 	keys = {
 		{
 			"<leader>f",
 			function()
-				require("conform").format({ async = true, lsp_fallback = true })
+				require("conform").format({ async = true, lsp_format = "fallback" })
 			end,
 			mode = "",
 			desc = "格式化文件",
@@ -24,14 +25,14 @@ return {
 			json = { "prettier" },
 			yaml = { "prettier" },
 			markdown = { "prettier" },
-			-- 使用正确的 Nix 格式化器
-			nix = { "nixfmt-rfc-style" },
+			python = { "ruff_format" },
+			nix = { "nixfmt" },
 		},
 
 		-- 保存时自动格式化
 		format_on_save = {
 			timeout_ms = 2000, -- 增加超时时间
-			lsp_fallback = true,
+			lsp_format = "fallback",
 			async = false,
 		},
 
@@ -41,8 +42,8 @@ return {
 			stylua = {
 				command = "stylua",
 			},
-			["nixfmt-rfc-style"] = {
-				command = "nixfmt", -- 命令名称是 nixfmt，即使包名是 nixfmt-rfc-style
+			nixfmt = {
+				command = "nixfmt",
 			},
 			prettier = {
 				command = "prettier",

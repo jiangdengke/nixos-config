@@ -1,26 +1,25 @@
--- 获取当前文件名
-local filename = vim.fn.expand("%:t")
--- 删除扩展,并添加连加符号`.`
-filename = string.gsub(filename, "%..*", "") .. "."
-
 return {
 	"HakonHarnes/img-clip.nvim",
 	event = "VeryLazy",
-	config = function()
-    -- 图片粘贴快捷键
-    vim.api.nvim_set_keymap("n", "<C-p>", ":PasteImage<CR>", { noremap = false, silent = true })
-		require'img-clip'.setup {
-			default = {
-				dir_path = filename .. "assets", -- 图片保存路径：./文件名.assets
-				insert_mode_after_paste = false, -- 粘贴图片后不进入插入模式
+	keys = {
+		-- 避开与 yanky.nvim 冲突的 <C-p>
+		{ "<leader>ip", "<cmd>PasteImage<cr>", desc = "粘贴剪贴板图片" },
+	},
+	opts = {
+		default = {
+			-- 按当前缓冲区动态计算图片保存目录：./<文件名>.assets
+			dir_path = function()
+				local name = vim.fn.expand("%:t:r")
+				return name ~= "" and (name .. ".assets") or "assets"
+			end,
+			insert_mode_after_paste = false, -- 粘贴图片后不进入插入模式
+		},
+		filetypes = {
+			markdown = {
+				url_encode_path = true, ---@type boolean
+				template = "![$FILE_NAME_NO_EXT]($FILE_PATH)", -- 图片模板，中括号提示包含文件名
+				download_images = false, ---@type boolean
 			},
-			filetypes = {
-				markdown = {
-					url_encode_path = true, ---@type boolean
-					template = "![$FILE_NAME_NO_EXT]($FILE_PATH)", -- 图片模板，中括号提示包含文件名
-					download_images = false, ---@type boolean
-				},
-			},
-		}
-	end
+		},
+	},
 }
