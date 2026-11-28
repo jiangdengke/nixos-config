@@ -25,7 +25,7 @@ cursor {
 // 如需单独配置显示器，可在安装完成后用 `niri msg outputs` 查看输出名再添加 output 块。
 
 layout {
-    // 每个窗口外侧留 16 像素空隙
+    // 窗口间距（单位：像素）
     gaps 3
 
     // 切换窗口时不居中当前列
@@ -70,9 +70,7 @@ layout {
     struts { }
 }
 
-// 开机自动启动 fcitx5 和壁纸脚本；waybar 交给 systemd user service 管理，避免重复启动
-spawn-at-startup "fcitx5"
-spawn-at-startup "sh" "-c" "~/.local/bin/swaybg-random.sh \"$HOME\"/Pictures/Wallpapers"
+// fcitx5、waybar 与 swaybg-random 均交给 systemd user service 管理，避免重复启动
 
 // 启动时会弹出常用快捷键提示，如不需要可在此处改成 skip-at-startup
 hotkey-overlay { }
@@ -82,7 +80,7 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 // 动画配置 - 流畅自然的过渡效果
 animations {
-    // 工作区切换动画：水平滑动，Spring ��性曲线
+    // 工作区切换动画：水平滑动，Spring 弹性曲线
     workspace-switch {
         spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
     }
@@ -135,7 +133,7 @@ animations {
         "###
     }
 
-    // 窗口移���/调整大小：Spring 弹性动画
+    // 窗口移动/调整大小：Spring 弹性动画
     window-movement {
         spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
     }
@@ -170,12 +168,6 @@ window-rule {
     open-floating true
 }
 
-// Kitty 终端透明度设置
-window-rule {
-    match app-id="kitty"
-    opacity 1.0
-}
-
 // 示例：阻止两个密码管理器被截图（保留注释，想用时去掉 /-）
 /-window-rule {
     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
@@ -196,8 +188,8 @@ binds {
     // 帮助与系统启动类
     Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    Mod+D hotkey-overlay-title="Run an Application: rofi" { spawn "~/.local/bin/toggle-rofi.sh"; }
-    Mod+V hotkey-overlay-title="Toggle Clipboard History: cliphist + rofi" { spawn "~/.local/bin/toggle-cliphist.sh"; }
+    Mod+D hotkey-overlay-title="Run an Application: rofi" { spawn "toggle-rofi.sh"; }
+    Mod+V hotkey-overlay-title="Toggle Clipboard History: cliphist + rofi" { spawn "toggle-cliphist"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn "sh" "-c" "pkill orca || exec orca"; }
 

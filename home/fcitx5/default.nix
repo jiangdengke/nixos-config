@@ -1,22 +1,19 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   i18n.inputMethod = {
     enable = true;
     type = "fcitx5";
-    fcitx5.addons = [
-      pkgs.fcitx5-rime
-      pkgs.fcitx5-table-extra
-      pkgs.qt6Packages.fcitx5-chinese-addons
-      pkgs.fcitx5-pinyin-moegirl
-      pkgs.fcitx5-pinyin-zhwiki
-    ];
-  };
-  home.sessionVariables = {
-    GTK_IM_MODULE = "fcitx";
-    QT_IM_MODULE = "fcitx";
-    XMODIFIERS = "@im=fcitx";
-    SDL_IM_MODULE = "fcitx";
-    GLFW_IM_MODULE = lib.mkForce "fcitx";
+    fcitx5 = {
+      # Wayland 原生前端（text-input-v3）：自动导出 XMODIFIERS/SDL/GLFW，不强设 GTK/QT_IM_MODULE。
+      waylandFrontend = true;
+      addons = [
+        pkgs.fcitx5-rime
+        pkgs.fcitx5-table-extra
+        pkgs.qt6Packages.fcitx5-chinese-addons
+        pkgs.fcitx5-pinyin-moegirl
+        pkgs.fcitx5-pinyin-zhwiki
+      ];
+    };
   };
   home.file = {
     ".config/fcitx5/conf/classicui.conf" = {

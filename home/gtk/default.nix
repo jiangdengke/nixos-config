@@ -1,13 +1,16 @@
 # home/modules/gtk.nix
 { config, pkgs, lib, ... }:
 
+let
+  kvantumTheme = pkgs.catppuccin-kvantum.override {
+    variant = "mocha";
+    accent = "teal";
+  };
+in
 {
-  # 主题包和工具
+  # 主题工具（catppuccin-gtk、papirus-icon-theme、bibata-cursors 由下方 gtk/pointerCursor 自动安装）
   home.packages = with pkgs; [
     nwg-look
-    catppuccin-gtk
-    papirus-icon-theme
-    bibata-cursors
     hicolor-icon-theme
   ];
 
@@ -60,19 +63,22 @@
     };
   };
 
-  # Qt 应用的外观
+  # Qt 应用的外观（HM 自动安装 qt5ct/qt6ct 与 kvantum 样式插件）
   qt = {
     enable = true;
     platformTheme.name = "qtct";
     style.name = "kvantum";
   };
 
-  # 光标主题环境变量
-  home.sessionVariables = {
-    XCURSOR_THEME = "Bibata-Modern-Ice";
-    XCURSOR_SIZE = "24";
-  };
+  # 为 Kvantum 提供与 GTK 一致的 Catppuccin Mocha Teal 主题并启用
+  xdg.configFile."Kvantum/catppuccin-mocha-teal".source =
+    "${kvantumTheme}/share/Kvantum/catppuccin-mocha-teal";
+  xdg.configFile."Kvantum/kvantum.kvconfig".text = ''
+    [General]
+    theme=catppuccin-mocha-teal
+  '';
 
+  # 光标主题（自动导出 XCURSOR_THEME 与 XCURSOR_SIZE）
   home.pointerCursor = {
     name = "Bibata-Modern-Ice";
     package = pkgs.bibata-cursors;

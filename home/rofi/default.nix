@@ -1,42 +1,38 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
-  # 安装 Rofi 及其依赖
+  # 安装 Rofi 及其基础配置（单一来源，避免与 custom.rasi 冲突）
   programs.rofi = {
     enable = true;
     package = pkgs.rofi;
-    
-    # Rofi 基础配置
+    font = "MesloLGL Nerd Font 11";
+
     extraConfig = {
       modi = "drun,run,window,ssh";
       show-icons = true;         # 显示应用图标
       icon-theme = "Papirus";    # 使用 Papirus 图标主题
-      display-drun = "应用";     # 应用启动器的标签文本
+      display-drun = "󰀻";        # 应用启动器的标签图标
       drun-display-format = "{name}";
       sidebar-mode = true;
     };
-    
+
     # 主题配置 - 使用本地路径
     theme = "~/.config/rofi/themes/custom.rasi";
   };
-  
-  # 将所有文件定义合并到一个 home.file 属性中
+
   home.file = {
-    # 创建主题目录并确保存在
-    ".config/rofi/themes/.keep".text = "";
-    
-    # 复制主题文件到正确的位置
+    # 部署主题文件
     ".config/rofi/themes/custom.rasi".source = ./rofi-theme.rasi;
-    
-    # 复制切换脚本到 ~/.local/bin 并设为可执行
+
+    # 保留 ~/.local/bin 路径兼容
     ".local/bin/toggle-rofi.sh" = {
       source = ./toggle-rofi.sh;
       executable = true;
     };
   };
   
-  # 确保安装图标主题
+  # 将切换脚本加入 PATH（papirus-icon-theme 已由 home/gtk 安装）
   home.packages = with pkgs; [
-    papirus-icon-theme
+    (writeShellScriptBin "toggle-rofi.sh" (builtins.readFile ./toggle-rofi.sh))
   ];
 }

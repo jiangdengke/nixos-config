@@ -40,7 +40,6 @@
   // ===== 亮度 =====
 
   "backlight": {
-    "device": "intel_backlight",
     "format": "{icon} {percent}%",
     "format-icons": ["󰃞","󰃟","󰃠"],
     "on-scroll-up": "brightnessctl set 1%+",
@@ -117,10 +116,10 @@
     "tooltip": true,
     "format": "{icon} {0}",
     "format-icons": {
-      "notification": "<span foreground='#ff6b6b'></span>",
+      "notification": "<span foreground='#ff6b6b'>󰂚</span>",
       "dnd-notification": "<span foreground='#ff6b6b'>󰒳</span>",
       "dnd-none": "󰒳",
-      "none": ""
+      "none": "󰂚"
     },
     "return-type": "json",
     "exec-if": "swaync-client --count --skip-wait >/dev/null 2>&1",
@@ -135,11 +134,11 @@
   // ===== 网络模块（参考 HyDE 配置）=====
   "network": {
     "tooltip": true,
-    "format-wifi": " {essid}",
+    "format-wifi": "󰖩 {essid}",
     "format-ethernet": "󱘖 Wired",
     "format-linked": "󱘖 {ifname} (No IP)",
     "format-disconnected": "󰖪 Disconnected",
-    "format-alt": " {signalStrength}% {bandwidthDownBytes} {bandwidthUpBytes}",
+    "format-alt": "󰖩 {signalStrength}% {bandwidthDownBytes} {bandwidthUpBytes}",
     "tooltip-format": "Network: <big><b>{essid}</b></big>\nSignal: <b>{signaldBm}dBm ({signalStrength}%)</b>\nFrequency: <b>{frequency}MHz</b>\nInterface: <b>{ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: <b>{gwaddr}</b>\nDownload: <b>{bandwidthDownBytes}</b>\nUpload: <b>{bandwidthUpBytes}</b>",
     "tooltip-format-disconnected": "Disconnected",
     "interval": 2,
