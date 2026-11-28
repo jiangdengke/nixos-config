@@ -17,10 +17,8 @@ in {
     # pyWithPkgs
 
     uv          # 超快 venv/pip 管理（强烈推荐）
-    pipx        # 隔离安装 CLI 工具（如 black, ruff 也可用 pipx 管理）
-    ruff        # Linter（也可装 ruff-lsp 做 LSP）
-    black       # 格式化
-    isort       # import 排序
+    pipx        # 隔离安装 CLI 工具
+    ruff        # 统一负责 Lint、格式化与 import 排序
     pyright     # 语言服务器（VS Code/Neovim LSP 用）
     # 可按需：jupyterlab pre-commit ruff-lsp
   ];

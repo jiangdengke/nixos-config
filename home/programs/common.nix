@@ -20,6 +20,25 @@
     # 剪贴板管理
     wl-clipboard   # Wayland 剪贴板工具
     cliphist       # 剪贴板历史记录管理器
+    (pkgs.writeShellApplication {
+      name = "toggle-cliphist";
+      runtimeInputs = [
+        pkgs.procps
+        pkgs.cliphist
+        pkgs.rofi
+        pkgs.wl-clipboard
+      ];
+      text = ''
+        if pgrep -x rofi >/dev/null 2>&1; then
+          pkill -x rofi || true
+          exit 0
+        fi
+
+        selection=$(cliphist list | rofi -dmenu -i -p "剪贴板" -display-columns 2) || exit 0
+        [ -n "$selection" ] || exit 0
+        printf '%s\n' "$selection" | cliphist decode | wl-copy
+      '';
+    })
 
 
     # 云原生工具
@@ -63,7 +82,7 @@
       matchBlocks = {
         "*" = {
           forwardAgent = false;
-          serverAliveInterval = 0;
+          serverAliveInterval = 60;
           serverAliveCountMax = 3;
           compression = false;
           addKeysToAgent = "no";
@@ -84,7 +103,7 @@
       defaultCommand = "rg --files --hidden";  # 默认命令，使用 ripgrep 查找文件，包括隐藏文件
       changeDirWidgetOptions = [
         # 为目录切换小部件设置预览选项，显示目录树
-        "--preview 'exa --icons --git --color always -T -L 3 {} | head -200'" # 使用 exa 显示最多 3 层目录树，限制为 200 行
+        "--preview 'eza --icons --git --color always -T -L 3 {} | head -200'" # 使用 eza 显示最多 3 层目录树，限制为 200 行
         "--exact"  # 使用精确匹配模式
       ];
     };

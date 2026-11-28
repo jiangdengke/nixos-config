@@ -9,16 +9,20 @@ in
 {
   programs.yazi = {
     enable = true;
-    enableFishIntegration = true;
-    shellWrapperName = "y"; # 方便通过 y 命令启动 Yazi
+    enableZshIntegration = true;
+    shellWrapperName = "y"; # 方便通过 y 命令启动 Yazi 并在退出时同步目录
     flavors = { };
     settings = settings;
     theme = theme;
     keymap = keymap;
   };
 
-  # 图像预览依赖（与 README 功能描述保持一致）
+  # 预览、媒体播放与快捷键用到的外部工具
   home.packages = with pkgs; [
     ueberzugpp
+    mpv
+    mediainfo
+    exiftool
+    yt-dlp
   ];
 }

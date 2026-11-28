@@ -49,6 +49,12 @@ in
       # 忽略重复的命令
       ignoreDups = true;
 
+      # 不记录以空格开头的命令
+      ignoreSpace = true;
+
+      # 多个 ZSH 会话共享历史记录
+      share = true;
+
       # 历史文件满时优先删除重复项
       expireDuplicatesFirst = true;
 
@@ -89,7 +95,8 @@ in
       "...." = "cd ../../..";
 
       # ===== 配置文件编辑别名 =====
-      zshrc = "$EDITOR $HOME/.zshrc";
+      # 主 .zshrc 由 Home Manager 只读管理，此处编辑本机可写覆盖文件。
+      zshrc = "$EDITOR ${config.xdg.configHome}/zsh/local.zsh";
       nixconf = "$EDITOR ./flake.nix";
     };
 
@@ -101,28 +108,50 @@ in
       (builtins.readFile ./zshrc-zim.zsh);
 
     # ==================== 环境变量配置 ====================
+    # EDITOR 由 home/nvim/default.nix 设置，VISUAL 由 home/default.nix 设置。
     sessionVariables = {
-      EDITOR = "nvim";
-      VISUAL = "nvim";
       PAGER = "less -R";
       MANPAGER = "sh -c 'col -bx | bat -l man -p'";
     };
+  };
+
+  # Zoxide 与 FZF 的 Zsh 初始化放在 zshrc-zim.zsh 中 Zim 之后执行，
+  # 确保 compinit 已就绪且快捷键不被 Zim input 模块覆盖。
+  programs.zoxide = {
+    enable = true;
+    enableZshIntegration = false;
+  };
+
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = false;
+    defaultCommand = "fd --type f --hidden --follow --exclude .git";
+    fileWidgetCommand = "fd --type f --hidden --follow --exclude .git";
+    # 文件预览只挂在 Ctrl+T，避免 Ctrl+R 搜索命令历史或 fcd 选目录时 bat 报文件不存在。
+    fileWidgetOptions = [
+      "--preview 'bat --style=numbers --color=always --line-range :500 {}'"
+      "--preview-window=right:60%:wrap"
+    ];
+    defaultOptions = [
+      "--height 40%"
+      "--layout=reverse"
+      "--border"
+      "--inline-info"
+      "--color=fg:#c0caf5,bg:#1a1b26,hl:#7aa2f7"
+      "--color=fg+:#c0caf5,bg+:#292e42,hl+:#7dcfff"
+      "--color=info:#7aa2f7,prompt:#7dcfff,pointer:#7dcfff"
+      "--color=marker:#9ece6a,spinner:#9ece6a,header:#9ece6a"
+    ];
   };
 
   # ==================== Zim 配置部署 ====================
   # Zim 只读取 Nix store 中的模块；初始化缓存随配置路径隔离。
   home.file.".config/zsh/.zimrc".source = zimrc;
 
-  # ==================== 安装必要的命令行工具 ====================
+  # ==================== 仅补充未在其他模块声明的工具 ====================
+  # eza、bat、ripgrep、jq 已在 home/programs/common.nix 启用。
   home.packages = with pkgs; [
-    # ===== 现代化命令行工具 =====
-    eza           # ls 替代品
-    bat           # cat 替代品
     fd            # find 替代品
-    ripgrep       # grep 替代品
-    zoxide        # cd 的智能替代
-    fzf           # 模糊查找工具
-    jq            # JSON 处理工具
   ];
 }
 

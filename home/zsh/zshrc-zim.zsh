@@ -19,26 +19,14 @@ else
 fi
 
 # ==================== ZSH 选项设置 ====================
+# EXTENDED_HISTORY、HIST_EXPIRE_DUPS_FIRST、HIST_IGNORE_DUPS、HIST_IGNORE_SPACE、SHARE_HISTORY
+# 已由 home/zsh/default.nix 的 programs.zsh.history 统一生成。
+
 # 自动切换目录（无需输入 cd 命令）
 setopt AUTO_CD
 
-# 扩展历史记录格式
-setopt EXTENDED_HISTORY
-
-# 历史记录去重（删除旧的重复项）
-setopt HIST_EXPIRE_DUPS_FIRST
-
 # 搜索历史时不显示重复项
 setopt HIST_FIND_NO_DUPS
-
-# 不记录重复的命令
-setopt HIST_IGNORE_DUPS
-
-# 不记录以空格开头的命令
-setopt HIST_IGNORE_SPACE
-
-# 多个 ZSH 会话共享历史记录
-setopt SHARE_HISTORY
 
 # ==================== magicmace 主题自定义 ====================
 # 自定义颜色（可选）
@@ -103,23 +91,17 @@ if [[ -r "${ZDOTDIR:-$HOME/.config/zsh}/local.zsh" ]]; then
   source "${ZDOTDIR:-$HOME/.config/zsh}/local.zsh"
 fi
 
-# FZF 配置
-export FZF_DEFAULT_OPTS='
-  --height 40%
-  --layout=reverse
-  --border
-  --inline-info
-  --preview "bat --style=numbers --color=always --line-range :500 {}"
-  --preview-window=right:60%:wrap
-  --color=fg:#c0caf5,bg:#1a1b26,hl:#7aa2f7
-  --color=fg+:#c0caf5,bg+:#292e42,hl+:#7dcfff
-  --color=info:#7aa2f7,prompt:#7dcfff,pointer:#7dcfff
-  --color=marker:#9ece6a,spinner:#9ece6a,header:#9ece6a
-'
+# ==================== 交互工具集成（在 Zim 之后加载）====================
+# 启用 zoxide（依赖 Zim completion 初始化完成的 compdef）
+if (( $+commands[zoxide] )); then
+  eval "$(zoxide init zsh)"
+fi
 
-# 使用 fd 而不是 find 作为 fzf 的默认命令
-export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
-export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+# 启用 fzf 键位与补全（Ctrl+R 历史搜索、Ctrl+T 文件搜索、Alt+C 切目录）
+# FZF_DEFAULT_OPTS / FZF_DEFAULT_COMMAND / FZF_CTRL_T_* 由 programs.fzf 导出。
+if (( $+commands[fzf] )); then
+  source <(fzf --zsh)
+fi
 
 # ==================== 按键绑定 ====================
 # 历史记录搜索（使用上下箭头）
