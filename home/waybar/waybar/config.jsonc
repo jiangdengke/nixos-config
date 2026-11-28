@@ -116,8 +116,8 @@
     "tooltip": true,
     "format": "{icon} {0}",
     "format-icons": {
-      "notification": "<span foreground='#ff6b6b'>󰂚</span>",
-      "dnd-notification": "<span foreground='#ff6b6b'>󰒳</span>",
+      "notification": "<span foreground='#f38ba8'>󰂚</span>",
+      "dnd-notification": "<span foreground='#f38ba8'>󰒳</span>",
       "dnd-none": "󰒳",
       "none": "󰂚"
     },

@@ -1,8 +1,10 @@
 { pkgs, ... }:
 {
+  # 启用 programs.waybar 以便 catppuccin.waybar 生成 catppuccin.css；
+  # 不配置 settings/style，保留下方自定义的 config.jsonc 与 style.css。
+  programs.waybar.enable = true;
 
   home.packages = [
-    pkgs.waybar
     pkgs.brightnessctl
     pkgs.pavucontrol # PipeWire/Wayland 原生，小而全
     pkgs.blueman

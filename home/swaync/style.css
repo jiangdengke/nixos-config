@@ -1,6 +1,6 @@
 /* ==================== SwayNC 通知中心样式配置 ====================
  * 现代化设计 - GTK CSS 兼容版本
- * 配色方案：Catppuccin Mocha
+ * 配色方案：Catppuccin Mocha Teal
  * ================================================================= */
 
 /* ==================== 全局字体配置 ==================== */
@@ -14,7 +14,7 @@
 /* ==================== 通知窗口样式（浮动通知）==================== */
 .notification {
   background-color: rgba(30, 30, 46, 0.95);
-  border: 2px solid #89b4fa;
+  border: 2px solid #94e2d5;
   border-radius: 16px;
   margin: 10px;
   padding: 0;
@@ -64,7 +64,7 @@
 }
 
 .normal {
-  border-color: #89b4fa;
+  border-color: #94e2d5;
 }
 
 .critical {
@@ -82,12 +82,12 @@
   background: linear-gradient(135deg,
               rgba(30, 30, 46, 0.98) 0%,
               rgba(24, 24, 37, 0.98) 100%);
-  border: 2px solid #89b4fa;
+  border: 2px solid #94e2d5;
   border-radius: 24px;              /* 更大的圆角 */
   margin: 0;                        /* 移除边距，让面板更大 */
   padding: 20px;                    /* 增加内边距 */
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9),
-              0 0 0 1px rgba(137, 180, 250, 0.2);
+              0 0 0 1px rgba(148, 226, 213, 0.2);
 }
 
 /* 通知中心标题 */
@@ -101,13 +101,13 @@
   font-weight: 800;                 /* 更粗的字体 */
   margin: 8px 12px 12px;
   padding: 10px 0;
-  border-bottom: 2px solid rgba(137, 180, 250, 0.3);  /* 底部分隔线 */
+  border-bottom: 2px solid rgba(148, 226, 213, 0.3);  /* 底部分隔线 */
 }
 
 .widget-title > button {
   background: transparent;
   border: none;
-  color: #89b4fa;
+  color: #94e2d5;
   font-size: 10pt;
   text-shadow: none;
   box-shadow: none;
@@ -120,7 +120,7 @@
 /* ==================== 通知中心内的通知卡片 ==================== */
 .control-center .notification {
   background-color: rgba(49, 50, 68, 0.8);
-  border: 1px solid rgba(137, 180, 250, 0.3);
+  border: 1px solid rgba(148, 226, 213, 0.3);
   border-radius: 14px;
   margin: 8px 0;
   padding: 0;
@@ -129,7 +129,7 @@
 
 .control-center .notification:hover {
   background-color: rgba(49, 50, 68, 0.95);
-  border-color: #89b4fa;
+  border-color: #94e2d5;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
 }
 
@@ -160,7 +160,7 @@
   background: linear-gradient(135deg,
               rgba(49, 50, 68, 0.6) 0%,
               rgba(69, 71, 90, 0.6) 100%);
-  border: 2px solid rgba(137, 180, 250, 0.4);
+  border: 2px solid rgba(148, 226, 213, 0.4);
   border-radius: 16px;              /* 更大的圆角 */
   padding: 14px 18px;               /* 更大的内边距 */
   margin: 12px 0;
@@ -221,7 +221,7 @@
 
 /* 通知操作按钮 */
 .notification-action {
-  background: linear-gradient(135deg, #89b4fa 0%, #74c7ec 100%);
+  background: linear-gradient(135deg, #94e2d5 0%, #74c7ec 100%);
   color: #1e1e2e;
   border: none;
   border-radius: 10px;
@@ -229,7 +229,7 @@
   margin: 4px 3px;
   font-weight: 600;
   text-shadow: none;
-  box-shadow: 0 2px 6px rgba(137, 180, 250, 0.4);
+  box-shadow: 0 2px 6px rgba(148, 226, 213, 0.4);
 }
 
 .notification-action:hover {
@@ -240,7 +240,7 @@
 /* 通知中心按钮 */
 .control-center button {
   background-color: rgba(49, 50, 68, 0.8);
-  border: 1px solid #89b4fa;
+  border: 1px solid #94e2d5;
   border-radius: 10px;
   padding: 8px 14px;
   margin: 6px 4px;
@@ -251,10 +251,10 @@
 }
 
 .control-center button:hover {
-  background: linear-gradient(135deg, #89b4fa 0%, #74c7ec 100%);
+  background: linear-gradient(135deg, #94e2d5 0%, #74c7ec 100%);
   border-color: transparent;
   color: #1e1e2e;
-  box-shadow: 0 3px 8px rgba(137, 180, 250, 0.4);
+  box-shadow: 0 3px 8px rgba(148, 226, 213, 0.4);
 }
 
 /* ==================== 滚动条样式 ==================== */
@@ -276,7 +276,7 @@ scrollbar slider {
 }
 
 scrollbar slider:hover {
-  background-color: #89b4fa;
+  background-color: #94e2d5;
 }
 
 /* ==================== 通知分组 ==================== */
@@ -286,14 +286,14 @@ scrollbar slider:hover {
 }
 
 .notification-group-headers {
-  color: #89b4fa;
+  color: #94e2d5;
   font-size: 11pt;
   font-weight: 700;
   margin: 14px 8px 6px;
 }
 
 .notification-group-header {
-  color: #89b4fa;
+  color: #94e2d5;
   font-weight: 700;
 }
 
@@ -351,7 +351,7 @@ scrollbar slider:hover {
 /* ==================== Inhibitors（禁止器）==================== */
 .widget-inhibitors {
   background-color: rgba(49, 50, 68, 0.8);
-  border: 1px solid #89b4fa;
+  border: 1px solid #94e2d5;
   border-radius: 12px;
   padding: 10px;
   margin: 8px 0;

@@ -119,9 +119,5 @@
       # 关闭窗口时是否需要确认（0 = 不确认，直接关闭）
       confirm_os_window_close = 0;
     };
-
-    # ==================== 主题配置 ====================
-    # 使用的配色主题（Catppuccin Mocha 是柔和的深色主题）
-    themeFile = "Catppuccin-Mocha";
   };
 }

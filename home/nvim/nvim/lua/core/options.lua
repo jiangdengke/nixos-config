@@ -104,10 +104,5 @@ if vim.fn.executable("fcitx5-remote") == 1 then
 end
 
 -- ==================== 配色方案设置 ====================
--- 设置 Neovim 的配色方案
--- tokyonight-night：Tokyo Night 主题的夜间版本（已注释）
--- vim.cmd[[colorscheme tokyonight-night]]
-
--- onedark：One Dark 主题（当前使用）
--- One Dark 是 Atom 编辑器的经典配色方案
-vim.cmd[[colorscheme onedark]]
+-- 与全桌面统一的 Catppuccin Mocha 配色；首次切换未拉取插件时不报错退出。
+pcall(vim.cmd.colorscheme, "catppuccin-mocha")

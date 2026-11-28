@@ -42,19 +42,19 @@ layout {
     default-column-width { proportion 0.5; }
 
     focus-ring {
-        // 焦点窗口边框 - 青色高亮（与 rofi/waybar 统一）
+        // 焦点窗口边框 - Catppuccin Mocha Teal（与全桌面统一）
         width 2
-        active-color "#9ccfd8"
-        inactive-color "#6e6a86"
+        active-color "#94e2d5"
+        inactive-color "#585b70"
     }
 
     border {
         // 关闭常驻边框
         off
         width 2
-        active-color "#9ccfd8"
-        inactive-color "#6e6a86"
-        urgent-color "#eb6f92"
+        active-color "#94e2d5"
+        inactive-color "#585b70"
+        urgent-color "#f38ba8"
     }
 
     shadow {

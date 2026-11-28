@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./theme.nix
     ./desktop.nix
     ./dev
     ./programs

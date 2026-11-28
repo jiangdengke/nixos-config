@@ -73,6 +73,9 @@ require("lazy").setup({
     -- ===== 用户界面相关插件 =====
     -- 这些插件改善 Neovim 的视觉外观
 
+    -- catppuccin：与桌面统一的 Catppuccin Mocha 配色方案
+    require("config.plugins.catppuccin"),
+
     -- lualine：底部状态栏
     -- 显示文件信息、Git 状态、LSP 状态等
     require("config.plugins.lualine"),

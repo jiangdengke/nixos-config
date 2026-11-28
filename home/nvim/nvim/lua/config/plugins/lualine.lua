@@ -1,44 +1,44 @@
 -- ===
--- === 底部状态栏+onedark主题
+-- === 底部状态栏（Catppuccin Mocha Teal Bubbles 样式）
 -- ===
 
 return {
 	'nvim-lualine/lualine.nvim',
 	dependencies = {
 		'kyazdani42/nvim-web-devicons', -- 图标
-		'navarasu/onedark.nvim', -- onedark主题
 	},
     config = function()
-	    -- Bubbles config for lualine
+	    -- Bubbles config for lualine (Catppuccin Mocha Teal)
 -- Author: lokesh-krishna
 -- MIT license, see LICENSE for more details.
 
 -- stylua: ignore
 local colors = {
-  blue   = '#80a0ff',
-  cyan   = '#79dac8',
-  black  = '#080808',
-  white  = '#c6c6c6',
-  red    = '#ff5189',
-  violet = '#d183e8',
-  grey   = '#303030',
+  teal   = '#94e2d5',
+  blue   = '#89b4fa',
+  mauve  = '#cba6f7',
+  red    = '#f38ba8',
+  crust  = '#11111b',
+  base   = '#1e1e2e',
+  surface = '#313244',
+  text   = '#cdd6f4',
 }
 
 local bubbles_theme = {
   normal = {
-    a = { fg = colors.black, bg = colors.violet },
-    b = { fg = colors.white, bg = colors.grey },
-    c = { fg = colors.white },
+    a = { fg = colors.crust, bg = colors.teal },
+    b = { fg = colors.text, bg = colors.surface },
+    c = { fg = colors.text },
   },
 
-  insert = { a = { fg = colors.black, bg = colors.blue } },
-  visual = { a = { fg = colors.black, bg = colors.cyan } },
-  replace = { a = { fg = colors.black, bg = colors.red } },
+  insert = { a = { fg = colors.crust, bg = colors.blue } },
+  visual = { a = { fg = colors.crust, bg = colors.mauve } },
+  replace = { a = { fg = colors.crust, bg = colors.red } },
 
   inactive = {
-    a = { fg = colors.white, bg = colors.black },
-    b = { fg = colors.white, bg = colors.black },
-    c = { fg = colors.white },
+    a = { fg = colors.text, bg = colors.base },
+    b = { fg = colors.text, bg = colors.base },
+    c = { fg = colors.text },
   },
 }
 

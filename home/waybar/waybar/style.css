@@ -93,16 +93,16 @@ tooltip.clock {
 }
 
 #custom-notification.notification {
-  color: #eb6f92;
+  color: @urgent;
 }
 
 #custom-notification.dnd-notification {
-  color: #f6c177;
+  color: @warning;
 }
 
 #custom-notification.none,
 #custom-notification.dnd-none {
-  color: #6e6a86;
+  color: @muted;
 }
 
 #workspaces,

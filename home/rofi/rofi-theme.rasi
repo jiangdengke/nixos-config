@@ -5,15 +5,15 @@
  */
 
 * {
-    /* 现代柔和配色 */
+    /* Catppuccin Mocha Teal 配色 */
     bg0:     #1e1e2edd;
-    bg1:     #2a2a37;
-    bg2:     #363646;
-    fg0:     #e0def4;
-    fg1:     #c4c3ce;
-    accent:  #9ccfd8;
-    active:  #f6c177;
-    urgent:  #eb6f92;
+    bg1:     #313244;
+    bg2:     #45475a;
+    fg0:     #cdd6f4;
+    fg1:     #a6adc8;
+    accent:  #94e2d5;
+    active:  #f9e2af;
+    urgent:  #f38ba8;
 
     background-color: transparent;
     text-color: @fg0;
