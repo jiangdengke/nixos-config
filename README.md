@@ -1,21 +1,30 @@
 # nixos-config
 
-个人 NixOS 配置，使用 Niri 和 Home Manager。当前 flake 输出为 `nixos`，主机名为 `nixos`，用户为 `jdk`。
+个人 NixOS 配置，使用 Niri 和 Home Manager。当前提供两套 flake 主机输出：
+
+- `nixos`：台式机（NVIDIA 显卡、Btrfs 三子卷、可选 DAE、TTY1 自动登录）
+- `t480`：ThinkPad T480（Intel UHD 620 核显、`nixos-hardware` 硬件调优、合盖休眠、TLP 双电池保护与 `fwupd`）
+
+两套主机共用用户 `jdk` 与统一的 `home/` 用户环境。
 
 ## 配置结构
 
 ```text
-flake.nix                       # 输入、格式化器、devShell 和主机输出
-hosts/nixos/
-  default.nix                   # 本机硬件模块、Btrfs 选项、按需 Docker、账户与 HM 绑定
-  hardware-configuration.nix    # 当前机器生成的磁盘与平台配置
+flake.nix                       # 输入、格式化器、devShell 与多主机输出（nixos / t480）
+Justfile                        # 常用 fmt / lint / eval / test / switch / up 运维入口
+.github/workflows/
+  flake-check.yml               # GitHub Actions 静态检查与多主机求值 CI
+hosts/
+  nixos/                        # 台式机主机配置与硬件配置
+  t480/                         # ThinkPad T480 主机配置与占位硬件配置
 modules/
   default.nix                   # 通用系统模块入口
   home-manager.nix              # Home Manager 通用集成设置
   users.nix                     # 系统级 Shell 设置
-  desktop.nix                   # PipeWire 音频、swaylock PAM、Portal、蓝牙、输入与 LocalSend
+  desktop.nix                   # PipeWire 音频、swaylock PAM、Portal、默认终端、蓝牙与 LocalSend
   nix.nix                       # Flakes、缓存、存储自动去重与每周 GC
-  boot.nix / power.nix           # 引导与电源管理
+  boot.nix / power.nix          # 引导、ZRAM/sysctl 调优、journald 限额与 smartd
+  nvidia-gpu.nix / intel-gpu.nix # 显卡模块（由各主机按需导入）
   dae/default.nix               # 可选 DAE 服务，读取运行时私有配置
 home/
   default.nix                   # 通用环境、PATH 和模块入口
@@ -23,7 +32,7 @@ home/
   desktop.nix                   # 图形应用与桌面组件入口
   dev/                          # Go、Python、PHP
   programs/                     # 通用工具、剪贴板脚本与 Git/Delta
-  nvim/ / zsh/ / yazi/           # 编辑器、Shell 和文件管理器
+  nvim/ / zsh/ / yazi/          # 编辑器、Shell 和文件管理器（含声明式 Yazi 插件）
   waybar/                       # 状态栏配置与样式
 ```
 
@@ -123,26 +132,29 @@ cd nixos-config
 
 ### 5. 替换硬件配置
 
+按目标主机（`nixos` 或 `t480`）覆盖对应的 `hardware-configuration.nix`：
+
 ```bash
-nixos-generate-config --root /mnt
-cp /mnt/etc/nixos/hardware-configuration.nix /mnt/nixos-config/hosts/nixos/hardware-configuration.nix
+# 以 ThinkPad T480 为例（台式机把 t480 换成 nixos）：
+nixos-generate-config --root /mnt --show-hardware-config > /mnt/nixos-config/hosts/t480/hardware-configuration.nix
 ```
 
-仓库中的 UUID 和磁盘 swap 来自原机器，必须替换。生成的文件会反映本机实际文件系统与 swap。
+仓库中的 UUID 或占位磁盘配置必须替换为当前机器的真实配置。
 
-同时检查 `hosts/nixos/default.nix`：选择适用的 GPU 模块、用户名、自动登录和触控板设置。当前配置启用 NVIDIA，禁用触控板。
+- 台式机（`hosts/nixos/default.nix`）：启用 NVIDIA、Btrfs 三子卷、DAE 与 TTY1 自动登录，禁用触控板。
+- ThinkPad T480（`hosts/t480/default.nix`）：启用 Intel 核显、`nixos-hardware` 的 `lenovo-thinkpad-t480`（含 `throttled` 与小红点）、合盖休眠、TLP 双电池 75%–80% 阈值与 `fwupd`；默认不启用 DAE 且不硬编码 Btrfs 子卷，ext4 与 Btrfs 均可直接安装。
 
 ### 6. 准备 DAE 配置
 
-如果保留 DAE 导入，从私有位置安装配置；替换下面的源路径：
+如果目标主机启用了 `../../modules/dae` 导入（`nixos` 默认启用，`t480` 默认注释），从私有位置安装配置；替换下面的源路径：
 
 ```bash
 install -Dm600 /path/to/private/config.dae /mnt/etc/dae/config.dae
 ```
 
-如果移除了 DAE 导入，跳过此步。
+如果未启用 DAE 导入，跳过此步。
 
-### 7. 安装并设置用户密码
+### 7. 更新锁文件、安装并设置用户密码
 
 如果安装环境尚未启用 flakes：
 
@@ -150,19 +162,20 @@ install -Dm600 /path/to/private/config.dae /mnt/etc/dae/config.dae
 export NIX_CONFIG="experimental-features = nix-command flakes"
 ```
 
-安装系统后，为默认用户设置密码；如果修改了用户名，替换 `jdk`：
+若 `flake.lock` 尚未包含最新输入（如 `catppuccin`、`nixos-hardware`），安装前先更新一次锁文件，再按主机名安装（`t480` 或 `nixos`）并设置用户密码：
 
 ```bash
-nixos-install --flake '.#nixos'
+nix flake update
+nixos-install --flake '.#t480'   # 台式机改为 '.#nixos'
 nixos-enter --root /mnt -c 'passwd jdk'
 reboot
 ```
 
-`nixos-install` 默认会提示设置 root 密码。仓库不再提供预设账户密码。
+`nixos-install` 默认会提示设置 root 密码。仓库不再提供预设账户密码。ThinkPad T480 首次进入系统后，建议执行 `fwupdmgr refresh && fwupdmgr get-updates` 检查 BIOS 与 Thunderbolt 控制器固件更新。
 
 ### 8. 启动桌面
 
-系统会在 TTY1 自动登录 `jdk`。登录后执行：
+台式机（`nixos`）会在 TTY1 自动登录 `jdk`，ThinkPad T480（`t480`）需在 TTY1 输入账号密码登录。登录后执行：
 
 ```bash
 niri-session
@@ -205,26 +218,21 @@ QQ 和 Chrome 当前暂停安装：`home/apps.nix` 的两个安装项及 `module
 
 ## 日常检查与更新
 
-在仓库目录执行。新增的 Nix 模块或脚本必须先纳入 Git 跟踪，本地 Git flake 才会包含它们：
+在仓库目录执行。新增的 Nix 模块或脚本必须先纳入 Git 跟踪，本地 Git flake 才会包含它们。运行 `nix develop` 可进入包含 `just`、`nixfmt`、`nil`、`statix` 与 `deadnix` 的检查环境：
 
 ```bash
 git add <新增文件路径>
-nix flake check
-nix build '.#nixosConfigurations.nixos.config.system.build.toplevel' --no-link
+just lint        # 运行 deadnix 与 statix 静态检查
+just eval-all    # 分别求值 nixos 与 t480 主机配置
+just test t480   # 临时激活验证（省略参数默认目标为 nixos）
+just switch t480 # 持久切换系统与 Home Manager 配置
 ```
 
 保留 DAE 时，锁定版本的上游模块会在求值中构建资源目录。首次检查允许构建这些依赖，不使用 `nix flake check --no-build`。
 
-确认构建通过、私有 DAE 配置就位后，先临时激活验证，再持久切换：
+Home Manager 随 NixOS 一起部署，不单独执行 `home-manager switch`。Zsh 的 `update` 和 `hmupdate` 都在仓库根目录调用 `nixos-rebuild --flake .`，按本机主机名自动选择 `.#nixos` 或 `.#t480`；`nixconf` 编辑仓库根目录的 `flake.nix`，`zshrc` 编辑本机可写的 `~/.config/zsh/local.zsh`。
 
-```bash
-sudo nixos-rebuild test --flake '.#nixos'
-sudo nixos-rebuild switch --flake '.#nixos'
-```
-
-Home Manager 随 NixOS 一起部署，不单独执行 `home-manager switch`。Zsh 的 `update` 和 `hmupdate` 都在仓库根目录调用 `nixos-rebuild --flake .`，按本机主机名选择输出；`nixconf` 编辑仓库根目录的 `flake.nix`，`zshrc` 编辑本机可写的 `~/.config/zsh/local.zsh`。
-
-格式化 Nix 文件可以执行 `nix fmt <文件路径>`；运行 `nix develop` 可进入包含 `nixfmt`、`nil`、`statix` 与 `deadnix` 的检查环境。
+推送到 `master` 或提 PR 时，`.github/workflows/flake-check.yml` 会自动执行 `deadnix`、`statix` 与双主机求值检查。
 
 参考资料：
 
