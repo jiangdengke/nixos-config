@@ -1,0 +1,42 @@
+name: Nix Flake Check
+
+on:
+  push:
+    branches:
+      - master
+    paths-ignore:
+      - "**.md"
+  pull_request:
+    branches:
+      - master
+    paths-ignore:
+      - "**.md"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint & Eval NixOS Configuration
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
+            experimental-features = nix-command flakes
+
+      - name: Static analysis (deadnix & statix)
+        run: |
+          nix run nixpkgs#deadnix -- --fail flake.nix modules home hosts/*/default.nix
+          nix run nixpkgs#statix -- check . -i 'hosts/*/hardware-configuration.nix'
+
+      - name: Evaluate NixOS configurations
+        run: |
+          nix eval '.#nixosConfigurations.nixos.config.system.build.toplevel.drvPath' --raw --show-trace
+          nix eval '.#nixosConfigurations.t480.config.system.build.toplevel.drvPath' --raw --show-trace
