@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }: {
+{ pkgs, ... }: {
   # 用户级软件包安装
   home.packages = with pkgs; [
     # 归档工具

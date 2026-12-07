@@ -1,5 +1,4 @@
 # 全桌面 Catppuccin Mocha Teal 统一配色入口（基于 catppuccin/nix）。
-{ ... }:
 {
   catppuccin = {
     enable = true;

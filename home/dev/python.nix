@@ -1,20 +1,12 @@
 { pkgs, ... }:
 
 let
-  # 选定 Python 版本：把这一行改成你要的，比如 python311 / python312 / python313（视 nixpkgs 提供而定）
+  # 如需内置常用包，可改为 pkgs.python314.withPackages (ps: with ps; [ ipython ... ])。
   py = pkgs.python314;
-
-  # 可选：自带常用包的 Python 解释器（与上面二选一）
-  pyWithPkgs = py.withPackages (ps: with ps; [
-    pip setuptools wheel
-    ipython
-    # 需要再加：numpy pandas matplotlib requests
-  ]);
-in {
+in
+{
   home.packages = with pkgs; [
-    # 二选一：要“纯净”就用 py；想带内置包就用 pyWithPkgs
     py
-    # pyWithPkgs
 
     uv          # 超快 venv/pip 管理（强烈推荐）
     pipx        # 隔离安装 CLI 工具

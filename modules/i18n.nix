@@ -1,11 +1,4 @@
 {
-  config,
-  lib,
-  pkgs,
-  ...
-}:
-
-{
   # 设置时区
   time.timeZone = "Asia/Shanghai";
 

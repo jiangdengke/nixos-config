@@ -1,4 +1,3 @@
-{ pkgs, ... }:
 {
   # 禁用 mako，改用 swaync
   services.mako.enable = false;
