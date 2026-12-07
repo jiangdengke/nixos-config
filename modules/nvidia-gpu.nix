@@ -20,6 +20,34 @@
     package = config.boot.kernelPackages.nvidiaPackages.latest;
   };
 
+  # 限制 Niri 的 NVIDIA 空闲显存池复用比例，避免合成器显存持续涨超 1 GiB。
+  # https://github.com/niri-wm/niri/wiki/Nvidia#high-vram-usage-fix
+  environment.etc."nvidia/nvidia-application-profiles-rc.d/50-limit-free-buffer-pool-in-wayland-compositors.json".text =
+    builtins.toJSON {
+      rules = [
+        {
+          pattern = {
+            feature = "procname";
+            matches = "niri";
+          };
+          profile = "Limit Free Buffer Pool On Wayland Compositors";
+        }
+      ];
+      profiles = [
+        {
+          name = "Limit Free Buffer Pool On Wayland Compositors";
+          settings = [
+            {
+              key = "GLVidHeapReuseRatio";
+              value = 0;
+            }
+          ];
+        }
+      ];
+    };
+
+  environment.systemPackages = [ pkgs.nvtop ];
+
   environment.variables = {
     GBM_BACKEND = "nvidia-drm";
     __GLX_VENDOR_LIBRARY_NAME = "nvidia";

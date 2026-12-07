@@ -40,6 +40,7 @@ in
     shell = pkgs.zsh;
     extraGroups = [
       "wheel"
+      "networkmanager"
       "docker"
     ];
     # 密码由安装时的 passwd 设置，不写入仓库。

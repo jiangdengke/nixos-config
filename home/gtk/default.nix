@@ -43,11 +43,34 @@
       gtk-primary-button-warps-slider = false;
     };
 
-    # GTK4 额外配置
-    gtk4.theme = config.gtk.theme;
-    gtk4.extraConfig = {
-      gtk-application-prefer-dark-theme = true;
-      gtk-hint-font-metrics = true;
+    # GTK4 额外配置（通过 extraCss 追加自定义圆角，确保主题 @import 始终排在最前）
+    gtk4 = {
+      theme = config.gtk.theme;
+      extraConfig = {
+        gtk-application-prefer-dark-theme = true;
+        gtk-hint-font-metrics = true;
+      };
+      extraCss = ''
+        /* 圆角窗口 */
+        window {
+          border-radius: 12px;
+        }
+
+        /* 按钮圆角 */
+        button {
+          border-radius: 8px;
+        }
+
+        /* 输入框圆角 */
+        entry {
+          border-radius: 8px;
+        }
+
+        /* 滚动条美化 */
+        scrollbar {
+          border-radius: 8px;
+        }
+      '';
     };
   };
 
@@ -67,32 +90,7 @@
     x11.enable = true;
   };
 
-  # GTK4 自定义样式
-  xdg.configFile."gtk-4.0/gtk.css" = {
-    force = true;
-    text = ''
-      /* 圆角窗口 */
-      window {
-        border-radius: 12px;
-      }
-
-      /* 按钮圆角 */
-      button {
-        border-radius: 8px;
-      }
-
-      /* 输入框圆角 */
-      entry {
-        border-radius: 8px;
-      }
-
-      /* 滚动条美化 */
-      scrollbar {
-        border-radius: 8px;
-      }
-    '';
-  };
-
+  xdg.configFile."gtk-4.0/gtk.css".force = true;
   xdg.configFile."gtk-4.0/settings.ini".force = true;
   xdg.configFile."gtk-3.0/settings.ini".force = true;
 }
