@@ -36,6 +36,27 @@
         ];
         run = "shell --interactive --orphan 'yt-dlp -x --audio-format mp3 '";
       }
+      # 官方插件快捷键：缩放预览 / 最大化预览 / 按首字母跳转
+      {
+        on = "=";
+        run = "plugin zoom 1";
+        desc = "Zoom in preview";
+      }
+      {
+        on = "-";
+        run = "plugin zoom -1";
+        desc = "Zoom out preview";
+      }
+      {
+        on = "T";
+        run = "plugin toggle-pane max-preview";
+        desc = "Maximize or restore preview";
+      }
+      {
+        on = "F";
+        run = "plugin jump-to-char";
+        desc = "Jump to file by starting character";
+      }
     ];
   };
 }
