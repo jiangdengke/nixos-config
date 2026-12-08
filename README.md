@@ -33,7 +33,7 @@ home/
   desktop.nix                   # 图形应用与桌面组件入口
   dev/                          # Go、Python、PHP
   programs/                     # 通用工具、剪贴板脚本与 Git/Delta
-  nvim/ / zsh/ / yazi/          # 编辑器、Shell 和文件管理器（含声明式 Yazi 插件）
+  nvim/ / zsh/ / yazi/          # 轻量默认 Neovim、Zsh 与 Yazi（含声明式插件）
   waybar/                       # 状态栏配置与样式
 ```
 
@@ -186,30 +186,9 @@ niri-session
 
 Zim 框架由锁定的 nixpkgs 提供，模块版本与哈希记录在 `home/zsh/zim-sources.json`。首次登录只在用户缓存目录生成初始化文件，无需克隆 `~/zimfw`，也不在 Shell 启动时下载模块。Zsh 已集成 `zoxide`、`fzf`（`Ctrl+R` / `Ctrl+T` / `Alt+C`）与 Yazi 的 `y` 目录同步包装函数。
 
-## 从旧配置迁移 Neovim
-
-Neovim 改为 Home Manager 逐文件管理，不再删除整个配置目录。旧版本留下的普通文件若与新版本不同，首次切换会报文件冲突；先备份再切换。以下命令只移动配置目录，不删除插件数据：
-
-```bash
-config_root="${XDG_CONFIG_HOME:-$HOME/.config}"
-state_root="${XDG_STATE_HOME:-$HOME/.local/state}/nvim"
-if [ -d "$config_root/nvim" ] && [ ! -L "$config_root/nvim" ]; then
-  mkdir -p "$state_root"
-  # 保留旧配置中由 :Lazy update 更新过的锁文件。
-  if [ -f "$config_root/nvim/lazy-lock.json" ] && [ ! -e "$state_root/lazy-lock.json" ]; then
-    cp "$config_root/nvim/lazy-lock.json" "$state_root/lazy-lock.json"
-  fi
-  backup_dir=$(mktemp -d "$config_root/nvim-before-nix.XXXXXX")
-  mv "$config_root/nvim" "$backup_dir/nvim"
-  printf 'Neovim 配置已保留在 %s/nvim\n' "$backup_dir"
-fi
-```
-
-此后修改仓库的 `home/nvim/nvim/` 并重新构建。Lazy 的可写锁文件位于 `$XDG_STATE_HOME/nvim/lazy-lock.json`（默认 `~/.local/state/nvim/lazy-lock.json`），不会被切换覆盖。语言服务器由 Nix 提供，通过 Neovim 0.11 内置 LSP 启用，不再通过 Mason 重复安装；`K` 保留 5 行快速上移，LSP Hover 绑定在 `gh`。配色使用 `catppuccin/nvim`（Mocha），首次切换后在 Neovim 中执行 `:Lazy sync` 拉取主题插件。
-
 ## 主题、系统服务与桌面软件源覆盖
 
-全桌面通过 `catppuccin/nix`（`home/theme.nix`）统一为 **Catppuccin Mocha Teal**，并同步了 Niri、Waybar、Rofi、SwayNC 与 Neovim 配色。首次引入或升级输入后，需先执行 `nix flake update` 更新 `flake.lock`。
+全桌面通过 `catppuccin/nix`（`home/theme.nix`）统一为 **Catppuccin Mocha Teal**（包含轻量默认 Neovim 的 `catppuccin.nvim` 配色），并同步了 Niri、Waybar、Rofi 与 SwayNC 样式。首次引入或升级输入后，需先执行 `nix flake update` 更新 `flake.lock`。
 
 系统模块已启用 PipeWire（ALSA / PulseAudio 兼容 / WirePlumber）、RTKit、`swaylock` PAM 认证与 UDisks2；LocalSend 由系统模块管理并开放 TCP/UDP 53317。主机配置已为 Btrfs 挂载叠加 `compress=zstd,noatime` 与按月 `autoScrub`，并启用按需 socket 激活的 Docker（`enableOnBoot = false`）。
 
