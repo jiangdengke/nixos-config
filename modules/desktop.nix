@@ -33,25 +33,28 @@
     };
   };
 
-  # 音频服务（PipeWire + WirePlumber + PulseAudio 兼容层）
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
+  # 音频服务（PipeWire + WirePlumber + PulseAudio 兼容层）与桌面输入/挂载服务
+  security = {
+    rtkit.enable = true;
+    # Home Manager 启用 swaylock 时需系统层注册 PAM，否则锁屏后无法解锁。
+    pam.services.swaylock = { };
   };
 
-  # Home Manager 启用 swaylock 时需系统层注册 PAM，否则锁屏后无法解锁。
-  security.pam.services.swaylock = { };
+  services = {
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+    };
+    libinput.enable = true;
+    udisks2.enable = true;
+  };
 
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
   };
-
-  services.libinput.enable = true;
-  services.udisks2.enable = true;
 
   # LocalSend 的接收与发现需要 TCP/UDP 53317。
   programs.localsend = {

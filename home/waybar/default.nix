@@ -9,9 +9,11 @@
     pkgs.pavucontrol # PipeWire/Wayland 原生，小而全
     pkgs.blueman
   ];
-  xdg.configFile."waybar/config.jsonc".source = ./waybar/config.jsonc;
-  xdg.configFile."waybar/style.css".source = ./waybar/style.css;
-  xdg.configFile."waybar/colors-waybar.css".source = ./waybar/colors-waybar.css;
+  xdg.configFile = {
+    "waybar/config.jsonc".source = ./waybar/config.jsonc;
+    "waybar/style.css".source = ./waybar/style.css;
+    "waybar/colors-waybar.css".source = ./waybar/colors-waybar.css;
+  };
 
   systemd.user.services.waybar = {
     Unit = {

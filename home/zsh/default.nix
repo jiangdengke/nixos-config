@@ -20,8 +20,9 @@ let
   });
 in
 {
-  # ==================== ZSH 基本配置 ====================
-  programs.zsh = {
+  # ==================== ZSH、Zoxide 与 FZF 配置 ====================
+  programs = {
+    zsh = {
     # 启用 ZSH
     enable = true;
 
@@ -109,36 +110,37 @@ in
 
     # ==================== 环境变量配置 ====================
     # EDITOR 由 home/nvim/default.nix 设置，VISUAL 由 home/default.nix 设置。
-    sessionVariables = {
-      PAGER = "less -R";
-      MANPAGER = "sh -c 'col -bx | bat -l man -p'";
+      sessionVariables = {
+        PAGER = "less -R";
+        MANPAGER = "sh -c 'col -bx | bat -l man -p'";
+      };
     };
-  };
 
-  # Zoxide 与 FZF 的 Zsh 初始化放在 zshrc-zim.zsh 中 Zim 之后执行，
-  # 确保 compinit 已就绪且快捷键不被 Zim input 模块覆盖。
-  programs.zoxide = {
-    enable = true;
-    enableZshIntegration = false;
-  };
+    # Zoxide 与 FZF 的 Zsh 初始化放在 zshrc-zim.zsh 中 Zim 之后执行，
+    # 确保 compinit 已就绪且快捷键不被 Zim input 模块覆盖。
+    zoxide = {
+      enable = true;
+      enableZshIntegration = false;
+    };
 
-  programs.fzf = {
-    enable = true;
-    enableZshIntegration = false;
-    defaultCommand = "fd --type f --hidden --follow --exclude .git";
-    fileWidgetCommand = "fd --type f --hidden --follow --exclude .git";
-    # 文件预览只挂在 Ctrl+T，避免 Ctrl+R 搜索命令历史或 fcd 选目录时 bat 报文件不存在。
-    fileWidgetOptions = [
-      "--preview 'bat --style=numbers --color=always --line-range :500 {}'"
-      "--preview-window=right:60%:wrap"
-    ];
-    # 配色由 home/theme.nix 的 catppuccin.fzf 通过 FZF_DEFAULT_OPTS_FILE 注入。
-    defaultOptions = [
-      "--height 40%"
-      "--layout=reverse"
-      "--border"
-      "--inline-info"
-    ];
+    fzf = {
+      enable = true;
+      enableZshIntegration = false;
+      defaultCommand = "fd --type f --hidden --follow --exclude .git";
+      fileWidgetCommand = "fd --type f --hidden --follow --exclude .git";
+      # 文件预览只挂在 Ctrl+T，避免 Ctrl+R 搜索命令历史或 fcd 选目录时 bat 报文件不存在。
+      fileWidgetOptions = [
+        "--preview 'bat --style=numbers --color=always --line-range :500 {}'"
+        "--preview-window=right:60%:wrap"
+      ];
+      # 配色由 home/theme.nix 的 catppuccin.fzf 通过 FZF_DEFAULT_OPTS_FILE 注入。
+      defaultOptions = [
+        "--height 40%"
+        "--layout=reverse"
+        "--border"
+        "--inline-info"
+      ];
+    };
   };
 
   # ==================== Zim 配置部署 ====================

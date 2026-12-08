@@ -17,22 +17,32 @@ in
   networking.hostName = "nixos";
 
   # 与 hardware-configuration.nix 的 subvol 列表合并，确保重启后启用 Btrfs 透明压缩。
-  fileSystems."/".options = [
-    "compress=zstd"
-    "noatime"
-  ];
-  fileSystems."/home".options = [
-    "compress=zstd"
-    "noatime"
-  ];
-  fileSystems."/nix".options = [
-    "compress=zstd"
-    "noatime"
-  ];
-  services.btrfs.autoScrub = {
-    enable = true;
-    interval = "monthly";
-    fileSystems = [ "/" ];
+  fileSystems = {
+    "/".options = [
+      "compress=zstd"
+      "noatime"
+    ];
+    "/home".options = [
+      "compress=zstd"
+      "noatime"
+    ];
+    "/nix".options = [
+      "compress=zstd"
+      "noatime"
+    ];
+  };
+
+  services = {
+    btrfs.autoScrub = {
+      enable = true;
+      interval = "monthly";
+      fileSystems = [ "/" ];
+    };
+
+    # 只自动登录 TTY1；桌面由用户手动执行 niri-session 启动。
+    getty.autologinUser = username;
+
+    libinput.touchpad.sendEventsMode = "disabled";
   };
 
   users.users.${username} = {
@@ -52,11 +62,6 @@ in
     enable = true;
     enableOnBoot = false;
   };
-
-  # 只自动登录 TTY1；桌面由用户手动执行 niri-session 启动。
-  services.getty.autologinUser = username;
-
-  services.libinput.touchpad.sendEventsMode = "disabled";
 
   system.stateVersion = "25.05";
 }
