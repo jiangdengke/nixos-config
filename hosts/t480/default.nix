@@ -30,30 +30,32 @@ in
   #   fileSystems = [ "/" ];
   # };
 
-  # 覆盖 modules/power.nix 的默认设置：电池模式合盖休眠，插电合盖保持运行。
-  services.logind.settings.Login = {
-    HandleLidSwitch = "suspend";
-    HandleLidSwitchExternalPower = "ignore";
-    HandleSuspendKey = "suspend";
-  };
-
-  # T480 双电池（内置 BAT0 + 外置热插拔 BAT1）充电阈值保护与电源策略。
-  services.tlp = {
-    enable = true;
-    settings = {
-      START_CHARGE_THRESH_BAT0 = 75;
-      STOP_CHARGE_THRESH_BAT0 = 80;
-      START_CHARGE_THRESH_BAT1 = 75;
-      STOP_CHARGE_THRESH_BAT1 = 80;
-      CPU_SCALING_GOVERNOR_ON_AC = "performance";
-      CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
-      CPU_ENERGY_PERF_POLICY_ON_AC = "balance_performance";
-      CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
+  services = {
+    # 覆盖 modules/power.nix 的默认设置：电池模式合盖休眠，插电合盖保持运行。
+    logind.settings.Login = {
+      HandleLidSwitch = "suspend";
+      HandleLidSwitchExternalPower = "ignore";
+      HandleSuspendKey = "suspend";
     };
-  };
 
-  # 用于检查和升级 T480 BIOS 与 Thunderbolt 控制器固件（fwupdmgr）。
-  services.fwupd.enable = true;
+    # T480 双电池（内置 BAT0 + 外置热插拔 BAT1）充电阈值保护与电源策略。
+    tlp = {
+      enable = true;
+      settings = {
+        START_CHARGE_THRESH_BAT0 = 75;
+        STOP_CHARGE_THRESH_BAT0 = 80;
+        START_CHARGE_THRESH_BAT1 = 75;
+        STOP_CHARGE_THRESH_BAT1 = 80;
+        CPU_SCALING_GOVERNOR_ON_AC = "performance";
+        CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
+        CPU_ENERGY_PERF_POLICY_ON_AC = "balance_performance";
+        CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
+      };
+    };
+
+    # 用于检查和升级 T480 BIOS 与 Thunderbolt 控制器固件（fwupdmgr）。
+    fwupd.enable = true;
+  };
 
   users.users.${username} = {
     isNormalUser = true;
@@ -75,5 +77,5 @@ in
 
   # 便携笔记本默认保留登录验证与触控板，不开启 TTY1 免密自动登录。
 
-  system.stateVersion = "25.05";
+  system.stateVersion = "26.11";
 }
