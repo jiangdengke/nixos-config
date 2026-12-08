@@ -14,6 +14,7 @@ flake.nix                       # 输入、格式化器、devShell 与多主机�
 Justfile                        # 常用 fmt / lint / eval / test / switch / up 运维入口
 .github/workflows/
   flake-check.yml               # GitHub Actions 静态检查与多主机求值 CI
+  update-flake-lock.yml         # 手动触发云端更新 flake.lock 并验证双主机求值
 hosts/
   nixos/                        # 台式机主机配置与硬件配置
   t480/                         # ThinkPad T480 主机配置与占位硬件配置
@@ -38,7 +39,7 @@ home/
 
 `flake.nix` 负责装配；主机配置决定账户、GPU 和 DAE 服务；`modules/` 提供通用系统设置；`home/` 管理用户环境。用户名只在主机配置中定义，Home Manager 从系统账户继承用户名与主目录。
 
-系统和 Home Manager 的 `stateVersion` 保持 `25.05`。更新依赖不需要修改这两个值。
+台式机（`hosts/nixos`）与共享 `home/` 的 `stateVersion` 保持首次安装时的 `25.05`；全新安装的 ThinkPad T480（`hosts/t480`）系统 `stateVersion` 使用 `26.11`。日常更新依赖不需要修改已装机器的 `stateVersion`。
 
 ## 从旧配置迁移
 
@@ -232,7 +233,7 @@ just switch t480 # 持久切换系统与 Home Manager 配置
 
 Home Manager 随 NixOS 一起部署，不单独执行 `home-manager switch`。Zsh 的 `update` 和 `hmupdate` 都在仓库根目录调用 `nixos-rebuild --flake .`，按本机主机名自动选择 `.#nixos` 或 `.#t480`；`nixconf` 编辑仓库根目录的 `flake.nix`，`zshrc` 编辑本机可写的 `~/.config/zsh/local.zsh`。
 
-推送到 `master` 或提 PR 时，`.github/workflows/flake-check.yml` 会自动执行 `deadnix`、`statix` 与双主机求值检查。
+推送到 `master` 或提 PR 时，`.github/workflows/flake-check.yml` 会自动执行 `deadnix`、`statix` 与双主机求值检查；在无本地 Nix 的机器上，也可通过 GitHub Actions 手动运行 `Update Flake Lock` 工作流（`.github/workflows/update-flake-lock.yml`），在验证通过后自动更新并推送 `flake.lock`。
 
 参考资料：
 
