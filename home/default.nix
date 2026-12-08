@@ -14,6 +14,7 @@
 
   # 用户名与 homeDirectory 由 NixOS 的 Home Manager 集成从系统账户继承。
   programs.home-manager.enable = true;
+  xdg.enable = true;
 
   home = {
     # EDITOR 由 home/nvim/default.nix 的 defaultEditor = true 统一设置。

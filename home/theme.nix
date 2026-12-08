@@ -2,7 +2,7 @@
 {
   catppuccin = {
     enable = true;
-    # 显式按需启用各模块，消除 autoEnable 过渡警告，并避免接管手写布局或 lazy.nvim。
+    # 显式按需启用各模块，消除 autoEnable 过渡警告，并避免接管手写布局配置。
     autoEnable = false;
     flavor = "mocha";
     accent = "teal";
@@ -16,6 +16,7 @@
     kitty.enable = true;
     kvantum.enable = true;
     mpv.enable = true;
+    nvim.enable = true;
     skim.enable = true;
     swaylock.enable = true;
     tmux.enable = true;

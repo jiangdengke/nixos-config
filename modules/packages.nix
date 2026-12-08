@@ -4,6 +4,7 @@
   # 系统级工具；图形应用在 home/apps.nix
   environment.systemPackages = with pkgs; [
     # 基础工具
+    curl # 命令行 HTTP 请求工具
     wget # 命令行下载工具
     git # Git 版本控制工具
 
