@@ -1,0 +1,61 @@
+name: Update Flake Lock
+
+on:
+  workflow_dispatch:
+    inputs:
+      input:
+        description: "可选：仅更新单个 flake 输入（留空则更新全部输入）"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    name: Update flake.lock & Verify Hosts
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
+            experimental-features = nix-command flakes
+
+      - name: Update flake.lock
+        env:
+          TARGET_INPUT: ${{ inputs.input }}
+        run: |
+          if [ -n "$TARGET_INPUT" ]; then
+            nix flake update "$TARGET_INPUT"
+          else
+            nix flake update
+          fi
+
+      - name: Static analysis (deadnix & statix)
+        run: |
+          nix run nixpkgs#deadnix -- --fail flake.nix modules home hosts/*/default.nix
+          nix run nixpkgs#statix -- check . -i 'hosts/*/hardware-configuration.nix'
+
+      - name: Evaluate NixOS configurations
+        run: |
+          nix eval '.#nixosConfigurations.nixos.config.system.build.toplevel.drvPath' --raw --show-trace
+          nix eval '.#nixosConfigurations.t480.config.system.build.toplevel.drvPath' --raw --show-trace
+
+      - name: Commit and push updated flake.lock
+        run: |
+          if git diff --quiet flake.lock; then
+            echo "flake.lock 已是最新，无需提交。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add flake.lock
+          git commit -m ":wrench: chore(deps): 更新 flake.lock 依赖锁定"
+          git push origin HEAD:master

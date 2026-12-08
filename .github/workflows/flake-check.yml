@@ -1,6 +1,7 @@
 name: Nix Flake Check
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - master
