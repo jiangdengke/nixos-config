@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   # 图形应用
@@ -21,6 +21,25 @@
     wemeet
 
     # 开发工具
+    antigravity-cli # Antigravity CLI（agy）
+    # antigravity-ide-fhs # 如需 Antigravity 图形 IDE 时取消注释
     vscode
   ];
+
+  # Kettu 桌面端（通过 ~/Applications/Kettu-x86_64.AppImage 运行）
+  xdg.desktopEntries.kettu = {
+    name = "Kettu";
+    genericName = "AI Agent Workspace";
+    comment = "A beautifully crafted desktop workbench for terminal coding agents.";
+    exec = "${config.home.homeDirectory}/Applications/Kettu-x86_64.AppImage --no-sandbox --ozone-platform=wayland --enable-wayland-ime %U";
+    icon = "${config.home.homeDirectory}/.local/share/icons/kettu.png";
+    terminal = false;
+    categories = [
+      "Development"
+      "Utility"
+    ];
+    settings = {
+      StartupWMClass = "kettu";
+    };
+  };
 }

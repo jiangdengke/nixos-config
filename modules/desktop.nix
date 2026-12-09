@@ -61,4 +61,10 @@
     enable = true;
     openFirewall = true;
   };
+
+  # 支持直接运行 AppImage（如 Kettu 桌面端），保留应用内自动更新能力。
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
 }
