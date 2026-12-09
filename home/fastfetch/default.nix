@@ -10,95 +10,126 @@
         source = "nixos";
         type = "auto";
         padding = {
+          top = 1;
           left = 2;
           right = 4;
         };
-        height = 14;
         color = {
-          "1" = "cyan";
-          "2" = "blue";
+          "1" = "#94e2d5"; # Catppuccin Mocha Teal
+          "2" = "#89b4fa"; # Catppuccin Mocha Blue
         };
       };
 
       display = {
-        separator = ": ";
-        key = {
-          paddingLeft = 2;
-          width = 16;
-        };
+        separator = " ";
+        key.width = 14;
+        percent.type = 9;
       };
-
 
       modules = [
         {
+          type = "title";
+          color = {
+            user = "#94e2d5";
+            at = "#6c7086";
+            host = "#89b4fa";
+          };
+        }
+        {
+          type = "custom";
+          format = "{#38;2;88;91;112}─────────────────────────────────────────";
+        }
+        {
           type = "os";
-          key = " OS";
-          keyColor = "cyan";
-          format = "{2}";
+          key = "╭─  OS";
+          keyColor = "#94e2d5";
+          format = "{2} {12}";
         }
         {
           type = "kernel";
-          key = " Kernel";
-          keyColor = "cyan";
+          key = "├─  Kernel";
+          keyColor = "#94e2d5";
           format = "{2}";
         }
         {
           type = "packages";
-          key = " Packages";
-          keyColor = "green";
+          key = "├─  Pkgs";
+          keyColor = "#94e2d5";
         }
         {
-          type = "shell";
-          key = " Shell";
-          keyColor = "yellow";
+          type = "uptime";
+          key = "╰─  Uptime";
+          keyColor = "#94e2d5";
         }
+        "break"
         {
           type = "wm";
-          key = " WM";
-          keyColor = "yellow";
+          key = "╭─  WM";
+          keyColor = "#cba6f7";
           format = "{2}";
         }
         {
           type = "terminal";
-          key = " Terminal";
-          keyColor = "yellow";
+          key = "├─  Term";
+          keyColor = "#cba6f7";
+        }
+        {
+          type = "shell";
+          key = "├─  Shell";
+          keyColor = "#cba6f7";
+        }
+        {
+          type = "terminalfont";
+          key = "├─  Font";
+          keyColor = "#cba6f7";
+          format = "{2}";
         }
         {
           type = "display";
-          key = "󰍹 Display";
-          keyColor = "green";
+          key = "╰─ 󰍹 Display";
+          keyColor = "#cba6f7";
+          compactType = "original";
         }
+        "break"
         {
           type = "cpu";
-          key = " CPU";
-          keyColor = "blue";
+          key = "╭─  CPU";
+          keyColor = "#89b4fa";
           format = "{1} @ {7}";
         }
         {
           type = "gpu";
-          key = "󰢮 GPU";
-          keyColor = "blue";
-          format = "{1} {2}";
+          key = "├─ 󰢮 GPU";
+          keyColor = "#89b4fa";
+          format = "{2}";
         }
         {
           type = "memory";
-          key = "󰍛 Memory";
-          keyColor = "magenta";
+          key = "├─ 󰍛 Memory";
+          keyColor = "#a6e3a1";
         }
         {
           type = "disk";
-          key = "󰋊 Disk";
-          keyColor = "magenta";
+          key = "├─ 󰋊 Disk";
+          keyColor = "#a6e3a1";
           folders = [ "/" ];
         }
         {
-          type = "uptime";
-          key = " Uptime";
-          keyColor = "red";
+          type = "battery";
+          key = "├─ 󰁹 Battery";
+          keyColor = "#f9e2af";
+          format = "{4} [{5}]";
         }
         {
+          type = "localip";
+          key = "╰─ 󰩟 LocalIP";
+          keyColor = "#74c7ec";
+          compact = true;
+        }
+        "break"
+        {
           type = "colors";
-          paddingLeft = 2;
+          paddingLeft = 3;
           symbol = "circle";
         }
       ];

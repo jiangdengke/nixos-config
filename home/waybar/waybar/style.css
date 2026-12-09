@@ -4,183 +4,197 @@
   border: none;
   border-radius: 0px;
   font-family: "Maple Mono NF CN", "Noto Sans CJK SC", "WenQuanYi Zen Hei";
-  font-weight: 500;
+  font-weight: 600;
   font-size: 13px;
   min-height: 0px;
 }
 
 window#waybar {
   background: transparent;
-  color: @foreground;
+  color: @text;
 }
-
 
 tooltip {
-  background: @overlay;
+  background: alpha(@base, 0.94);
   color: @text;
-  border-radius: 10px;
-  border: 2px solid @accent;
-  padding: 12px;
-  font-family: "Maple Mono NF CN", "Noto Sans CJK SC", "WenQuanYi Zen Hei";
+  border-radius: 12px;
+  border: 1.5px solid @accent;
+  padding: 10px 14px;
 }
 
-/* 日历 tooltip 特殊样式 */
-tooltip.clock {
-  padding: 16px;
-  min-width: 280px;
-  font-family: "Maple Mono NF CN", "Noto Sans CJK SC", "WenQuanYi Zen Hei";
+tooltip label {
+  color: @text;
+}
+
+/* ===== 悬浮毛玻璃胶囊分组 ===== */
+#left-clock,
+#left-perf,
+#center-niri,
+#right-tray,
+#right-status {
+  background: alpha(@base, 0.86);
+  border: 1px solid alpha(@surface1, 0.85);
+  border-radius: 14px;
+  padding: 0px 6px;
+}
+
+/* ===== 各模块统一内边距与悬停过渡 ===== */
+#custom-nix,
+#clock,
+#cpu,
+#memory,
+#window,
+#tray,
+#custom-notification,
+#network,
+#backlight,
+#pulseaudio,
+#battery {
+  padding: 0px 9px;
+  margin: 3px 1px;
+  border-radius: 10px;
+  background: transparent;
+  color: @text;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#custom-nix:hover,
+#clock:hover,
+#cpu:hover,
+#memory:hover,
+#custom-notification:hover,
+#network:hover,
+#backlight:hover,
+#pulseaudio:hover,
+#battery:hover {
+  background: alpha(@surface0, 0.9);
+}
+
+/* ===== 左侧：NixOS 启动器 + 时钟 + 性能 ===== */
+#custom-nix {
+  color: @accent;
+  font-size: 15px;
+  padding: 0px 8px 0px 10px;
+}
+
+#clock {
+  color: @text;
+  padding-right: 11px;
+}
+
+#cpu {
+  color: @sapphire;
+}
+
+#memory {
+  color: @mauve;
+}
+
+/* ===== 中央：Niri 工作区 + 窗口标题 ===== */
+#workspaces {
+  padding: 0px 4px;
+  margin: 3px 2px;
 }
 
 #workspaces button {
-  box-shadow: none;
-  text-shadow: none;
-  padding: 0px;
-  border-radius: 8px;
-  margin-top: 2px;
-  margin-bottom: 2px;
-  padding-left: 2px;
-  padding-right: 2px;
-  color: @muted;
-  transition: all 0.3s ease;
+  padding: 0px 6px;
+  margin: 1px 2px;
+  border-radius: 9px;
+  color: @overlay1;
+  background: transparent;
+  transition: all 0.25s ease;
+}
+
+#workspaces button:hover {
+  background: alpha(@surface0, 0.9);
+  color: @text;
 }
 
 #workspaces button.active {
   background: @accent;
-  color: @base;
-  margin-left: 2px;
-  padding-left: 11px;
-  padding-right: 11px;
-  margin-right: 2px;
-  transition: all 0.3s ease;
+  color: @crust;
+  padding: 0px 12px;
 }
 
-#workspaces button:hover {
-  background: @overlay;
-  color: @text;
-  padding-left: 2px;
-  padding-right: 2px;
-  transition: all 0.3s ease;
+#workspaces button.urgent {
+  background: @red;
+  color: @crust;
 }
 
-#custom-power,
-#clock,
-#battery,
-#pulseaudio,
-#bluetooth,
-#custom-bluetooth,
-#network,
-#workspaces,
-#tray,
-#backlight,
-#custom-gpu,
-#custom-button,
-#window,
-#cpu,
-#memory,
-#custom-notification,
-#custom-l_end,
-#custom-r_end,
-#custom-sl_end,
-#custom-sr_end,
-#custom-rl_end,
-#custom-rr_end {
-  color: @text;
-  background: @background;
-  opacity: 1;
-  margin: 3px 0px 3px 0px;
-  padding-left: 4px;
-  padding-right: 4px;
+#window {
+  color: @subtext1;
+  font-weight: 500;
+  padding: 0px 10px 0px 6px;
+}
+
+/* ===== 右侧：托盘 + 通知 + 状态 ===== */
+#tray {
+  padding: 0px 8px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+}
+
+#custom-notification {
+  color: @overlay1;
+  padding: 0px 10px;
 }
 
 #custom-notification.notification {
-  color: @urgent;
+  color: @peach;
 }
 
-#custom-notification.dnd-notification {
-  color: @warning;
-}
-
-#custom-notification.none,
+#custom-notification.dnd-notification,
 #custom-notification.dnd-none {
-  color: @muted;
+  color: @yellow;
 }
 
-#workspaces,
-#tray {
-  padding: 0px;
+#network {
+  color: @sky;
 }
 
-#custom-r_end {
-  border-radius: 0px 12px 12px 0px;
-  margin-right: 8px;
-  padding-right: 0px;
+#network.disconnected {
+  color: @red;
 }
 
-#custom-l_end {
-  border-radius: 12px 0px 0px 12px;
-  margin-left: 8px;
-  padding-left: 0px;
+#backlight {
+  color: @yellow;
 }
 
-#custom-sr_end {
-  border-radius: 0px;
-  margin-right: 8px;
-  padding-right: 0px;
+#pulseaudio {
+  color: @blue;
 }
 
-#custom-sl_end {
-  border-radius: 0px;
-  margin-left: 8px;
-  padding-left: 0px;
+#pulseaudio.muted {
+  color: @overlay0;
 }
 
-#custom-rr_end {
-  border-radius: 0px 7px 7px 0px;
-  margin-right: 8px;
-  padding-right: 0px;
+#battery {
+  color: @green;
 }
 
-#custom-rl_end {
-  border-radius: 7px 0px 0px 7px;
-  margin-left: 8px;
-  padding-left: 0px;
+#battery.charging,
+#battery.plugged {
+  color: @teal;
 }
 
-/* 窗口标题高亮 */
-#window {
-  color: @accent;
-  font-weight: 600;
+#battery.warning:not(.charging) {
+  color: @yellow;
 }
 
-/* 时钟高亮 */
-#clock {
-  font-weight: 600;
-}
-
-/* 特殊状态颜色 */
-#battery.charging {
-  color: @success;
-}
-
-#battery.warning {
-  color: @warning;
-}
-
-#battery.critical {
-  color: @urgent;
+#battery.critical:not(.charging) {
+  color: @crust;
+  background: @red;
   animation: blink 1s linear infinite;
 }
 
 @keyframes blink {
   50% {
-    opacity: 0.5;
+    opacity: 0.65;
   }
-}
-
-#pulseaudio.muted {
-  color: @muted;
-}
-
-#network.disconnected {
-  color: @urgent;
 }
