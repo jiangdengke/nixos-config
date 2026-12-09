@@ -20,15 +20,7 @@ in
   # 若个别 T480 屏幕面板在 Kaby Lake 默认的 PSR2 下出现闪屏，可取消下面注释（并将函数参数改为 { lib, pkgs, ... }:）：
   # boot.kernelParams = lib.mkAfter [ "i915.enable_psr=0" ];
 
-  # 若按 README 使用 Btrfs 三子卷（root / home / nix）分区，可取消以下注释启用压缩与定期校验：
-  # fileSystems."/".options = [ "compress=zstd" "noatime" ];
-  # fileSystems."/home".options = [ "compress=zstd" "noatime" ];
-  # fileSystems."/nix".options = [ "compress=zstd" "noatime" ];
-  # services.btrfs.autoScrub = {
-  #   enable = true;
-  #   interval = "monthly";
-  #   fileSystems = [ "/" ];
-  # };
+  # 挂载 Btrfs 三子卷时由 hardware-configuration.nix 自动保留 compress=zstd,noatime。
 
   services = {
     # 覆盖 modules/power.nix 的默认设置：电池模式合盖休眠，插电合盖保持运行。
@@ -36,6 +28,15 @@ in
       HandleLidSwitch = "suspend";
       HandleLidSwitchExternalPower = "ignore";
       HandleSuspendKey = "suspend";
+    };
+
+    # 允许通过 SSH 远程管理 T480（防火墙自动放行 22 端口）。
+    openssh.enable = true;
+
+    btrfs.autoScrub = {
+      enable = true;
+      interval = "monthly";
+      fileSystems = [ "/" ];
     };
 
     # T480 双电池（内置 BAT0 + 外置热插拔 BAT1）充电阈值保护与电源策略。
