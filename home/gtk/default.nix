@@ -83,6 +83,7 @@
 
   # 光标主题（自动导出 XCURSOR_THEME 与 XCURSOR_SIZE）
   home.pointerCursor = {
+    enable = true;
     name = "Bibata-Modern-Ice";
     package = pkgs.bibata-cursors;
     size = 24;
