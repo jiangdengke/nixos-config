@@ -11,6 +11,12 @@
     btop.enable = true;
     delta.enable = true;
     eza.enable = true;
+    fcitx5 = {
+      enable = true;
+      # 由 home/fcitx5/classicui.conf 维护完整字号与外观选项，此处仅安装圆角主题包。
+      apply = false;
+      enableRounded = true;
+    };
     fzf.enable = true;
     gtk.icon.enable = true;
     kitty.enable = true;

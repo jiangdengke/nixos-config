@@ -29,13 +29,5 @@
         ${pkgs.systemd}/bin/systemctl --user try-restart fcitx5-daemon.service || true
       '';
     };
-    ".local/share/fcitx5/themes/macOS-dark" = {
-      source = ./macOS-dark;
-      recursive = true;
-    };
-    ".local/share/fcitx5/themes/macOS-dark-png" = {
-      source = ./macOS-dark-png;
-      recursive = true;
-    };
   };
 }
