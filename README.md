@@ -11,7 +11,7 @@
 | Flake 输出 | 设备 | 显卡与硬件 | 磁盘与电源策略 | 登录 / 触控板 / DAE | `system.stateVersion` |
 | --- | --- | --- | --- | --- | --- |
 | `.#nixos` | 台式机 | NVIDIA（含 Niri 显存池限制与 `nvtop`） | Btrfs 三子卷（`zstd` + 按月 `autoScrub`） | TTY1 自动登录 · 禁用触控板 · 启用 DAE | `25.05` |
-| `.#t480` | ThinkPad T480 | Intel UHD 620 + `nixos-hardware`（`throttled` / 小红点） | 不绑定分区方案 · 合盖休眠 · TLP 双电池 75%–80% · `fwupd` | 手动登录 · 启用触控板 · 默认关闭 DAE | `26.11` |
+| `.#t480` | ThinkPad T480 | Intel UHD 620 + `nixos-hardware`（`throttled` / 小红点） | Btrfs / ext4 均可 · 合盖休眠 · TLP 双电池 75%–80% · `fwupd` | `greetd + tuigreet` 登录 · 启用触控板 · 开启 SSH · 默认关闭 DAE | `26.11` |
 
 > 日常升级 `flake.lock` 依赖时，不需要也不应修改已安装主机的 `stateVersion`。
 
@@ -32,6 +32,7 @@ modules/
   boot.nix / power.nix           # systemd-boot、ZRAM(zstd)+sysctl、journald 限额与 smartd
   desktop.nix                    # PipeWire、RTKit、swaylock PAM、Portal、默认终端、蓝牙与 LocalSend
   nvidia-gpu.nix / intel-gpu.nix # 显卡模块（由各主机按需导入）
+  greetd.nix                     # 轻量 greetd + tuigreet 登录界面（自动拉起 niri-session）
   dae/default.nix                # 可选 DAE 服务（运行时读取 /etc/dae/config.dae）
 home/
   default.nix                    # 通用环境、XDG、PATH 与模块入口
@@ -142,11 +143,8 @@ reboot
 
 ### 5. 首次进入桌面与硬件收尾
 
-登录后手动启动 Niri（当前未配置自动拉起图形会话）：
-
-```bash
-niri-session
-```
+- ThinkPad T480（`.#t480`）：开机会直接进入 `greetd + tuigreet` 终端风登录界面，输完密码自动拉起 `niri-session`。
+- 台式机（`.#nixos`）：在 TTY1 自动登录后手动执行 `niri-session`。
 
 Waybar、Polkit、Fcitx5（Wayland 原生前端）、cliphist 与 swaybg-random（仅在 `~/Pictures/Wallpapers` 存在时运行）均由 systemd 用户服务自动管理；XWayland Satellite 由 Niri 按需拉起。
 
