@@ -14,11 +14,12 @@
         "https://mirror.sjtu.edu.cn/nix-channels/store"
         "https://cache.nixos.org/"
       ];
-      # 缩短连接与卡顿超时并提高并发和重试次数，弱网时更快切换可用源。
+      # 缩短连接与卡顿超时并采用温和并发，避免高并发打断笔记本 Wi-Fi 连接。
       connect-timeout = 10;
       stalled-download-timeout = 60;
       download-attempts = 5;
-      http-connections = 50;
+      http-connections = 16;
+      max-substitution-jobs = 8;
     };
 
     gc = {

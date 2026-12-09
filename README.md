@@ -126,10 +126,11 @@ nixos-generate-config --root /mnt --show-hardware-config > hosts/t480/hardware-c
 export NIX_CONFIG="
 experimental-features = nix-command flakes
 substituters = https://mirrors.ustc.edu.cn/nix-channels/store https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store https://mirror.sjtu.edu.cn/nix-channels/store https://cache.nixos.org/
-connect-timeout = 10
-stalled-download-timeout = 60
+connect-timeout = 15
+stalled-download-timeout = 90
 download-attempts = 5
-http-connections = 50
+http-connections = 8
+max-substitution-jobs = 4
 "
 
 nixos-install --flake '.#t480'   # 台式机改为 '.#nixos'
