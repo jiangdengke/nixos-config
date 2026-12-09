@@ -71,8 +71,9 @@
     "on-click": "toggle-rofi.sh"
   },
 
-  // ===== 时钟（Catppuccin Mocha 日历配色，右键切换年/月视图）=====
+  // ===== 时钟（en_US.UTF-8 确保周标题严格 2 字符等宽不错位，右键切换年/月视图）=====
   "clock": {
+    "locale": "en_US.UTF-8",
     "format": "󰥔 {:%H:%M}",
     "format-alt": "󰃭 {:%m-%d %a  %H:%M}",
     "tooltip-format": "<tt><small>{calendar}</small></tt>",
@@ -85,7 +86,7 @@
         "months": "<span color='#94e2d5'><b>{}</b></span>",
         "days": "<span color='#cdd6f4'>{}</span>",
         "weekdays": "<span color='#f9e2af'><b>{}</b></span>",
-        "today": "<span color='#1e1e2e' background='#94e2d5'><b> {} </b></span>"
+        "today": "<span color='#1e1e2e' background='#94e2d5'><b>{}</b></span>"
       }
     },
     "actions": {
