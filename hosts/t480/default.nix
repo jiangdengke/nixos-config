@@ -57,6 +57,9 @@ in
 
     # 用于检查和升级 T480 BIOS 与 Thunderbolt 控制器固件（fwupdmgr）。
     fwupd.enable = true;
+
+    # throttled 依赖 UPower D-Bus 服务监听电源/电池状态切换。
+    upower.enable = true;
   };
 
   users.users.${username} = {
