@@ -55,7 +55,10 @@
 
     # 数据库相关工具
     dbeaver-bin    # 通用数据库管理工具
-    mycli          # MySQL 命令行客户端，带自动补全和语法高亮
+    # 上游锁定版本中 mycli 2.20.0 要求 pycryptodomex~=3.23.0，放宽以兼容 3.24.1。
+    (mycli.overridePythonAttrs (old: {
+      pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "pycryptodomex" ];
+    }))
     pgcli          # PostgreSQL 命令行客户端，带自动补全和语法高亮
   ];
 
