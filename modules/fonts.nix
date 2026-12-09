@@ -7,6 +7,7 @@
       enable = true;
       defaultFonts = {
         monospace = [
+          "Maple Mono NF CN"
           "CaskaydiaCove Nerd Font Mono"
           "MesloLGL Nerd Font"
           "MesloLGL Nerd Font Mono"
@@ -14,18 +15,18 @@
           "JetBrains Mono"
         ];
         sansSerif = [
-          "MesloLGL Nerd Font"
+          "Maple Mono NF CN"
           "Noto Sans CJK SC"
           "WenQuanYi Zen Hei"
         ];
         serif = [
-          "MesloLGL Nerd Font"
           "Noto Serif CJK SC"
           "WenQuanYi Zen Hei"
         ];
       };
     };
     packages = with pkgs; [
+      maple-mono.NF-CN
       noto-fonts
       noto-fonts-cjk-sans
       noto-fonts-cjk-serif

@@ -11,20 +11,16 @@
     # Kitty 详细配置选项
     settings = {
       # ==================== 字体配置 ====================
-      # 普通文本使用的字体（MesloLGL 更粗更清晰）
-      font_family = "MesloLGL Nerd Font";
+      # 与本机 Mac Kitty 保持一致：Maple Mono NF CN（圆润、手写斜体、内置中文与 Nerd Font 图标）
+      font_family = "Maple Mono NF CN";
+      bold_font = "auto";
+      italic_font = "auto";
+      bold_italic_font = "auto";
 
-      # 粗体文本使用的字体
-      bold_font = "MesloLGL Nerd Font Bold";
-
-      # 斜体文本使用的字体
-      italic_font = "MesloLGL Nerd Font Italic";
-
-      # 粗斜体文本使用的字体
-      bold_italic_font = "MesloLGL Nerd Font Bold Italic";
-
-      # 字体大小（调整为 10 更舒适）
-      font_size = 12;
+      # 1080p 屏幕舒适字号，115% 行高，光标处自动拆开连字方便阅读编辑
+      font_size = 13;
+      modify_font = "cell_height 115%";
+      disable_ligatures = "cursor";
 
       # ==================== 光标配置 ====================
       # 光标形状：block（方块）、beam（竖线）、underline（下划线）
@@ -33,8 +29,10 @@
       # 光标闪烁间隔（0 表示不闪烁，单位：秒）
       cursor_blink_interval = 0;
 
-      # 光标轨迹效果（HyDE 风格：移动时有拖尾）
-      cursor_trail = 1;
+      # 光标轨迹效果（与本机 Mac Kitty 一致）
+      cursor_trail = 3;
+      cursor_trail_decay = "0.1 0.4";
+      cursor_trail_start_threshold = 2;
 
       # ==================== 滚动配置 ====================
       # 回滚缓冲区行数（保存的历史记录行数）

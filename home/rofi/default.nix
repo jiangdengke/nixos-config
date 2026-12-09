@@ -7,7 +7,7 @@
     package = pkgs.rofi;
 
     settings = {
-      font = "MesloLGL Nerd Font 11";
+      font = "Maple Mono NF CN 11";
       modi = "drun,run,window,ssh";
       show-icons = true; # 显示应用图标
       icon-theme = "Papirus-Dark"; # 与 GTK 深色图标主题保持一致

@@ -30,8 +30,8 @@
 
     # 字体
     font = {
-      package = pkgs.nerd-fonts.meslo-lg;
-      name = "MesloLGL Nerd Font 11";
+      package = pkgs.maple-mono.NF-CN;
+      name = "Maple Mono NF CN 11";
     };
 
     # GTK3 额外配置
