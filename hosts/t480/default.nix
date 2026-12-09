@@ -11,6 +11,7 @@ in
     ./hardware-configuration.nix
     ../../modules
     ../../modules/intel-gpu.nix
+    ../../modules/greetd.nix
     # 如需在 T480 上启用 DAE，先安装 /etc/dae/config.dae，再取消下面一行注释。
     # ../../modules/dae
   ];
@@ -76,7 +77,7 @@ in
     enableOnBoot = false;
   };
 
-  # 便携笔记本默认保留登录验证与触控板，不开启 TTY1 免密自动登录。
+  # 便携笔记本默认使用 greetd + tuigreet 登录并保留触控板，不开启 TTY1 免密自动登录。
 
   system.stateVersion = "26.11";
 }
