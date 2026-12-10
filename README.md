@@ -8,10 +8,10 @@
 
 所有主机共用用户 `jdk` 与统一的 `home/` 用户环境（`home.stateVersion = "25.05"`）：
 
-| Flake 输出 | 设备 | 显卡与硬件 | 磁盘与电源策略 | 登录 / 触控板 / DAE | `system.stateVersion` |
+| Flake 输出 | 设备 | 显卡与硬件 | 磁盘与电源策略 | 登录 / 触控板 / 代理 | `system.stateVersion` |
 | --- | --- | --- | --- | --- | --- |
 | `.#nixos` | 台式机 | NVIDIA（含 Niri 显存池限制与 `nvtop`） | Btrfs 三子卷（`zstd` + 按月 `autoScrub`） | TTY1 自动登录 · 禁用触控板 · 启用 DAE | `25.05` |
-| `.#t480` | ThinkPad T480 | Intel UHD 620 + `nixos-hardware`（`throttled` / 小红点） | Btrfs / ext4 均可 · 合盖休眠 · TLP 双电池 75%–80% · `fwupd` | `greetd + tuigreet` 登录 · 启用触控板 · 开启 SSH · 启用 DAE | `26.11` |
+| `.#t480` | ThinkPad T480 | Intel UHD 620 + `nixos-hardware`（`throttled` / 小红点） | Btrfs / ext4 均可 · 合盖休眠 · TLP 双电池 75%–80% · `fwupd` | `greetd + tuigreet` 登录 · 启用触控板 · 开启 SSH · 启用 Mihomo | `26.11` |
 
 > 日常升级 `flake.lock` 依赖时，不需要也不应修改已安装主机的 `stateVersion`。
 
@@ -34,6 +34,7 @@ modules/
   nvidia-gpu.nix / intel-gpu.nix # 显卡模块（由各主机按需导入）
   greetd.nix                     # 轻量 greetd + tuigreet 登录界面（自动拉起 niri-session）
   dae/default.nix                # 可选 DAE 服务（运行时读取 /etc/dae/config.dae）
+  mihomo/default.nix             # 可选 Mihomo TUN 服务（运行时读取 /etc/mihomo/config.yaml）
 home/
   default.nix                    # 通用环境、XDG、PATH 与模块入口
   theme.nix                      # Catppuccin Mocha Teal 统一配色入口（catppuccin/nix）
@@ -113,9 +114,12 @@ cd nixos-config
 nixos-generate-config --root /mnt --show-hardware-config > hosts/t480/hardware-configuration.nix
 ```
 
-- 如果主机启用了 `../../modules/dae`（`nixos` 与 `t480` 均已启用），先安装私有配置：
+- 按目标主机先安装对应的代理私有配置（`.#nixos` 用 `dae`，`.#t480` 用 `mihomo`）：
   ```bash
+  # .#nixos
   install -Dm600 /path/to/private/config.dae /mnt/etc/dae/config.dae
+  # .#t480
+  install -Dm600 /path/to/private/config.yaml /mnt/etc/mihomo/config.yaml
   ```
 - 如果在 T480 上使用了上面的 Btrfs 三子卷，可按需取消 `hosts/t480/default.nix` 中的 Btrfs 压缩与 `autoScrub` 注释。
 
@@ -176,7 +180,7 @@ fwupdmgr refresh && fwupdmgr get-updates
 
 以下本机私有配置不由 Git 跟踪，按需在目标机器创建：
 
-- **DAE 代理配置**：`/etc/dae/config.dae`（权限 `600`，由 systemd `LoadCredential` 读取，不进入 Nix store）。
+- **代理私有配置**：`.#nixos` 使用 `/etc/dae/config.dae`，`.#t480` 使用 `/etc/mihomo/config.yaml`（权限均为 `600`，由 systemd `LoadCredential` 读取，不进入 Nix store；修改后需 `sudo systemctl restart dae` / `mihomo` 生效）。
 - **本机 Shell 与 API 凭据**：`~/.config/zsh/local.zsh`（权限 `600`，按需设置 `ANTHROPIC_*` / `OPENAI_*` 等环境变量）：
   ```bash
   install -d -m700 "$HOME/.config/zsh"

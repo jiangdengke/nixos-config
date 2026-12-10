@@ -12,8 +12,8 @@ in
     ../../modules
     ../../modules/intel-gpu.nix
     ../../modules/greetd.nix
-    # DAE 透明代理（运行时通过 LoadCredential 读取 /etc/dae/config.dae，不入库）。
-    ../../modules/dae
+    # Mihomo（Clash Meta）TUN 透明代理（运行时通过 LoadCredential 读取 /etc/mihomo/config.yaml，不入库）。
+    ../../modules/mihomo
   ];
 
   networking.hostName = "t480";
