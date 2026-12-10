@@ -189,7 +189,6 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
     Mod+D hotkey-overlay-title="Run an Application: rofi" { spawn "toggle-rofi.sh"; }
-    Mod+V hotkey-overlay-title="Toggle Clipboard History: cliphist + rofi" { spawn "toggle-cliphist"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn "sh" "-c" "pkill orca || exec orca"; }
 
@@ -334,7 +333,7 @@ binds {
     Mod+Shift+Equal { set-window-height "+10%"; }
 
     // 浮动、标签页以及布局切换
-    // Mod+V { toggle-window-floating; }  // 已改用于剪贴板历史
+    Mod+V { toggle-window-floating; }
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
     Mod+W { toggle-column-tabbed-display; }
     // 如需把 Mod+Space/Shift+Space 作为布局切换，可改为：

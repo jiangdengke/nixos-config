@@ -40,7 +40,7 @@ home/
   theme.nix                      # Catppuccin Mocha Teal 统一配色入口（catppuccin/nix）
   desktop.nix                    # 图形应用与 Wayland 会话组件（Niri / Waybar / Rofi / SwayNC / Fcitx5 / Kitty）
   dev/                           # Go、Python、PHP 工具链
-  programs/                      # CLI 工具、Git/Delta、SSH、Syncthing 与剪贴板脚本
+  programs/                      # CLI 工具、Git/Delta、SSH 与 Syncthing
   nvim/ / zsh/ / yazi/           # 轻量默认 Neovim、Zsh（Zim+zoxide+fzf）与 Yazi（声明式插件）
 ```
 
@@ -150,7 +150,7 @@ reboot
 - ThinkPad T480（`.#t480`）：开机会直接进入 `greetd + tuigreet` 终端风登录界面，输完密码自动拉起 `niri-session`。
 - 台式机（`.#nixos`）：在 TTY1 自动登录后手动执行 `niri-session`。
 
-Waybar、Polkit、Fcitx5（Wayland 原生前端）、cliphist 与 swaybg-random（仅在 `~/Pictures/Wallpapers` 存在时运行）均由 systemd 用户服务自动管理；XWayland Satellite 由 Niri 按需拉起。
+Waybar、Polkit、Fcitx5（Wayland 原生前端）与 swaybg-random（仅在 `~/Pictures/Wallpapers` 存在时运行）均由 systemd 用户服务自动管理；XWayland Satellite 由 Niri 按需拉起。
 
 ThinkPad T480 首次开机后，建议检查一次 BIOS 与 Thunderbolt 控制器固件更新：
 
