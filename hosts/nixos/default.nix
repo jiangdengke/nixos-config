@@ -57,6 +57,9 @@ in
   };
   home-manager.users.${username} = ../../home;
 
+  # 台式机同时配置了磁盘 Swap 分区，避免沿用纯 ZRAM 的高 swappiness（180）过度换出到磁盘。
+  boot.kernel.sysctl."vm.swappiness" = 60;
+
   # 按需通过 systemd socket 激活 Docker，匹配用户环境中的 docker-compose。
   virtualisation.docker = {
     enable = true;

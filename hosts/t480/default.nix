@@ -32,7 +32,16 @@ in
     };
 
     # 允许通过 SSH 远程管理 T480（防火墙自动放行 22 端口）。
-    openssh.enable = true;
+    # 先加固安全基线（禁止 root 登录并限制允许用户）；配置好 ~/.ssh/authorized_keys 后建议取消注释禁用密码认证。
+    openssh = {
+      enable = true;
+      settings = {
+        PermitRootLogin = "no";
+        AllowUsers = [ username ];
+        # PasswordAuthentication = false;
+        # KbdInteractiveAuthentication = false;
+      };
+    };
 
     btrfs.autoScrub = {
       enable = true;
@@ -73,6 +82,9 @@ in
     # 密码由安装时的 passwd 设置，不写入仓库。
   };
   home-manager.users.${username} = ../../home;
+
+  # T480 仅 8 GiB 内存且无磁盘 Swap，提高 ZRAM 比例以扩大内存压缩缓冲、降低 OOM 风险。
+  zramSwap.memoryPercent = 100;
 
   # 按需通过 systemd socket 激活 Docker，减少笔记本常驻后台耗电。
   virtualisation.docker = {
