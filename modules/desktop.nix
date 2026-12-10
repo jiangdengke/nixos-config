@@ -62,7 +62,7 @@
     openFirewall = true;
   };
 
-  # 支持直接运行 AppImage（如 Kettu 桌面端），保留应用内自动更新能力。
+  # 保留第三方 AppImage 运行支持（Kettu 已改为原生 Nix 打包以摆脱 bwrap 沙箱限制）。
   programs.appimage = {
     enable = true;
     binfmt = true;
