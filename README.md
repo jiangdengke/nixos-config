@@ -33,7 +33,7 @@ modules/
   desktop.nix                    # PipeWire、RTKit、swaylock PAM、Portal、默认终端、蓝牙与 LocalSend
   nvidia-gpu.nix / intel-gpu.nix # 显卡模块（由各主机按需导入）
   greetd.nix                     # 轻量 greetd + tuigreet 登录界面（自动拉起 niri-session）
-  dae/                           # 可选 DAE 服务与本机订阅过滤同步（运行时读取 /etc/dae/config.dae）
+  dae/default.nix                # 可选 DAE 服务（运行时读取 /etc/dae/config.dae）
 home/
   default.nix                    # 通用环境、XDG、PATH 与模块入口
   theme.nix                      # Catppuccin Mocha Teal 统一配色入口（catppuccin/nix）
@@ -176,7 +176,7 @@ fwupdmgr refresh && fwupdmgr get-updates
 
 以下本机私有配置不由 Git 跟踪，按需在目标机器创建：
 
-- **DAE 代理配置**：`/etc/dae/config.dae`（权限 `600`，由 systemd `LoadCredential` 读取，不进入 Nix store）；若本机还存在 `/etc/dae/sub-url`（权限 `600`），`dae-sub-sync.timer` 会定期拉取并过滤不兼容节点后原地刷新 `AUTO-NODES` 区块。
+- **DAE 代理配置**：`/etc/dae/config.dae`（权限 `600`，由 systemd `LoadCredential` 读取，不进入 Nix store）。
 - **本机 Shell 与 API 凭据**：`~/.config/zsh/local.zsh`（权限 `600`，按需设置 `ANTHROPIC_*` / `OPENAI_*` 等环境变量）：
   ```bash
   install -d -m700 "$HOME/.config/zsh"
