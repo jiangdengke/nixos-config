@@ -29,7 +29,8 @@ tooltip label {
 /* ===== 悬浮毛玻璃胶囊分组 ===== */
 #left-clock,
 #left-perf,
-#center-niri,
+#left-window,
+#center-workspaces,
 #right-tray,
 #right-status {
   background: alpha(@base, 0.86);
@@ -92,7 +93,17 @@ tooltip label {
   color: @mauve;
 }
 
-/* ===== 中央：Niri 工作区 + 窗口标题 ===== */
+#cpu.warning,
+#memory.warning {
+  color: @yellow;
+}
+
+#cpu.critical,
+#memory.critical {
+  color: @red;
+}
+
+/* ===== 左侧窗口标题与中央工作区 ===== */
 #workspaces {
   padding: 0px 4px;
   margin: 3px 2px;
@@ -126,7 +137,7 @@ tooltip label {
 #window {
   color: @subtext1;
   font-weight: 500;
-  padding: 0px 10px 0px 6px;
+  padding: 0px 10px;
 }
 
 /* ===== 右侧：托盘 + 通知 + 状态 ===== */

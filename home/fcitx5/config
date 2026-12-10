@@ -1,0 +1,31 @@
+[Hotkey]
+# 按住修饰键时允许轮换切换输入法
+EnumerateWithTriggerKeys=True
+# 仅修饰键（如单击 Shift）的触发时限（毫秒），避免按住 Shift 打大写字母或快捷键时误切
+ModifierOnlyKeyTimeout=250
+
+[Hotkey/TriggerKeys]
+0=Shift_L
+1=Shift_R
+2=Control+space
+
+# 清空默认临时切换键，避免与主触发键 Shift_L 冲突
+[Hotkey/AltTriggerKeys]
+
+[Behavior]
+# 默认英文起步，单击左/右 Shift 可直接切入中文拼音
+ActiveByDefault=False
+# 所有窗口共享输入法状态，切换窗口不会意外退回英文
+ShareInputState=All
+# 重新聚焦窗口时不重置输入状态
+resetStateWhenFocusIn=No
+PreeditEnabledByDefault=True
+ShowInputMethodInformation=True
+showInputMethodInformationWhenFocusIn=False
+CompactInputMethodInformation=True
+ShowFirstInputMethodInformation=True
+DefaultPageSize=7
+PreloadInputMethod=True
+AllowInputMethodForPassword=False
+ShowPreeditForPassword=False
+AutoSavePeriod=30

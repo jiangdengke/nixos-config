@@ -16,6 +16,12 @@
     };
   };
   home.file = {
+    ".config/fcitx5/config" = {
+      source = ./config;
+      onChange = ''
+        ${pkgs.systemd}/bin/systemctl --user try-restart fcitx5-daemon.service || true
+      '';
+    };
     ".config/fcitx5/conf/classicui.conf" = {
       source = ./classicui.conf;
       # 用 systemd try-restart 平滑重载，避免 pkill 导致 status=0 退出后不再自动拉起。
