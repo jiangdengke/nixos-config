@@ -1,7 +1,7 @@
 # 常用 NixOS 运维与检查入口（进入 `nix develop` 后即可直接使用 `just`）。
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-host := "nixos"
+host := `uname -n`
 
 # 列出全部可用任务
 default:

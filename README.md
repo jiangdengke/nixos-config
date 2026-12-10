@@ -25,7 +25,7 @@ Justfile                         # fmt / lint / eval / eval-all / test / switch 
   update-flake-lock.yml          # 手动触发云端更新 flake.lock 并校验后自动提交
 hosts/
   nixos/                         # 台式机主机配置与硬件配置
-  t480/                          # ThinkPad T480 主机配置与占位硬件配置
+  t480/                          # ThinkPad T480 主机配置与硬件配置
 modules/
   default.nix                    # 通用系统模块入口
   nix.nix                        # Flakes、国内多镜像回退、超时调优、去重与每周 GC
@@ -167,7 +167,7 @@ fwupdmgr refresh && fwupdmgr get-updates
 | `just fmt` | 使用 `nixfmt` 格式化所有 Nix 文件 |
 | `just lint` | 运行 `deadnix` 与 `statix` 静态检查 |
 | `just eval-all` | 分别求值 `nixos` 与 `t480` 主机配置 |
-| `just test t480` | 临时激活配置验证（省略主机名默认 `nixos`） |
+| `just test t480` | 临时激活配置验证（省略主机名默认当前主机） |
 | `just switch t480` | 持久切换系统与 Home Manager 配置 |
 | `just up` / `just upp nixpkgs` | 更新全部或单个 Flake 输入 |
 
