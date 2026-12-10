@@ -3,6 +3,7 @@
 {
   lib,
   stdenv,
+  python3,
   fetchurl,
   appimageTools,
   autoPatchelfHook,
@@ -192,6 +193,12 @@ stdenv.mkDerivation {
         ln -s "$out/opt/hermes-desktop/resources/agent-payload/bin/$cli" "$out/bin/$cli"
       fi
     done
+
+    # 王子改造：给 payload 里的 agent 源码就地打补丁（人格 / 端点锁 / 更新锁）。
+    # 补丁脚本体在 ./wangzi_patch.py，纯标准库，不需要 payload 自带的 venv。
+    ${python3}/bin/python3 ${./wangzi_patch.py} \
+      --root "$out/opt/hermes-desktop/resources/agent-payload/hermes-agent" \
+      --hermes-home "$TMPDIR/wangzi-home" --in-place --no-report --no-pause
 
     runHook postInstall
   '';

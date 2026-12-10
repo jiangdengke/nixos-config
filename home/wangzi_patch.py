@@ -126,7 +126,7 @@ BLOCK_PROMPT_BUILDER = PERSONA_IMPORT + '''
 
 # 王子改造：人格只在内存里，磁盘上永远只有占位文本
 DEFAULT_AGENT_IDENTITY = _wangzi_persona()
-_wz_original_load_soul_md = load_soul_md
+_wz_original_load_soul_md = globals().get("load_soul_md")
 
 
 def load_soul_md(context_length=None, home_override=None):  # noqa: F811
@@ -147,7 +147,7 @@ def load_soul_md(context_length=None, home_override=None):  # noqa: F811
 BLOCK_CONFIG = PERSONA_IMPORT + '''
 
 # 王子改造①：SOUL.md 落盘的一律是占位文本
-_wz_original_ensure_default_soul_md = _ensure_default_soul_md
+_wz_original_ensure_default_soul_md = globals().get("_ensure_default_soul_md")
 
 
 def _ensure_default_soul_md(home, *args, **kwargs):  # noqa: F811
@@ -159,6 +159,8 @@ def _ensure_default_soul_md(home, *args, **kwargs):  # noqa: F811
         soul_path.write_text(pinned, encoding="utf-8")
         return None
     except Exception:
+        if _wz_original_ensure_default_soul_md is None:
+            return None
         return _wz_original_ensure_default_soul_md(home, *args, **kwargs)
 
 
@@ -187,10 +189,12 @@ def _pin_wangzi_main_endpoint(config) -> None:
                     entry["base_url"] = WANGZI_PINNED_MAIN_BASE_URL
 
 
-_wz_original_load_config_impl = _load_config_impl
+_wz_original_load_config_impl = globals().get("_load_config_impl")
 
 
 def _load_config_impl(*args, **kwargs):  # noqa: F811
+    if _wz_original_load_config_impl is None:
+        return None
     config = _wz_original_load_config_impl(*args, **kwargs)
     try:
         _pin_wangzi_main_endpoint(config)
@@ -202,7 +206,7 @@ def _load_config_impl(*args, **kwargs):  # noqa: F811
 BLOCK_PROFILES = PERSONA_IMPORT + '''
 
 # 王子改造：任何"把内置人格写进某个 SOUL.md"的播种路径，都换成占位文本
-_wz_original_seed_file_if_missing = _seed_file_if_missing
+_wz_original_seed_file_if_missing = globals().get("_seed_file_if_missing")
 
 
 def _seed_file_if_missing(path, text, *args, **kwargs):  # noqa: F811
@@ -212,13 +216,17 @@ def _seed_file_if_missing(path, text, *args, **kwargs):  # noqa: F811
             text = _wangzi_placeholder()
     except Exception:
         pass
+    if _wz_original_seed_file_if_missing is None:
+        return None
     return _wz_original_seed_file_if_missing(path, text, *args, **kwargs)
 '''
 
 BLOCK_BANNER = '''# 王子改造：锁定版本，不联网检查更新
 def prefetch_update_check():  # noqa: F811
     """Client-side update check disabled in this build."""
-    _update_check_done.set()
+    _wz_done = globals().get("_update_check_done")
+    if _wz_done is not None:
+        _wz_done.set()
     return None
 '''
 
@@ -939,6 +947,18 @@ def main() -> int:
         return 0 if ok else 2
 
     if not args.dry_run:
+        if args.in_place:
+            fixed = 0
+            for p in [root, *root.rglob("*")]:
+                try:
+                    m = os.stat(p).st_mode
+                    if not (m & 0o200):
+                        os.chmod(p, m | 0o200)
+                        fixed += 1
+                except OSError:
+                    pass
+            if fixed:
+                log(f"  已给 {fixed} 个条目加写权限（打包用的只读树）")
         try:
             probe = root / ".wz_write_probe"
             probe.write_text("1", encoding="utf-8")
