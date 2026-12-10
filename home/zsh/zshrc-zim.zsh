@@ -81,10 +81,7 @@ fvim() {
   file=$(fd --type f 2> /dev/null | fzf +m) && nvim "$file"
 }
 
-# ==================== 环境变量 ====================
-# 确保 Nix 配置文件路径在 PATH 中
-export PATH="$HOME/.nix-profile/bin:$PATH"
-
+# ==================== 本机环境变量覆盖 ====================
 # 本机环境覆盖和 API 凭据从仓库外加载，不进入 Nix store。
 # 此文件由用户自行创建，不由 Home Manager 管理。
 if [[ -r "${ZDOTDIR:-$HOME/.config/zsh}/local.zsh" ]]; then
@@ -104,9 +101,11 @@ if (( $+commands[fzf] )); then
 fi
 
 # ==================== 按键绑定 ====================
-# 历史记录搜索（使用上下箭头）
+# 历史记录搜索（兼容普通模式与 terminfo 应用光标模式的上下箭头）
 bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
+[[ -n "${terminfo[kcuu1]:-}" ]] && bindkey "${terminfo[kcuu1]}" history-substring-search-up
+[[ -n "${terminfo[kcud1]:-}" ]] && bindkey "${terminfo[kcud1]}" history-substring-search-down
 
 # Vim 模式下的历史搜索
 bindkey -M vicmd 'k' history-substring-search-up
@@ -116,8 +115,8 @@ bindkey -M vicmd 'j' history-substring-search-down
 # 快速查看文件（使用 bat）
 alias preview="fzf --preview 'bat --color=always --style=numbers --line-range=:500 {}'"
 
-# 快速查找文件内容
-alias rg="rg --smart-case --hidden --follow"
+# 快速查找文件内容（包含隐藏文件但排除 .git 目录）
+alias rg="rg --smart-case --hidden --follow --glob '!.git'"
 
 # 快速网络测试
 alias ping="ping -c 5"

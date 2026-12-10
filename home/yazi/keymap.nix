@@ -1,13 +1,13 @@
 {
   mgr = {
     prepend_keymap = [
-      # gf：跳到常用的 Flakes 仓库
+      # gf：跳到 NixOS 配置仓库
       {
         on = [
           "g"
           "f"
         ];
-        run = "cd ~/Flakes";
+        run = "cd ~/nixos-config";
       }
       # ydv：直接调用 yt-dlp 下载视频
       {
