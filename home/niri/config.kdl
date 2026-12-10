@@ -25,8 +25,8 @@ cursor {
 // 如需单独配置显示器，可在安装完成后用 `niri msg outputs` 查看输出名再添加 output 块。
 
 layout {
-    // 窗口间距（单位：像素）
-    gaps 3
+    // 窗口间距（单位：像素），配合 12px 圆角与悬浮 Waybar 留出更舒适的呼吸感
+    gaps 8
 
     // 切换窗口时不居中当前列
     center-focused-column "never"
@@ -58,12 +58,12 @@ layout {
     }
 
     shadow {
-        // 启用窗口阴影
+        // 启用柔和窗口阴影（避免过度扩散覆盖相邻窗口）
         on
-        softness 40
-        spread 8
-        offset x=0 y=6
-        color "#00000080"
+        softness 24
+        spread 4
+        offset x=0 y=4
+        color "#00000066"
     }
 
     // 外侧边距保持默认
@@ -72,8 +72,10 @@ layout {
 
 // fcitx5、waybar 与 swaybg-random 均交给 systemd user service 管理，避免重复启动
 
-// 启动时会弹出常用快捷键提示，如不需要可在此处改成 skip-at-startup
-hotkey-overlay { }
+// 启动时跳过快捷键遮罩（随时可按 Mod+Shift+/ 呼出）
+hotkey-overlay {
+    skip-at-startup
+}
 
 // 截图保存路径，文件名包含日期时间
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
@@ -165,6 +167,12 @@ window-rule {
     open-floating true
 }
 
+// 提示：常用系统设置弹窗与文件选择器默认浮动显示，避免撑开平铺工作区
+window-rule {
+    match app-id=r#"^(org\.pulseaudio\.pavucontrol|pavucontrol|blueman-manager|nm-connection-editor|xdg-desktop-portal-gtk)$"#
+    open-floating true
+}
+
 // 示例：阻止两个密码管理器被截图（保留注释，想用时去掉 /-）
 /-window-rule {
     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
@@ -173,8 +181,8 @@ window-rule {
     // 如果只想在第三方截图工具里隐藏，可以改成 block-out-from "screencast"
 }
 
-// 示例：全局开启窗口圆角（需要时同样取消 /-）
-/-window-rule {
+// 全局开启 12px 窗口圆角并裁剪内容，与 GTK4 / Waybar / Rofi 视觉统一
+window-rule {
     geometry-corner-radius 12
     clip-to-geometry true
 }

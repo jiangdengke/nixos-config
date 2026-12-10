@@ -52,20 +52,16 @@
       initial_window_height = 400;
 
       # ==================== 背景透明度配置 ====================
-      # 背景不透明度（0.0 完全透明，1.0 完全不透明）
-      background_opacity = "0.8";
-
-      # 背景模糊程度（仅在支持的合成器下生效，单位：像素）
-      background_blur = 80;
+      # 背景不透明度（Niri 无合成器背景模糊，0.90 兼顾通透感与文字清晰度）
+      background_opacity = "0.90";
 
       # ==================== 选择与复制配置 ====================
       # 选中文本时自动复制到剪贴板
       copy_on_select = true;
 
       # ==================== 窗口装饰配置 ====================
-      # 是否隐藏窗口装饰（标题栏等）
-      # false = 显示装饰，true = 隐藏装饰
-      hide_window_decorations = false;
+      # 隐藏客户端窗口装饰，完全交给 Niri 圆角与焦点框绘制
+      hide_window_decorations = true;
 
       # ==================== 性能优化配置 ====================
       # 重绘延迟（单位：毫秒，值越小越流畅但 CPU 占用越高）
@@ -91,8 +87,8 @@
       # 鼠标不活动多久后隐藏（单位：秒，0 表示不隐藏）
       mouse_hide_wait = "3.0";
 
-      # URL 链接的颜色
-      url_color = "#0087bd";
+      # URL 链接的颜色（Catppuccin Mocha Blue）
+      url_color = "#89b4fa";
 
       # URL 下划线样式：none（无）、straight（直线）、double（双线）、curly（波浪线）、dotted（点线）、dashed（虚线）
       url_style = "curly";

@@ -25,8 +25,10 @@
 
 window {
     background-color: @bg0;
+    border: 2px;
+    border-color: @accent;
     border-radius: 16px;
-    width: 30%;
+    width: 36%;
     transparency: "real";
     location: center;
 }
@@ -63,7 +65,7 @@ listview {
     cycle: true;
     scrollbar: false;
     dynamic: true;
-    lines: 6;
+    lines: 7;
 }
 
 element {

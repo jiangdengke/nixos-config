@@ -126,6 +126,12 @@
     "rewrite": {
       "(.*) — Mozilla Firefox": "󰈹 $1",
       "(.*) - Visual Studio Code": "󰨞 $1",
+      "(.*) — Kettu": "󰚩 $1",
+      "Kettu": "󰚩 Kettu",
+      "(.*) — Hermes": "󰧑 $1",
+      "Hermes": "󰧑 Hermes",
+      "微信": "󰘑 微信",
+      "(.*) - 飞书": "󰍡 $1",
       "": "桌面"
     }
   },

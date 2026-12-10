@@ -13,7 +13,6 @@
       icon-theme = "Papirus-Dark"; # 与 GTK 深色图标主题保持一致
       display-drun = "󰀻"; # 应用启动器的标签图标
       drun-display-format = "{name}";
-      sidebar-mode = true;
     };
 
     # 主题配置 - 使用本地路径
@@ -30,7 +29,7 @@
       executable = true;
     };
   };
-  
+
   # 将切换脚本加入 PATH（papirus-icon-theme 已由 home/gtk 安装）
   home.packages = with pkgs; [
     (writeShellScriptBin "toggle-rofi.sh" (builtins.readFile ./toggle-rofi.sh))

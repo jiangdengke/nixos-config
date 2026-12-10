@@ -18,8 +18,8 @@
       control-center-margin-bottom = 10;
       control-center-margin-right = 10;
       control-center-margin-left = 10;
-      control-center-width = 480;        # 增加宽度：220 -> 480
-      control-center-height = 680;       # 增加高度：540 -> 680
+      control-center-width = 400; # 适配 14 寸 1080p 屏幕的紧凑比例
+      control-center-height = 580;
 
       # 通知样式
       notification-window-width = 400;
@@ -45,6 +45,6 @@
         "notifications"
       ];
     };
-    style = builtins.readFile ./style.css;  # 读取同目录下的 style.css
+    style = builtins.readFile ./style.css; # 读取同目录下的 style.css
   };
 }
