@@ -16,7 +16,11 @@ in
     ../../modules/mihomo
   ];
 
-  networking.hostName = "t480";
+  networking = {
+    hostName = "t480";
+    # 放行 Tailscale 虚拟网卡入站流量（与 modules/mihomo 的 trustedInterfaces 自动合并）。
+    firewall.trustedInterfaces = [ "tailscale0" ];
+  };
 
   # 若个别 T480 屏幕面板在 Kaby Lake 默认的 PSR2 下出现闪屏，可取消下面注释（并将函数参数改为 { lib, pkgs, ... }:）：
   # boot.kernelParams = lib.mkAfter [ "i915.enable_psr=0" ];
@@ -31,16 +35,24 @@ in
       HandleSuspendKey = "suspend";
     };
 
-    # 允许通过 SSH 远程管理 T480（防火墙自动放行 22 端口）。
-    # 先加固安全基线（禁止 root 登录并限制允许用户）；配置好 ~/.ssh/authorized_keys 后建议取消注释禁用密码认证。
+    # 允许通过 SSH 远程管理 T480（防火墙自动放行 22 端口）：
+    # 仅允许 jdk 公钥登录，禁用 root 登录与密码认证。
     openssh = {
       enable = true;
       settings = {
         PermitRootLogin = "no";
         AllowUsers = [ username ];
-        # PasswordAuthentication = false;
-        # KbdInteractiveAuthentication = false;
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
       };
+    };
+
+    # Tailscale 异地组网，方便出差时直接通过加密内网 SSH 回连家里这台 T480。
+    tailscale = {
+      enable = true;
+      openFirewall = true;
+      # 授权 jdk 作为本机 Tailscale operator，免 sudo 执行 tailscale up / status / set。
+      extraSetFlags = [ "--operator=${username}" ];
     };
 
     btrfs.autoScrub = {
@@ -79,7 +91,10 @@ in
       "networkmanager"
       "docker"
     ];
-    # 密码由安装时的 passwd 设置，不写入仓库。
+    # 授权出差使用的 MacBook Air SSH 公钥免密登录（密码由安装时的 passwd 设置，不写入仓库）。
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL15fKejGN/M+J0pm9EopVgSLDAK9m9X0kwOswmJSHF5 MacBook Air"
+    ];
   };
   home-manager.users.${username} = ../../home;
 

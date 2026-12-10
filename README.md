@@ -11,7 +11,7 @@
 | Flake 输出 | 设备 | 显卡与硬件 | 磁盘与电源策略 | 登录 / 触控板 / 代理 | `system.stateVersion` |
 | --- | --- | --- | --- | --- | --- |
 | `.#nixos` | 台式机 | NVIDIA（含 Niri 显存池限制与 `nvtop`） | Btrfs 三子卷（`zstd` + 按月 `autoScrub`） | TTY1 自动登录 · 禁用触控板 · 启用 DAE | `25.05` |
-| `.#t480` | ThinkPad T480 | Intel UHD 620 + `nixos-hardware`（`throttled` / 小红点） | Btrfs / ext4 均可 · 合盖休眠 · TLP 双电池 75%–80% · `fwupd` | `greetd + tuigreet` 登录 · 启用触控板 · 开启 SSH · 启用 Mihomo | `26.11` |
+| `.#t480` | ThinkPad T480 | Intel UHD 620 + `nixos-hardware`（`throttled` / 小红点） | Btrfs / ext4 均可 · 合盖休眠 · TLP 双电池 75%–80% · `fwupd` | `greetd + tuigreet` 登录 · 启用触控板 · SSH 公钥 + Tailscale · 启用 Mihomo | `26.11` |
 
 > 日常升级 `flake.lock` 依赖时，不需要也不应修改已安装主机的 `stateVersion`。
 
@@ -180,7 +180,7 @@ fwupdmgr refresh && fwupdmgr get-updates
 
 以下本机私有配置不由 Git 跟踪，按需在目标机器创建：
 
-- **代理私有配置**：`.#nixos` 使用 `/etc/dae/config.dae`，`.#t480` 使用 `/etc/mihomo/config.yaml`（权限均为 `600`，由 systemd `LoadCredential` 读取，不进入 Nix store；修改后需 `sudo systemctl restart dae` / `mihomo` 生效）。
+- **代理私有配置**：`.#nixos` 使用 `/etc/dae/config.dae`，`.#t480` 使用 `/etc/mihomo/config.yaml`（权限均为 `600`，由 systemd `LoadCredential` 读取，不进入 Nix store；修改后需 `sudo systemctl restart dae` / `mihomo` 生效）。若 `.#t480` 的 Mihomo 开启了 TUN FakeIP 模式，需在 `/etc/mihomo/config.yaml` 的 `dns.fake-ip-filter` 中排除 `+.tailscale.com`、`+.tailscale.io`、`+.ts.net`（并在 `rules` 顶部对这三个后缀设为 `DIRECT`），避免 `tailscaled` 解析到 FakeIP 后走物理路由黑洞。
 - **本机 Shell 与 API 凭据**：`~/.config/zsh/local.zsh`（权限 `600`，按需设置 `ANTHROPIC_*` / `OPENAI_*` 等环境变量）：
   ```bash
   install -d -m700 "$HOME/.config/zsh"
