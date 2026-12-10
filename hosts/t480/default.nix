@@ -12,8 +12,8 @@ in
     ../../modules
     ../../modules/intel-gpu.nix
     ../../modules/greetd.nix
-    # 如需在 T480 上启用 DAE，先安装 /etc/dae/config.dae，再取消下面一行注释。
-    # ../../modules/dae
+    # DAE 透明代理（运行时通过 LoadCredential 读取 /etc/dae/config.dae，不入库）。
+    ../../modules/dae
   ];
 
   networking.hostName = "t480";
