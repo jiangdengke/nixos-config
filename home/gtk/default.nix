@@ -12,13 +12,13 @@
   gtk = {
     enable = true;
 
-    # 窗口主题 - Catppuccin Mocha Teal
+    # 窗口主题 - Catppuccin Mocha Teal（catppuccin-gtk 1.x 目录名为小写连字符格式）
     theme = {
       package = pkgs.catppuccin-gtk.override {
         accents = [ "teal" ];
         variant = "mocha";
       };
-      name = "Catppuccin-Mocha-Standard-Teal-Dark";
+      name = "catppuccin-mocha-teal-standard";
     };
 
     # 光标主题 - Bibata 现代风格
