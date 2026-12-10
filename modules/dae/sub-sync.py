@@ -104,7 +104,7 @@ def main() -> int:
         return 0
 
     raw = subprocess.check_output(
-        ["curl", "-fsSL", "--retry", "2", "--max-time", "20", sub_url]
+        ["curl", "-fsSL", "--retry", "3", "--retry-delay", "2", "--max-time", "20", sub_url]
     )
     kept, dropped = filter_nodes(decode_subscription(raw))
     print(f"dae-sub-sync: kept={len(kept)} dropped={dropped}")
@@ -122,8 +122,11 @@ def main() -> int:
         print("dae-sub-sync: node list unchanged.")
         return 0
 
-    tmp_path = CONFIG_PATH.with_suffix(".dae.tmp")
-    tmp_path.write_text(new_config, encoding="utf-8")
+    # dae validate strictly requires a .dae filename suffix.
+    tmp_path = CONFIG_PATH.with_name("config.tmp.dae")
+    fd = os.open(tmp_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        fh.write(new_config)
     os.chmod(tmp_path, 0o600)
 
     env = os.environ.copy()
@@ -133,7 +136,7 @@ def main() -> int:
 
     try:
         subprocess.run(["dae", "validate", "-c", str(tmp_path)], check=True, env=env)
-    except subprocess.CalledProcessError:
+    except Exception:
         tmp_path.unlink(missing_ok=True)
         raise
 
