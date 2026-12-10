@@ -21,8 +21,16 @@ in
     resolved.enable = true;
   };
 
-  # TUN 透明代理（auto-route）需放宽反向路径过滤，避免内核 rpfilter 误丢回包。
-  networking.firewall.checkReversePath = "loose";
+  # TUN 透明代理（auto-route / system stack）需放行 TUN 虚拟网卡并放宽反向路径过滤，
+  # 避免 nixos-fw 拦截 TUN 入站连接或内核 rpfilter 误丢回包。
+  networking.firewall = {
+    checkReversePath = "loose";
+    trustedInterfaces = [
+      "Meta"
+      "mihomo"
+      "utun"
+    ];
+  };
 
   # 预先链接本地 GeoIP / GeoSite 数据库，避免首次启动未联网代理前拉取失败。
   systemd.services.mihomo.serviceConfig.ExecStartPre = "${setupGeoData}";
