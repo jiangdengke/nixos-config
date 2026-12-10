@@ -83,6 +83,19 @@ in
   };
   home-manager.users.${username} = ../../home;
 
+  # 仅对 nixos-rebuild 放行免密 sudo，方便远程无人值守维护时通过 Kettu 终端完成系统切换。
+  security.sudo.extraRules = [
+    {
+      users = [ username ];
+      commands = [
+        {
+          command = "/run/current-system/sw/bin/nixos-rebuild";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
+
   # T480 仅 8 GiB 内存且无磁盘 Swap，提高 ZRAM 比例以扩大内存压缩缓冲、降低 OOM 风险。
   zramSwap.memoryPercent = 100;
 
