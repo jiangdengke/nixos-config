@@ -91,7 +91,10 @@
   services = {
     syncthing.enable = true; # 启用 Syncthing 文件同步服务
 
-    # 自动挂载 USB 设备
-    udiskie.enable = true; # 启用 udiskie 服务，自动挂载和管理可移动存储设备
+    # 自动挂载 USB 设备（保留自动挂载与桌面通知，关闭常驻托盘避免内置空读卡器占坑）
+    udiskie = {
+      enable = true;
+      tray = "never";
+    };
   };
 }

@@ -58,6 +58,7 @@
     "orientation": "horizontal",
     "modules": [
       "network",
+      "bluetooth",
       "backlight",
       "pulseaudio",
       "battery"
@@ -171,10 +172,25 @@
     "format-linked": "󰈀 无IP",
     "format-disconnected": "󰖪 离线",
     "format-alt": "󰖩 {essid}",
-    "tooltip-format-wifi": "Wi-Fi: <b>{essid}</b> ({signalStrength}%)\n频段: {frequency}MHz  信号: {signaldBm}dBm\nIP: {ipaddr}/{cidr}\n下行: {bandwidthDownBytes}  上行: {bandwidthUpBytes}",
-    "tooltip-format-ethernet": "有线: <b>{ifname}</b>\nIP: {ipaddr}/{cidr}\n下行: {bandwidthDownBytes}  上行: {bandwidthUpBytes}",
-    "tooltip-format-disconnected": "网络未连接",
+    "tooltip-format-wifi": "Wi-Fi: <b>{essid}</b> ({signalStrength}%)\n频段: {frequency}MHz  信号: {signaldBm}dBm\nIP: {ipaddr}/{cidr}\n下行: {bandwidthDownBytes}  上行: {bandwidthUpBytes}\n左键切换名称 · 右键管理网络",
+    "tooltip-format-ethernet": "有线: <b>{ifname}</b>\nIP: {ipaddr}/{cidr}\n下行: {bandwidthDownBytes}  上行: {bandwidthUpBytes}\n右键管理网络",
+    "tooltip-format-disconnected": "网络未连接\n右键管理网络",
     "on-click-right": "nm-connection-editor"
+  },
+
+  // ===== 蓝牙（替代 blueman 托盘，统一右侧状态胶囊风格）=====
+  "bluetooth": {
+    "format": "󰂯",
+    "format-disabled": "󰂲",
+    "format-off": "󰂲",
+    "format-connected": "󰂱 {num_connections}",
+    "format-connected-battery": "󰂱 {device_battery_percentage}%",
+    "tooltip-format": "蓝牙：{controller_alias}\n状态：{status}\n左键打开管理 · 右键开关蓝牙",
+    "tooltip-format-connected": "蓝牙：{controller_alias}\n已连接 ({num_connections})：\n{device_enumerate}\n\n左键打开管理 · 右键开关蓝牙",
+    "tooltip-format-enumerate-connected": "• {device_alias}",
+    "tooltip-format-enumerate-connected-battery": "• {device_alias} ({device_battery_percentage}%)",
+    "on-click": "blueman-manager",
+    "on-click-right": "sh -c 'bluetoothctl show | grep -q \"Powered: yes\" && bluetoothctl power off || bluetoothctl power on'"
   },
 
   // ===== 亮度 =====

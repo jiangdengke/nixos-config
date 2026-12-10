@@ -47,6 +47,7 @@ tooltip label {
 #tray,
 #custom-notification,
 #network,
+#bluetooth,
 #backlight,
 #pulseaudio,
 #battery {
@@ -64,6 +65,7 @@ tooltip label {
 #memory:hover,
 #custom-notification:hover,
 #network:hover,
+#bluetooth:hover,
 #backlight:hover,
 #pulseaudio:hover,
 #battery:hover {
@@ -160,6 +162,19 @@ tooltip label {
 
 #network.disconnected {
   color: @red;
+}
+
+#bluetooth {
+  color: @lavender;
+}
+
+#bluetooth.connected {
+  color: @teal;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+  color: @overlay0;
 }
 
 #backlight {
