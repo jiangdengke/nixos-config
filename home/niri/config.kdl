@@ -90,22 +90,20 @@ animations {
         duration-ms 250
         curve "ease-out-expo"
 
-        // 缩放：从 80% 放大到 100%
+        // 缩放：从 80% 放大到 100%（使用 Niri 归一化几何坐标与 niri_geo_to_tex 矩阵）
         custom-shader r###"
             vec4 open_color(vec3 coords_geo, vec3 size_geo) {
-                float scale = 0.8 + 0.2 * niri_scale;
-                vec2 center = size_geo.xy / 2.0;
-                vec2 scaled_coords = (coords_geo.xy - center) / scale + center;
+                float scale = max(0.001, 0.8 + 0.2 * niri_progress);
+                vec3 coords_scaled = vec3((coords_geo.xy - vec2(0.5)) / scale + vec2(0.5), 1.0);
+                vec3 coords_tex = niri_geo_to_tex * coords_scaled;
 
-                if (scaled_coords.x < 0.0 || scaled_coords.x > size_geo.x ||
-                    scaled_coords.y < 0.0 || scaled_coords.y > size_geo.y) {
+                if (coords_tex.x < 0.0 || coords_tex.x > 1.0 ||
+                    coords_tex.y < 0.0 || coords_tex.y > 1.0) {
                     return vec4(0.0);
                 }
 
-                vec3 coords_tex = vec3(scaled_coords, coords_geo.z);
-                vec4 color = texture2D(niri_tex, coords_tex / vec3(size_geo, 1.0));
-                color.a *= niri_alpha;
-                return color;
+                vec4 color = texture2D(niri_tex, coords_tex.st);
+                return color * niri_clamped_progress;
             }
         "###
     }
@@ -113,22 +111,21 @@ animations {
     // 窗口关闭动画：缩小到 0.6 倍 + 淡出
     window-close {
         duration-ms 200
+        curve "ease-out-quad"
 
         custom-shader r###"
             vec4 close_color(vec3 coords_geo, vec3 size_geo) {
-                float scale = 1.0 - 0.4 * (1.0 - niri_scale);
-                vec2 center = size_geo.xy / 2.0;
-                vec2 scaled_coords = (coords_geo.xy - center) / scale + center;
+                float scale = max(0.001, 1.0 - 0.4 * niri_progress);
+                vec3 coords_scaled = vec3((coords_geo.xy - vec2(0.5)) / scale + vec2(0.5), 1.0);
+                vec3 coords_tex = niri_geo_to_tex * coords_scaled;
 
-                if (scaled_coords.x < 0.0 || scaled_coords.x > size_geo.x ||
-                    scaled_coords.y < 0.0 || scaled_coords.y > size_geo.y) {
+                if (coords_tex.x < 0.0 || coords_tex.x > 1.0 ||
+                    coords_tex.y < 0.0 || coords_tex.y > 1.0) {
                     return vec4(0.0);
                 }
 
-                vec3 coords_tex = vec3(scaled_coords, coords_geo.z);
-                vec4 color = texture2D(niri_tex, coords_tex / vec3(size_geo, 1.0));
-                color.a *= niri_alpha;
-                return color;
+                vec4 color = texture2D(niri_tex, coords_tex.st);
+                return color * (1.0 - niri_clamped_progress);
             }
         "###
     }
@@ -192,9 +189,9 @@ binds {
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn "sh" "-c" "pkill orca || exec orca"; }
 
-    // 音频与媒体控制
-    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1-"; }
+    // 音频与媒体控制（限制音量上限 100%，与 Waybar 保持一致）
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "0.1+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "0.1-"; }
     XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
     XF86AudioMicMute     allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
     XF86AudioPlay        allow-when-locked=true { spawn "playerctl" "play-pause"; }
