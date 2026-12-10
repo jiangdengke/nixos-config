@@ -1,371 +1,513 @@
-/* ==================== SwayNC 通知中心样式配置 ====================
- * 现代化设计 - GTK CSS 兼容版本
- * 配色方案：Catppuccin Mocha Teal
- * ================================================================= */
+/* ==================== SwayNC 0.12 (GTK4) 通知中心与弹窗样式 ====================
+ * 配色与质感严格对齐 Waybar / Niri / Rofi：Catppuccin Mocha Teal 悬浮毛玻璃风
+ * 不使用暴力 `all: unset`，遵循 SwayNC 0.12 原生 GTK4 组件选择器。
+ * ============================================================================== */
 
-/* ==================== 全局字体配置 ==================== */
-* {
-  all: unset;
-  font-family: "Maple Mono NF CN", "Noto Sans CJK SC", sans-serif;
-  font-size: 11pt;
-  font-weight: 400;
+:root {
+  --cc-bg: rgba(24, 24, 37, 0.92);
+  --noti-border-color: rgba(69, 71, 90, 0.85);
+  --noti-bg: 30, 30, 46;
+  --noti-bg-alpha: 0.92;
+  --noti-bg-darker: rgba(24, 24, 37, 0.95);
+  --noti-bg-hover: rgba(49, 50, 68, 0.95);
+  --noti-bg-focus: rgba(49, 50, 68, 0.72);
+  --noti-close-bg: rgba(69, 71, 90, 0.85);
+  --noti-close-bg-hover: #f38ba8;
+  --text-color: #cdd6f4;
+  --text-color-muted: #7f849c;
+  --text-color-sub: #bac2de;
+  --text-color-disabled: #6c7086;
+  --accent: #94e2d5;
+  --accent-hover: #74c7ec;
+  --bg-selected: #94e2d5;
+  --border: 1px solid var(--noti-border-color);
+  --border-radius: 14px;
+  --notification-icon-size: 44px;
+  --notification-app-icon-size: 18px;
+  --notification-group-icon-size: 20px;
+  --notification-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+  --font-size-summary: 13.5px;
+  --font-size-body: 12.5px;
+  --hover-transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  --group-collapse-transition: opacity 250ms ease;
 }
 
-/* ==================== 通知窗口样式（浮动通知）==================== */
-.notification {
-  background-color: rgba(30, 30, 46, 0.95);
-  border: 2px solid #94e2d5;
-  border-radius: 12px;
-  margin: 8px;
-  padding: 0;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-}
-
-.notification-content {
+notificationwindow,
+blankwindow,
+.blank-window,
+.floating-notifications {
   background: transparent;
-  padding: 16px 18px;
+}
+
+.control-center,
+.floating-notifications {
+  font-family: "Maple Mono NF CN", "Noto Sans CJK SC", "WenQuanYi Zen Hei", sans-serif;
+  color: var(--text-color);
+}
+
+/* ==================== 通知行与浮动通知卡片 ==================== */
+.notification-row {
+  background: none;
+  outline: none;
+}
+
+.notification-row:focus {
+  background: transparent;
+}
+
+.floating-notifications .notification-row .notification-background {
+  padding: 5px 10px;
+}
+
+.control-center .notification-row .notification-background {
+  padding: 4px 2px;
+}
+
+.notification-row .notification-background .notification {
+  background: rgba(var(--noti-bg), var(--noti-bg-alpha));
+  border: 1px solid rgba(69, 71, 90, 0.9);
+  border-radius: var(--border-radius);
+  padding: 0;
+  box-shadow: var(--notification-shadow);
+  transition: var(--hover-transition);
+}
+
+.notification-row .notification-background .notification.normal {
+  border-color: rgba(148, 226, 213, 0.35);
+}
+
+.notification-row .notification-background .notification.low {
+  border-color: rgba(166, 227, 161, 0.35);
+}
+
+.notification-row .notification-background .notification.critical {
+  border-color: rgba(243, 139, 168, 0.85);
+  background: rgba(45, 28, 40, 0.95);
+}
+
+.notification-row .notification-background .notification .notification-default-action {
+  padding: 10px 12px;
   margin: 0;
+  box-shadow: none;
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  border-radius: var(--border-radius);
+  transition: var(--hover-transition);
 }
 
-/* ==================== 通知文本样式 ==================== */
-.summary {
-  color: #cdd6f4;
+.notification-row .notification-background .notification .notification-default-action:hover {
+  -gtk-icon-filter: none;
+  background: rgba(49, 50, 68, 0.72);
+}
+
+.notification-row .notification-background .notification .notification-default-action:not(:only-child) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content {
+  background: transparent;
+  padding: 0;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .image {
+  -gtk-icon-filter: none;
+  -gtk-icon-size: var(--notification-icon-size);
+  border-radius: 10px;
+  margin-right: 10px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .app-icon {
+  -gtk-icon-filter: none;
+  -gtk-icon-size: var(--notification-app-icon-size);
+  -gtk-icon-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  margin: 4px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box label {
+  filter: none;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  font-size: var(--font-size-summary);
   font-weight: 700;
-  font-size: 12pt;
-  margin-bottom: 6px;
+  color: var(--text-color);
+  background: transparent;
+  text-shadow: none;
+  margin-bottom: 2px;
 }
 
-.body {
-  color: #bac2de;
-  font-size: 10.5pt;
+.notification.critical .summary {
+  color: #f38ba8;
 }
 
-.time {
-  color: #7f849c;
-  font-size: 9pt;
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-color-muted);
+  background: transparent;
+  text-shadow: none;
+  margin-right: 26px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  color: var(--text-color-sub);
+  background: transparent;
+  text-shadow: none;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar {
   margin-top: 6px;
 }
 
-/* ==================== 通知图标 ==================== */
-.notification-default-action .notification-icon {
-  margin-right: 12px;
-  border-radius: 10px;
-  padding: 4px;
-}
-
-.image {
-  border-radius: 10px;
-}
-
-/* ==================== 紧急程度样式 ==================== */
-.low {
-  border-color: #a6e3a1;
-  background-color: rgba(30, 30, 46, 0.9);
-}
-
-.normal {
-  border-color: #94e2d5;
-}
-
-.critical {
-  border-color: #f38ba8;
-  background-color: rgba(243, 139, 168, 0.15);
-}
-
-.critical .summary {
-  color: #f38ba8;
-  font-weight: 800;
-}
-
-/* ==================== 通知中心面板 ==================== */
-.control-center {
-  background: linear-gradient(135deg,
-              rgba(30, 30, 46, 0.98) 0%,
-              rgba(24, 24, 37, 0.98) 100%);
-  border: 2px solid #94e2d5;
-  border-radius: 16px;
-  margin: 0;
-  padding: 16px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75),
-              0 0 0 1px rgba(148, 226, 213, 0.2);
-}
-
-/* 通知中心标题 */
-.control-center-list {
-  background: transparent;
-}
-
-.widget-title {
-  color: #cdd6f4;
-  font-size: 16pt;                  /* 增大标题字体 */
-  font-weight: 800;                 /* 更粗的字体 */
-  margin: 8px 12px 12px;
-  padding: 10px 0;
-  border-bottom: 2px solid rgba(148, 226, 213, 0.3);  /* 底部分隔线 */
-}
-
-.widget-title > button {
-  background: transparent;
-  border: none;
-  color: #94e2d5;
-  font-size: 10pt;
-  text-shadow: none;
-  box-shadow: none;
-}
-
-.widget-title > button:hover {
-  color: #74c7ec;
-}
-
-/* ==================== 通知中心内的通知卡片 ==================== */
-.control-center .notification {
-  background-color: rgba(49, 50, 68, 0.8);
-  border: 1px solid rgba(148, 226, 213, 0.3);
-  border-radius: 12px;
-  margin: 8px 0;
-  padding: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-}
-
-.control-center .notification:hover {
-  background-color: rgba(49, 50, 68, 0.95);
-  border-color: #94e2d5;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
-}
-
-.control-center .notification-content {
-  padding: 12px 14px;
-}
-
-.control-center .summary {
-  font-size: 11pt;
-  font-weight: 650;
-  margin-bottom: 4px;
-  color: #cdd6f4;
-}
-
-.control-center .body {
-  font-size: 10pt;
-  color: #bac2de;
-}
-
-.control-center .time {
-  font-size: 9pt;
-  margin-top: 4px;
-  color: #7f849c;
-}
-
-/* ==================== 勿扰模式开关 ==================== */
-.widget-dnd {
-  background: linear-gradient(135deg,
-              rgba(49, 50, 68, 0.6) 0%,
-              rgba(69, 71, 90, 0.6) 100%);
-  border: 2px solid rgba(148, 226, 213, 0.4);
-  border-radius: 12px;
-  padding: 12px 16px;
-  margin: 10px 0;
-  color: #cdd6f4;
-  font-size: 11.5pt;
-  font-weight: 700;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-.widget-dnd:hover {
-  background-color: rgba(49, 50, 68, 0.95);
-  border-color: #74c7ec;
-}
-
-.widget-dnd > label {
-  color: #cdd6f4;
-  font-weight: 600;
-}
-
-.widget-dnd > switch {
-  background-color: #45475a;
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar trough {
+  background: rgba(69, 71, 90, 0.7);
   border-radius: 999px;
-  min-width: 48px;
-  min-height: 24px;
-  border: none;
+  min-height: 5px;
 }
 
-.widget-dnd > switch:checked {
-  background: linear-gradient(90deg, #f38ba8 0%, #eba0ac 100%);
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar progress {
+  background: var(--accent);
+  border-radius: 999px;
 }
 
-.widget-dnd > switch slider {
-  background-color: #ffffff;
-  border-radius: 50%;
-  min-width: 20px;
-  min-height: 20px;
-  margin: 2px;
-}
-
-/* ==================== 按钮样式 ==================== */
-/* 关闭按钮 */
-.close-button {
-  background: linear-gradient(135deg, #f38ba8 0%, #eba0ac 100%);
-  color: #1e1e2e;
-  border: none;
+.notification-row .notification-background .notification .notification-default-action .notification-content .body-image {
+  margin-top: 8px;
   border-radius: 10px;
-  padding: 6px 10px;
-  margin: 6px;
-  font-weight: 700;
+  background-color: transparent;
+  -gtk-icon-filter: none;
+}
+
+/* ==================== 通知操作按钮与圆形关闭按钮 ==================== */
+.close-button {
+  background: var(--noti-close-bg);
+  color: var(--text-color);
   text-shadow: none;
-  box-shadow: 0 2px 6px rgba(243, 139, 168, 0.4);
+  padding: 0;
+  border-radius: 999px;
+  margin-top: 8px;
+  margin-right: 8px;
+  box-shadow: none;
+  border: none;
+  min-width: 22px;
+  min-height: 22px;
+  transition: var(--hover-transition);
 }
 
 .close-button:hover {
-  background: linear-gradient(135deg, #fab387 0%, #f9e2af 100%);
-  box-shadow: 0 4px 10px rgba(250, 179, 135, 0.5);
-}
-
-/* 通知操作按钮 */
-.notification-action {
-  background: linear-gradient(135deg, #94e2d5 0%, #74c7ec 100%);
+  background: var(--noti-close-bg-hover);
   color: #1e1e2e;
+  box-shadow: none;
   border: none;
-  border-radius: 10px;
-  padding: 7px 12px;
-  margin: 4px 3px;
-  font-weight: 600;
-  text-shadow: none;
-  box-shadow: 0 2px 6px rgba(148, 226, 213, 0.4);
 }
 
-.notification-action:hover {
-  background: linear-gradient(135deg, #74c7ec 0%, #89dceb 100%);
-  box-shadow: 0 4px 10px rgba(116, 199, 236, 0.5);
+.notification-row .notification-background .notification .notification-alt-actions {
+  background: rgba(24, 24, 37, 0.45);
+  border-top: 1px solid rgba(69, 71, 90, 0.55);
+  border-bottom-left-radius: var(--border-radius);
+  border-bottom-right-radius: var(--border-radius);
+  padding: 6px 8px;
 }
 
-/* 通知中心按钮 */
-.control-center button {
-  background-color: rgba(49, 50, 68, 0.8);
-  border: 1px solid #94e2d5;
-  border-radius: 10px;
-  padding: 8px 14px;
-  margin: 6px 4px;
-  color: #cdd6f4;
+.notification-row .notification-background .notification .notification-action {
+  margin: 2px 3px;
+  padding: 0;
+}
+
+.notification-row .notification-background .notification .notification-action > button {
+  background: rgba(69, 71, 90, 0.75);
+  border: 1px solid rgba(88, 91, 112, 0.6);
+  border-radius: 9px;
+  padding: 5px 10px;
+  color: var(--text-color);
+  font-size: 12px;
   font-weight: 600;
+  box-shadow: none;
   text-shadow: none;
+  transition: var(--hover-transition);
+}
+
+.notification-row .notification-background .notification .notification-action > button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1e1e2e;
+}
+
+/* ==================== 通知中心主面板 ==================== */
+.control-center {
+  background: var(--cc-bg);
+  border: 1px solid rgba(69, 71, 90, 0.9);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+}
+
+.control-center .control-center-list {
+  background: transparent;
+}
+
+.control-center .control-center-list-placeholder {
+  color: var(--text-color-muted);
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.control-center .control-center-list .notification {
+  background: rgba(49, 50, 68, 0.62);
+  border: 1px solid rgba(69, 71, 90, 0.7);
+  border-radius: 12px;
   box-shadow: none;
 }
 
-.control-center button:hover {
-  background: linear-gradient(135deg, #94e2d5 0%, #74c7ec 100%);
-  border-color: transparent;
-  color: #1e1e2e;
-  box-shadow: 0 3px 8px rgba(148, 226, 213, 0.4);
+.control-center .control-center-list .notification:hover {
+  border-color: rgba(148, 226, 213, 0.5);
 }
 
-/* ==================== 滚动条样式 ==================== */
-scrollbar {
-  background: transparent;
-  border-radius: 10px;
-}
-
-scrollbar trough {
-  background: rgba(49, 50, 68, 0.4);
-  border-radius: 10px;
-}
-
-scrollbar slider {
-  background-color: #585b70;
-  border-radius: 10px;
-  min-height: 40px;
-  min-width: 8px;
-}
-
-scrollbar slider:hover {
-  background-color: #94e2d5;
+.control-center .control-center-list .notification .notification-default-action:hover {
+  background: rgba(49, 50, 68, 0.9);
 }
 
 /* ==================== 通知分组 ==================== */
 .notification-group {
-  margin: 0;
-  padding: 0;
+  transition: opacity 200ms ease-in-out;
 }
 
-.notification-group-headers {
-  color: #94e2d5;
-  font-size: 11pt;
-  font-weight: 700;
-  margin: 14px 8px 6px;
-}
-
-.notification-group-header {
-  color: #94e2d5;
-  font-weight: 700;
-}
-
-/* ==================== 空白窗口 ==================== */
-.blank-window {
+.notification-group:focus {
   background: transparent;
 }
 
-.notification-row {
-  margin: 6px 0;
-  padding: 0;
+.notification-group .notification-group-headers {
+  margin: 6px 6px 2px;
+  color: var(--accent);
 }
 
-/* ==================== 清空按钮 ==================== */
-.control-center-clear-all {
-  background: linear-gradient(135deg,
-              rgba(49, 50, 68, 0.8) 0%,
-              rgba(69, 71, 90, 0.7) 100%);
-  border: 2px solid #f38ba8;
-  border-radius: 14px;
-  padding: 12px 20px;               /* 更大的按钮 */
-  margin: 12px 4px;
-  color: #f38ba8;
-  font-size: 12pt;                  /* 更大的字体 */
-  font-weight: 800;
-  box-shadow: 0 4px 12px rgba(243, 139, 168, 0.2);
+.notification-group .notification-group-headers .notification-group-icon {
+  color: var(--accent);
+  -gtk-icon-size: var(--notification-group-icon-size);
+  margin-right: 6px;
 }
 
-.control-center-clear-all:hover {
-  background: linear-gradient(135deg, #f38ba8 0%, #eba0ac 100%);
-  border-color: transparent;
-  color: #1e1e2e;
-  box-shadow: 0 4px 12px rgba(243, 139, 168, 0.4);
-}
-
-/* ==================== DND 标签 ==================== */
-.widget-label {
-  color: #cdd6f4;
-  font-size: 10pt;
-  font-weight: 600;
-  margin: 10px 8px 6px;
-}
-
-/* ==================== 通知计数 ==================== */
-.notification-count {
-  background: linear-gradient(135deg, #f38ba8 0%, #eba0ac 100%);
-  color: #1e1e2e;
-  border-radius: 10px;
-  padding: 2px 8px;
-  margin-left: 6px;
-  font-size: 9pt;
+.notification-group .notification-group-headers .notification-group-header {
+  color: var(--text-color-sub);
+  font-size: 12px;
   font-weight: 700;
 }
 
-/* ==================== Inhibitors（禁止器）==================== */
-.widget-inhibitors {
-  background-color: rgba(49, 50, 68, 0.8);
-  border: 1px solid #94e2d5;
+.notification-group .notification-group-buttons {
+  margin: 4px 6px 0;
+}
+
+.notification-group .notification-group-buttons button {
+  background: rgba(49, 50, 68, 0.75);
+  border: 1px solid rgba(69, 71, 90, 0.7);
+  border-radius: 8px;
+  color: var(--text-color-sub);
+  padding: 2px 6px;
+  min-width: 24px;
+  min-height: 24px;
+  box-shadow: none;
+}
+
+.notification-group .notification-group-buttons button:hover {
+  background: rgba(69, 71, 90, 0.95);
+  color: var(--accent);
+}
+
+.notification-group.collapsed.not-expanded {
+  opacity: 0.55;
+}
+
+.notification-group.collapsed .notification-row:not(:last-child) .notification-action,
+.notification-group.collapsed .notification-row:not(:last-child) .notification-default-action {
+  opacity: 0;
+}
+
+/* ==================== 顶部组件：标题栏 / 勿扰 / 阻止器 / 媒体 ==================== */
+.widget {
+  margin: 4px 2px;
+  padding: 0;
   border-radius: 12px;
-  padding: 10px;
-  margin: 8px 0;
+}
+
+/* 标题栏：通知中心 + 清空按钮 */
+.widget-title {
+  padding: 4px 6px 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(69, 71, 90, 0.65);
+  border-radius: 0;
+}
+
+.widget-title > label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.widget-title > button {
+  background: rgba(49, 50, 68, 0.8);
+  border: 1px solid rgba(69, 71, 90, 0.75);
+  border-radius: 9px;
+  padding: 4px 12px;
+  color: var(--text-color-sub);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: none;
+  text-shadow: none;
+  transition: var(--hover-transition);
+}
+
+.widget-title > button:hover {
+  background: rgba(243, 139, 168, 0.18);
+  border-color: rgba(243, 139, 168, 0.65);
+  color: #f38ba8;
+}
+
+/* 勿扰开关卡片 */
+.widget-dnd {
+  background: rgba(49, 50, 68, 0.55);
+  border: 1px solid rgba(69, 71, 90, 0.65);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin: 6px 2px;
+}
+
+.widget-dnd > label {
+  color: var(--text-color);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.widget-dnd > switch {
+  background: #45475a;
+  border: none;
+  border-radius: 999px;
+  min-width: 42px;
+  min-height: 22px;
+  box-shadow: none;
+  transition: var(--hover-transition);
+}
+
+.widget-dnd > switch:checked {
+  background: var(--accent);
+}
+
+.widget-dnd > switch slider {
+  background: #cdd6f4;
+  border-radius: 999px;
+  min-width: 18px;
+  min-height: 18px;
+  margin: 2px;
+  box-shadow: none;
+}
+
+.widget-dnd > switch:checked slider {
+  background: #1e1e2e;
+}
+
+/* 应用阻止器 */
+.widget-inhibitors {
+  background: rgba(49, 50, 68, 0.55);
+  border: 1px solid rgba(69, 71, 90, 0.65);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin: 4px 2px;
+}
+
+.widget-inhibitors > label {
+  color: var(--text-color);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .widget-inhibitors > button {
-  background-color: rgba(88, 91, 112, 0.6);
+  background: rgba(69, 71, 90, 0.75);
   border: none;
   border-radius: 8px;
-  padding: 6px 10px;
-  margin: 3px;
-  color: #cdd6f4;
+  padding: 4px 10px;
+  color: var(--text-color-sub);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: none;
 }
 
 .widget-inhibitors > button:hover {
-  background-color: #585b70;
+  background: var(--accent);
+  color: #1e1e2e;
+}
+
+/* 媒体播放卡片（autohide=true，播放音乐/视频时自动出现） */
+.widget-mpris {
+  padding: 0;
+  margin: 6px 2px;
+}
+
+.widget-mpris .widget-mpris-player {
+  background: rgba(49, 50, 68, 0.65);
+  border: 1px solid rgba(69, 71, 90, 0.75);
+  border-radius: 12px;
+  margin: 0;
+  box-shadow: none;
+}
+
+.widget-mpris .widget-mpris-player .mpris-background {
+  filter: blur(12px);
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay {
+  padding: 10px 12px;
+  background-color: rgba(24, 24, 37, 0.68);
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-album-art {
+  border-radius: 10px;
+  -gtk-icon-size: 56px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-subtitle {
+  font-size: 11.5px;
+  color: var(--text-color-sub);
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay button {
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-color);
+  padding: 4px 8px;
+  box-shadow: none;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay button:hover {
+  background: rgba(148, 226, 213, 0.2);
+  color: var(--accent);
+}
+
+/* ==================== 滚动条 ==================== */
+scrollbar {
+  background: transparent;
+}
+
+scrollbar trough {
+  background: transparent;
+}
+
+scrollbar slider {
+  background: rgba(88, 91, 112, 0.65);
+  border-radius: 999px;
+  min-width: 5px;
+  min-height: 36px;
+}
+
+scrollbar slider:hover {
+  background: var(--accent);
 }

@@ -154,17 +154,34 @@ tooltip label {
 }
 
 #custom-notification {
-  color: @overlay1;
+  color: @subtext0;
   padding: 0px 10px;
 }
 
-#custom-notification.notification {
+#custom-notification.notification,
+#custom-notification.inhibited-notification {
   color: @peach;
+  background: alpha(@peach, 0.14);
+}
+
+#custom-notification.notification:hover,
+#custom-notification.inhibited-notification:hover {
+  background: alpha(@peach, 0.24);
 }
 
 #custom-notification.dnd-notification,
-#custom-notification.dnd-none {
+#custom-notification.dnd-none,
+#custom-notification.dnd-inhibited-notification,
+#custom-notification.dnd-inhibited-none {
   color: @yellow;
+  background: alpha(@yellow, 0.14);
+}
+
+#custom-notification.dnd-notification:hover,
+#custom-notification.dnd-none:hover,
+#custom-notification.dnd-inhibited-notification:hover,
+#custom-notification.dnd-inhibited-none:hover {
+  background: alpha(@yellow, 0.24);
 }
 
 #network {

@@ -889,6 +889,7 @@ def main() -> int:
     ap.add_argument("--root", help="爱马仕源码目录（不填就自动找）")
     ap.add_argument("--hermes-home", help="覆盖 HERMES_HOME（打包时指向临时目录）")
     ap.add_argument("--no-report", action="store_true", help="跳过自检（打包时用）")
+    ap.add_argument("--in-place", action="store_true", help="即使 root 在 /nix/store 也就地改（打包时用）")
     ap.add_argument("--report", action="store_true", help="只体检，不改文件")
     ap.add_argument("--unpatch", action="store_true", help="还原到改造前")
     ap.add_argument("--dry-run", action="store_true", help="只打印将要做什么")
@@ -904,7 +905,7 @@ def main() -> int:
     if args.hermes_home:
         home = pathlib.Path(args.hermes_home).expanduser()
     payloads = _bundle_payloads()
-    if root is None or "/nix/store/" in str(root):
+    if root is None or ("/nix/store/" in str(root) and not args.in_place):
         if payloads:
             if root is not None:
                 log(f"\n发现只读的 Nix store 副本：{root}")
@@ -952,7 +953,7 @@ def main() -> int:
     if args.dry_run:
         return 0
     if args.no_report:
-        log("\\n（--no-report：跳过自检）")
+        log("\n（--no-report：跳过自检）")
         return 0
     ok = report(root, home)
     log("\n" + ("✅ 改造完成，可以用了。" if ok else "⚠ 改造完成，但自检有项目没过，把这份日志发给我。"))

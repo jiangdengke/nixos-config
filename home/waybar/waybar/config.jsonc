@@ -166,17 +166,18 @@
   },
   "custom/notification": {
     "tooltip": true,
-    "format": "{icon}",
+    "format": "{icon}{text}",
     "format-icons": {
-      "notification": "󰂚",
+      "notification": "󰂚 ",
       "none": "󰂜",
-      "dnd-notification": "󰂛",
+      "dnd-notification": "󰂛 ",
       "dnd-none": "󰪑",
-      "inhibited-notification": "󰂚",
+      "inhibited-notification": "󰂚 ",
       "inhibited-none": "󰂜",
-      "dnd-inhibited-notification": "󰂛",
+      "dnd-inhibited-notification": "󰂛 ",
       "dnd-inhibited-none": "󰪑"
     },
+    "tooltip-format": "通知中心\n左键开关 · 右键勿扰 · 中键清空",
     "return-type": "json",
     "exec-if": "command -v swaync-client",
     "exec": "swaync-client -swb",
