@@ -28,10 +28,11 @@
       size = 24;
     };
 
-    # 字体
+    # 字体（拆分为清晰的 UI 无衬线字体，显式指定 size 避免生成重复字号 "11 11"）
     font = {
-      package = pkgs.maple-mono.NF-CN;
-      name = "Maple Mono NF CN 11";
+      package = pkgs.noto-fonts-cjk-sans;
+      name = "Noto Sans CJK SC";
+      size = 11;
     };
 
     # GTK3 额外配置
@@ -74,12 +75,36 @@
     };
   };
 
-  # Qt 应用的外观（HM 自动安装 qt5ct/qt6ct 与 kvantum 插件，主题由 catppuccin.kvantum 管理）
-  qt = {
-    enable = true;
-    platformTheme.name = "qtct";
-    style.name = "kvantum";
+  # 全局深色偏好与 1080p LCD 字体渲染（与系统 fontconfig 保持一致）
+  dconf.settings."org/gnome/desktop/interface" = {
+    color-scheme = "prefer-dark";
+    font-antialiasing = "rgba";
+    font-hinting = "slight";
+    font-rgba-order = "rgb";
   };
+
+  # Qt 应用的外观（HM 自动安装 qt5ct/qt6ct 与 kvantum 插件，主题由 catppuccin.kvantum 管理）
+  qt =
+    let
+      qtctSettings = {
+        Appearance = {
+          style = "kvantum";
+          icon_theme = "Papirus-Dark";
+          standard_dialogs = "xdgdesktopportal";
+        };
+        Fonts = {
+          fixed = ''"Maple Mono NF CN,11"'';
+          general = ''"Noto Sans CJK SC,11"'';
+        };
+      };
+    in
+    {
+      enable = true;
+      platformTheme.name = "qtct";
+      style.name = "kvantum";
+      qt5ctSettings = qtctSettings;
+      qt6ctSettings = qtctSettings;
+    };
 
   # 光标主题（自动导出 XCURSOR_THEME 与 XCURSOR_SIZE）
   home.pointerCursor = {

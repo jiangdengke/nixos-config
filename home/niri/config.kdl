@@ -21,12 +21,24 @@ cursor {
     xcursor-size 24
 }
 
-// 新机器安装时先不写死输出名，让 niri 使用显示器默认配置。
-// 如需单独配置显示器，可在安装完成后用 `niri msg outputs` 查看输出名再添加 output 块。
+// T480 内置 14 寸 1080p 屏幕按输出名显式锁定 1.0 整数缩放（不影响台式机外部显示器），
+// 消除 Niri 自动推断 1.25 分数缩放导致的发糊问题。
+// 其他外接显示器保持默认自动配置，如需单独调整可用 `niri msg outputs` 查看输出名。
+output "eDP-1" {
+    scale 1.0
+}
+
+// 概览模式（Mod+O）背景色：Catppuccin Mocha Crust，搭配下方壁纸 backdrop 图层规则呈现层次感
+overview {
+    backdrop-color "#11111b"
+}
 
 layout {
     // 窗口间距（单位：像素），配合 12px 圆角与悬浮 Waybar 留出更舒适的呼吸感
     gaps 8
+
+    // 工作区背景透明，让 swaybg 壁纸在概览模式中透出至 backdrop 层
+    background-color "transparent"
 
     // 切换窗口时不居中当前列
     center-focused-column "never"
@@ -64,6 +76,20 @@ layout {
         spread 4
         offset x=0 y=4
         color "#00000066"
+    }
+
+    tab-indicator {
+        // 标签页指示条 - Catppuccin Mocha Teal（与 focus-ring 配色统一）
+        hide-when-single-tab
+        place-within-column
+        gap 4
+        width 4
+        length total-proportion=0.5
+        position "left"
+        corner-radius 2
+        active-color "#94e2d5"
+        inactive-color "#45475a"
+        urgent-color "#f38ba8"
     }
 
     // 外侧边距保持默认
@@ -152,10 +178,10 @@ animations {
     }
 }
 
-// 提示：WezTerm 第一次创建窗口时让它自己决定列宽
-window-rule {
-    match app-id=r#"^org\.wezfurlong\.wezterm$"#
-    default-column-width {}
+// 将 swaybg 壁纸层放入 Niri backdrop，在概览模式下作为静态背景显示
+layer-rule {
+    match namespace="^wallpaper$"
+    place-within-backdrop true
 }
 
 // 优先让窗口由 niri 绘制装饰，避免各应用风格不一致
@@ -170,6 +196,31 @@ window-rule {
 // 提示：常用系统设置弹窗与文件选择器默认浮动显示，避免撑开平铺工作区
 window-rule {
     match app-id=r#"^(org\.pulseaudio\.pavucontrol|pavucontrol|blueman-manager|nm-connection-editor|xdg-desktop-portal-gtk)$"#
+    open-floating true
+}
+
+// 提示：微信辅助小窗、图片查看器、设置页与小程序默认浮动，主窗口保持正常平铺
+window-rule {
+    match app-id=r#"^(?i)wechat$"#
+    exclude title=r#"^(微信|WeChat)$"#
+    open-floating true
+}
+window-rule {
+    match app-id=r#"^WeChatAppEx$"#
+    open-floating true
+}
+
+// 提示：腾讯会议辅助弹窗、悬浮窗与共享工具条默认浮动，主窗口保持正常平铺
+window-rule {
+    match app-id=r#"^(?i)wemeet(app)?$"#
+    exclude title=r#"^(腾讯会议|Tencent Meeting)$"#
+    open-floating true
+}
+
+// 提示：飞书图片预览、通话悬浮窗与独立提醒弹窗默认浮动，主窗口与文档窗口保持正常平铺
+window-rule {
+    match app-id=r#"^(?i)(bytedance-feishu|feishu|lark)$"#
+    exclude title=r#"^(.* - )?(飞书|Feishu|Lark)$"#
     open-floating true
 }
 
@@ -202,6 +253,7 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
     Mod+D hotkey-overlay-title="Run an Application: rofi" { spawn "toggle-rofi.sh"; }
+    Mod+N hotkey-overlay-title="Toggle Notifications: swaync" { spawn "swaync-client" "-t" "-sw"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn "sh" "-c" "pkill orca || exec orca"; }
 

@@ -41,7 +41,7 @@ blankwindow,
 
 .control-center,
 .floating-notifications {
-  font-family: "Maple Mono NF CN", "Noto Sans CJK SC", "WenQuanYi Zen Hei", sans-serif;
+  font-family: "Inter", "Noto Sans CJK SC", "WenQuanYi Zen Hei", sans-serif;
   color: var(--text-color);
 }
 
@@ -86,8 +86,10 @@ blankwindow,
 }
 
 .notification-row .notification-background .notification .notification-default-action {
-  padding: 10px 12px;
+  padding: 8px 12px;
   margin: 0;
+  min-width: 0;
+  min-height: 0;
   box-shadow: none;
   background: transparent;
   border: none;
@@ -115,7 +117,8 @@ blankwindow,
   -gtk-icon-filter: none;
   -gtk-icon-size: var(--notification-icon-size);
   border-radius: 10px;
-  margin-right: 10px;
+  /* 显式清零上下与左侧外边距，覆盖上游默认 margin: 4px 避免通知高度分配不足告警 */
+  margin: 0 10px 0 0;
 }
 
 .notification-row .notification-background .notification .notification-default-action .notification-content .app-icon {
@@ -192,8 +195,8 @@ blankwindow,
   margin-right: 8px;
   box-shadow: none;
   border: none;
-  min-width: 22px;
-  min-height: 22px;
+  min-width: 24px;
+  min-height: 24px;
   transition: var(--hover-transition);
 }
 
@@ -380,12 +383,16 @@ blankwindow,
   font-weight: 600;
 }
 
+/* 对齐 GTK4 / libadwaita 原生 switch 结构：轨道用 padding 留白，滑块自身不设外边距与边框，
+ * 避免与外部 GTK4 主题的 margin/border 叠加引起尺寸计算告警。 */
 .widget-dnd > switch {
   background: #45475a;
   border: none;
   border-radius: 999px;
-  min-width: 42px;
-  min-height: 22px;
+  margin: 0;
+  padding: 3px;
+  min-width: 0;
+  min-height: 0;
   box-shadow: none;
   transition: var(--hover-transition);
 }
@@ -394,16 +401,18 @@ blankwindow,
   background: var(--accent);
 }
 
-.widget-dnd > switch slider {
+.widget-dnd > switch > slider {
   background: #cdd6f4;
+  border: none;
   border-radius: 999px;
   min-width: 18px;
   min-height: 18px;
-  margin: 2px;
+  margin: 0;
+  padding: 0;
   box-shadow: none;
 }
 
-.widget-dnd > switch:checked slider {
+.widget-dnd > switch:checked > slider {
   background: #1e1e2e;
 }
 
@@ -493,21 +502,44 @@ blankwindow,
 }
 
 /* ==================== 滚动条 ==================== */
+/* 显式归零 libadwaita 的负 margin(-8px) 与主题透明 border，避免 GtkGizmo(slider) 最小宽度算成负值 */
 scrollbar {
   background: transparent;
+  border: none;
+  padding: 0;
 }
 
+scrollbar > range > trough,
 scrollbar trough {
   background: transparent;
+  margin: 2px;
+  padding: 0;
+  border: none;
+  outline: none;
 }
 
+scrollbar > range > trough > slider,
 scrollbar slider {
   background: rgba(88, 91, 112, 0.65);
+  border: none;
   border-radius: 999px;
-  min-width: 5px;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  min-width: 6px;
   min-height: 36px;
 }
 
+scrollbar.overlay-indicator:not(.hovering) > range > trough > slider,
+scrollbar.overlay-indicator:not(.dragging):not(.hovering) > range > trough > slider {
+  min-width: 5px;
+  min-height: 36px;
+  margin: 0;
+  border: none;
+  outline: none;
+}
+
+scrollbar > range > trough > slider:hover,
 scrollbar slider:hover {
   background: var(--accent);
 }
