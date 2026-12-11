@@ -60,6 +60,8 @@
     ssh = {
       enable = true; # 启用 SSH 客户端配置管理
       enableDefaultConfig = false; # 显式管理全部默认配置
+      # 优先加载本机私有 SSH 主机配置（~/.ssh/config.local，不入库，避免修改 ~/.ssh/config 与 HM 冲突）
+      includes = [ "config.local" ];
       settings."*" = {
         ForwardAgent = "no";
         ServerAliveInterval = 60;

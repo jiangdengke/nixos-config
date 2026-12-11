@@ -170,6 +170,7 @@ fwupdmgr refresh && fwupdmgr get-updates
 | `just test t480` | 临时激活配置验证（省略主机名默认当前主机） |
 | `just switch t480` | 持久切换系统与 Home Manager 配置 |
 | `just up` / `just upp nixpkgs` | 更新全部或单个 Flake 输入 |
+| `just update-kettu` | 自动拉取最新（或指定）Kettu Release 并回写 `home/kettu.nix` 哈希 |
 
 - **Zsh 快捷别名**：在仓库根目录执行 `update` / `hmupdate` 会按本机主机名自动调用 `sudo nixos-rebuild switch --flake .`；`nixconf` 编辑 `flake.nix`，`zshrc` 编辑本机可写的 `~/.config/zsh/local.zsh`。
 - **GitHub Actions**：
@@ -181,7 +182,7 @@ fwupdmgr refresh && fwupdmgr get-updates
 以下本机私有配置不由 Git 跟踪，按需在目标机器创建：
 
 - **代理私有配置**：`.#nixos` 使用 `/etc/dae/config.dae`，`.#t480` 使用 `/etc/mihomo/config.yaml`（权限均为 `600`，由 systemd `LoadCredential` 读取，不进入 Nix store；修改后需 `sudo systemctl restart dae` / `mihomo` 生效）。若 `.#t480` 的 Mihomo 开启了 TUN FakeIP 模式，需在 `/etc/mihomo/config.yaml` 的 `dns.fake-ip-filter` 中排除 `+.tailscale.com`、`+.tailscale.io`、`+.ts.net`（并在 `rules` 顶部对这三个后缀设为 `DIRECT`），避免 `tailscaled` 解析到 FakeIP 后走物理路由黑洞。
-- **本机 Shell 与 API 凭据**：`~/.config/zsh/local.zsh`（权限 `600`，按需设置 `ANTHROPIC_*` / `OPENAI_*` 等环境变量）：
+- **本机 Shell 与 API 凭据**：`~/.config/zsh/local.zsh`（权限 `600`，按需设置 `ANTHROPIC_*` / `OPENAI_*` 等环境变量）；本机私有 SSH 主机配置统一放 `~/.ssh/config.local`（权限 `600`，由 `~/.ssh/config` 自动 `Include`，不入库也不与 Home Manager 冲突）：
   ```bash
   install -d -m700 "$HOME/.config/zsh"
   install -m600 /dev/null "$HOME/.config/zsh/local.zsh"

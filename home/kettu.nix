@@ -61,11 +61,11 @@
 
 let
   pname = "kettu";
-  version = "0.1.61";
+  version = "0.1.63";
 
   src = fetchurl {
     url = "https://github.com/KettuAI/Kettu/releases/download/v${version}/Kettu-x86_64.AppImage";
-    hash = "sha256-PlwY4M7ibB0rt7baSBDNSrTRMZvNuQU/zKeZo6ZOjyM=";
+    hash = "sha256-4K7f77uGMg773r7xSCI5hkI5hAKkyK7ENAtO1BS1fgw=";
   };
 
   appimageContents = appimageTools.extract {

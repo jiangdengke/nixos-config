@@ -49,6 +49,30 @@ up:
 upp input:
     nix flake update "{{ input }}"
 
+# 更新 Kettu 版本与哈希（省略版本自动查最新 release，例如 `just update-kettu` 或 `just update-kettu 0.1.63`）
+update-kettu version="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    ver="{{ version }}"
+    if [[ -z "$ver" ]]; then
+      ver="$(curl -fsSL https://api.github.com/repos/KettuAI/Kettu/releases/latest | jq -r '.tag_name')"
+    fi
+    ver="${ver#v}"
+    current="$(sed -nE 's/^[[:space:]]*version = "([^"]+)";/\1/p' home/kettu.nix | head -n1)"
+    if [[ "$ver" == "$current" ]]; then
+      echo "Kettu 已是最新版本 v${ver}，无需更新。"
+      exit 0
+    fi
+    url="https://github.com/KettuAI/Kettu/releases/download/v${ver}/Kettu-x86_64.AppImage"
+    echo "正在拉取 Kettu v${ver} 并计算 Nix SRI 哈希..."
+    hash="$(nix store prefetch-file --json "$url" | jq -r '.hash')"
+    sed -i -E \
+      -e "s|^([[:space:]]*version = \")[^\"]+(\";)|\1${ver}\2|" \
+      -e "s|^([[:space:]]*hash = \")[^\"]+(\";)|\1${hash}\2|" \
+      home/kettu.nix
+    echo "已更新 home/kettu.nix: v${current} -> v${ver} (${hash})"
+    echo "接下来执行 'just switch' 切换配置，再从托盘彻底退出并重启 Kettu。"
+
 # 查看系统历史 generation
 history:
     nix profile history --profile /nix/var/nix/profiles/system
