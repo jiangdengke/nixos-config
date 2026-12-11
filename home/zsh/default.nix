@@ -1,5 +1,5 @@
-# ==================== ZSH Shell 主配置文件（Zim 框架 + Starship）====================
-# ZSH (Z Shell) 配置，使用 Zim 框架管理补全/高亮插件，搭配 Starship 圆角胶囊提示符
+# ==================== ZSH Shell 主配置文件（Zim 框架）====================
+# ZSH (Z Shell) 配置，使用 Zim 框架 + magicmace 主题
 # Zim 特点：模块化、可定制、极速启动（比 Oh My Zsh 快 10 倍）
 # 文件位置：~/.config/home-manager/home/zsh/default.nix
 
@@ -23,6 +23,7 @@ let
   zimrc = pkgs.replaceVars ./zimrc (
     modules
     // {
+      magicmace = ./magicmace;
       syntaxHighlighting = "${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting";
       autosuggestions = "${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions";
       historySubstringSearch = "${pkgs.zsh-history-substring-search}/share/zsh-history-substring-search";
@@ -30,7 +31,6 @@ let
   );
 in
 {
-  imports = [ ./starship.nix ];
   # ==================== ZSH、Zoxide 与 FZF 配置 ====================
   programs = {
     zsh = {
@@ -169,7 +169,11 @@ in
 }
 
 # ==================== ZSH 使用提示 ====================
-# Starship 提示符配置见 home/zsh/starship.nix（Catppuccin Mocha Teal/Blue/Lavender 圆角胶囊）。
+# magicmace 主题特点：
+#   - 简洁单行提示符
+#   - 显示：当前目录 + Git 状态
+#   - 状态指示：错误码、后台任务、Python venv
+#   - 颜色可定制
 #
 # Zim 维护：修改 zim-sources.json 的版本与哈希后重新构建。
 # 模块位于只读 Nix store；不要使用 zimfw update/upgrade 修改它们。

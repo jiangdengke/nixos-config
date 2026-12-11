@@ -122,7 +122,6 @@ in
     mpv.enable = true;
     nvim.enable = true;
     skim.enable = true;
-    starship.enable = true;
     swaylock.enable = true;
     tmux = {
       enable = true;
