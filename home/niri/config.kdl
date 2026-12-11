@@ -197,23 +197,7 @@ layer-rule {
     place-within-backdrop true
 }
 
-// 以下系统浮层（含一体悬浮毛玻璃 Waybar）启用 Niri 26.04 原生真毛玻璃模糊
-layer-rule {
-    match namespace="^waybar$"
-    geometry-corner-radius 14
-    background-effect {
-        blur true
-        xray false
-    }
-    shadow {
-        on
-        softness 20
-        spread 2
-        offset x=0 y=4
-        color "#00000055"
-    }
-}
-
+// 以下系统浮层启用 Niri 26.04 原生真毛玻璃模糊（Waybar 因胶囊间存在透明留白，刻意不整行模糊）
 layer-rule {
     match namespace="^rofi$"
     geometry-corner-radius 16

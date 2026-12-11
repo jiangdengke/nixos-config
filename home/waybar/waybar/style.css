@@ -10,14 +10,8 @@
 }
 
 window#waybar {
-  background: alpha(@base, 0.72);
-  border: 1px solid alpha(@surface1, 0.55);
-  border-radius: 14px;
+  background: transparent;
   color: @text;
-}
-
-window#waybar > box {
-  padding: 0px 4px;
 }
 
 tooltip {
@@ -32,31 +26,24 @@ tooltip label {
   color: @text;
 }
 
-/* ===== 轻量内嵌分组（避免一体玻璃条内出现“框套框”）===== */
+/* ===== 悬浮毛玻璃胶囊分组 ===== */
 #left-clock,
 #left-perf,
 #left-window,
+#center-workspaces,
+#mpris,
 #right-tray,
 #right-status {
-  background: transparent;
-  border: none;
-  border-radius: 10px;
-  padding: 0px 2px;
+  background: alpha(@base, 0.86);
+  border: 1px solid alpha(@surface1, 0.85);
+  border-radius: 14px;
+  padding: 0px 6px;
 }
 
-/* 中央工作区保留轻盈磨砂内嵌底色，突出 Teal → Sky 渐变高亮 */
-#center-workspaces {
-  background: alpha(@surface0, 0.42);
-  border: 1px solid alpha(@surface1, 0.35);
-  border-radius: 10px;
-  margin: 3px 0px;
-  padding: 0px 4px;
-}
-
-/* 空桌面时隐藏活动窗口分组，保留极简留白 */
+/* 空桌面时隐藏活动窗口胶囊，保留极简留白 */
 window#waybar.empty #left-window {
   background: transparent;
-  border: none;
+  border-color: transparent;
   padding: 0px;
   margin: 0px;
 }
@@ -66,7 +53,7 @@ window#waybar.empty #window {
   margin: 0px;
 }
 
-/* ===== 各模块统一内边距与柔和毛玻璃悬停态 ===== */
+/* ===== 各模块统一内边距与悬停过渡 ===== */
 #custom-nix,
 #clock,
 #cpu,
@@ -98,7 +85,7 @@ window#waybar.empty #window {
 #backlight:hover,
 #pulseaudio:hover,
 #battery:hover {
-  background: alpha(@surface0, 0.65);
+  background: alpha(@surface0, 0.9);
 }
 
 /* ===== 左侧：NixOS 启动器 + 时钟 + 性能 ===== */
@@ -133,21 +120,21 @@ window#waybar.empty #window {
 
 /* ===== 左侧窗口标题与中央工作区 ===== */
 #workspaces {
-  padding: 0px;
-  margin: 0px;
+  padding: 0px 4px;
+  margin: 3px 2px;
 }
 
 #workspaces button {
   padding: 0px 6px;
-  margin: 2px 2px;
-  border-radius: 8px;
+  margin: 1px 2px;
+  border-radius: 9px;
   color: @overlay1;
   background: transparent;
   transition: all 0.25s ease;
 }
 
 #workspaces button:hover {
-  background: alpha(@surface0, 0.65);
+  background: alpha(@surface0, 0.9);
   color: @text;
 }
 
@@ -170,29 +157,18 @@ window#waybar.empty #window {
 
 /* ===== 右侧：动态音乐胶囊 + 托盘 + 通知 + 状态 ===== */
 #mpris {
-  background: alpha(@teal, 0.12);
-  border: 1px solid alpha(@teal, 0.28);
-  border-radius: 10px;
-  margin: 3px 0px;
-  padding: 0px 12px;
   color: @teal;
+  padding: 0px 12px;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 #mpris:hover {
-  background: alpha(@teal, 0.22);
-  border-color: alpha(@teal, 0.48);
+  background: alpha(@surface0, 0.92);
+  border-color: alpha(@teal, 0.55);
 }
 
 #mpris.paused {
   color: @subtext0;
-  background: alpha(@surface0, 0.42);
-  border-color: alpha(@surface1, 0.35);
-}
-
-#mpris.paused:hover {
-  background: alpha(@surface0, 0.65);
-  border-color: alpha(@surface1, 0.55);
 }
 
 #tray {
