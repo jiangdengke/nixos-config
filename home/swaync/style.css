@@ -4,10 +4,10 @@
  * ============================================================================== */
 
 :root {
-  --cc-bg: rgba(24, 24, 37, 0.92);
+  --cc-bg: rgba(24, 24, 37, 0.82);
   --noti-border-color: rgba(69, 71, 90, 0.85);
   --noti-bg: 30, 30, 46;
-  --noti-bg-alpha: 0.92;
+  --noti-bg-alpha: 0.84;
   --noti-bg-darker: rgba(24, 24, 37, 0.95);
   --noti-bg-hover: rgba(49, 50, 68, 0.95);
   --noti-bg-focus: rgba(49, 50, 68, 0.72);

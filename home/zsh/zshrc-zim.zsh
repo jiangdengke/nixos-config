@@ -28,17 +28,10 @@ setopt AUTO_CD
 # 搜索历史时不显示重复项
 setopt HIST_FIND_NO_DUPS
 
-# ==================== magicmace 主题自定义 ====================
-# 自定义颜色（可选）
-# export COLOR_ROOT=red        # root 用户提示符颜色
-# export COLOR_USER=cyan       # 普通用户提示符颜色
-# export COLOR_NORMAL=white    # 普通文本颜色
-# export COLOR_ERROR=red       # 错误消息颜色
-
 # ==================== 自动补全增强 ====================
-# zsh-autosuggestions 插件配置
+# zsh-autosuggestions 插件配置（对齐 Catppuccin Mocha Overlay0，与语法高亮配色统一）
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#5f5f5f"
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#6c7086"
 
 # ==================== 自定义函数 ====================
 
@@ -98,6 +91,11 @@ fi
 # FZF_DEFAULT_OPTS / FZF_DEFAULT_COMMAND / FZF_CTRL_T_* 由 programs.fzf 导出。
 if (( $+commands[fzf] )); then
   source <(fzf --zsh)
+fi
+
+# 启用 Starship 圆角胶囊提示符（在 Zim 初始化之后加载；纯 TTY 终端下自动跳过）
+if [[ "$TERM" != "dumb" && "$TERM" != "linux" ]] && (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
 fi
 
 # ==================== 按键绑定 ====================

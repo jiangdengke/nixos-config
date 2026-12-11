@@ -72,6 +72,18 @@ in
     ];
   };
 
+  # 护眼色温自动调节（上海经纬度，日间 6500K / 夜间 4400K 柔和过渡；
+  # Home Manager 自动为 systemd 服务附加 ConditionEnvironment=WAYLAND_DISPLAY 并绑定 graphical-session.target）。
+  services.wlsunset = {
+    enable = true;
+    latitude = "31.2";
+    longitude = "121.5";
+    temperature = {
+      day = 6500;
+      night = 4400;
+    };
+  };
+
   # 与 Niri 中的媒体键和辅助功能快捷键对应。
   home.packages = with pkgs; [
     playerctl
@@ -86,6 +98,8 @@ in
     ./waybar
     ./fcitx5
     ./swaync
+    ./swayosd
+    ./wlogout
     ./xwayland-satellite
     ./kitty
     ./rofi

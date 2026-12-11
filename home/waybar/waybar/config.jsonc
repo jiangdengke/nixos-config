@@ -22,6 +22,7 @@
     "group/center-workspaces"
   ],
   "modules-right": [
+    "mpris",
     "group/right-tray",
     "group/right-status"
   ],
@@ -67,7 +68,8 @@
       "bluetooth",
       "backlight",
       "pulseaudio",
-      "battery"
+      "battery",
+      "custom/power"
     ]
   },
 
@@ -154,9 +156,31 @@
       "kitty": "󰆍 kitty",
       "微信": "󰘑 微信",
       "(.*) - 飞书": "󰍡 $1",
-      "飞书": "󰍡 飞书",
-      "": "󰇄 桌面"
+      "飞书": "󰍡 飞书"
     }
+  },
+
+  // ===== 动态媒体播放胶囊（无媒体播放时自动隐藏，避免占位）=====
+  "mpris": {
+    "format": "{player_icon} {dynamic}",
+    "format-paused": "{status_icon} <i>{dynamic}</i>",
+    "dynamic-order": ["title", "artist"],
+    "dynamic-len": 24,
+    "max-length": 24,
+    "ellipsis": "…",
+    "player-icons": {
+      "default": "󰎈",
+      "mpv": "󰐹",
+      "vlc": "󰕼",
+      "firefox": "󰈹"
+    },
+    "status-icons": {
+      "paused": "󰏤"
+    },
+    "tooltip-format": "{player} ({status})\n{title} — {artist}\n左键播放/暂停 · 滚轮切歌",
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous"
   },
 
   // ===== 系统托盘与通知中心 =====
@@ -258,5 +282,12 @@
     "format-alt": "{icon} {time}",
     "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
     "tooltip-format": "电量：{capacity}% ({timeTo})\n功耗：{power:.1f} W"
+  },
+
+  // ===== 电源菜单入口（点击呼出 wlogout）=====
+  "custom/power": {
+    "format": "⏻",
+    "tooltip-format": "电源菜单 (wlogout)",
+    "on-click": "sh -c 'pkill wlogout || wlogout -b 6'"
   }
 }

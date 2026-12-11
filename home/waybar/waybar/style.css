@@ -31,12 +31,26 @@ tooltip label {
 #left-perf,
 #left-window,
 #center-workspaces,
+#mpris,
 #right-tray,
 #right-status {
   background: alpha(@base, 0.86);
   border: 1px solid alpha(@surface1, 0.85);
   border-radius: 14px;
   padding: 0px 6px;
+}
+
+/* 空桌面时隐藏活动窗口胶囊，保留极简留白 */
+window#waybar.empty #left-window {
+  background: transparent;
+  border-color: transparent;
+  padding: 0px;
+  margin: 0px;
+}
+
+window#waybar.empty #window {
+  padding: 0px;
+  margin: 0px;
 }
 
 /* ===== 各模块统一内边距与悬停过渡 ===== */
@@ -51,7 +65,8 @@ tooltip label {
 #bluetooth,
 #backlight,
 #pulseaudio,
-#battery {
+#battery,
+#custom-power {
   padding: 0px 9px;
   margin: 3px 1px;
   border-radius: 10px;
@@ -124,7 +139,7 @@ tooltip label {
 }
 
 #workspaces button.active {
-  background: @accent;
+  background: linear-gradient(135deg, @teal, @sky);
   color: @crust;
   padding: 0px 12px;
 }
@@ -140,7 +155,22 @@ tooltip label {
   padding: 0px 10px;
 }
 
-/* ===== 右侧：托盘 + 通知 + 状态 ===== */
+/* ===== 右侧：动态音乐胶囊 + 托盘 + 通知 + 状态 ===== */
+#mpris {
+  color: @teal;
+  padding: 0px 12px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+#mpris:hover {
+  background: alpha(@surface0, 0.92);
+  border-color: alpha(@teal, 0.55);
+}
+
+#mpris.paused {
+  color: @subtext0;
+}
+
 #tray {
   padding: 0px 8px;
 }
@@ -234,6 +264,17 @@ tooltip label {
   color: @crust;
   background: @red;
   animation: blink 1s linear infinite;
+}
+
+#custom-power {
+  color: @maroon;
+  font-size: 14px;
+  padding: 0px 10px 0px 9px;
+}
+
+#custom-power:hover {
+  color: @red;
+  background: alpha(@red, 0.16);
 }
 
 @keyframes blink {

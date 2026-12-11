@@ -15,14 +15,6 @@
     "rev": "c7ed9b9da79224d820661d9b4337429764784c69",
     "hash": "sha256-n9uaqsKZb9F5Si9wiATr2LYFCLDNuEZbjozTvG6YwF4="
   },
-  "prompt-pwd": {
-    "rev": "1531846f2536d8824eee29623c1576d099f2a116",
-    "hash": "sha256-IgvQOUCCClMJCNDSjpjVH4GjK2iz4aiyKpG41llK00Y="
-  },
-  "git-info": {
-    "rev": "a04d45a7bbd4fe6dab98039b0482801f367402b3",
-    "hash": "sha256-wGPN0BGJHwOhJKnv9Wew3pHM9T/0EF7XUbVs5xVgeM4="
-  },
   "completion": {
     "rev": "213d38b36475865445b0ea1a3f7779c881f132cd",
     "hash": "sha256-5Evq5UqAaaUUo3s6qmlrHbCfD2W56H5m1NkxP+S2gCs="

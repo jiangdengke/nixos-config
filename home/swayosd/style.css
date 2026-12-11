@@ -1,0 +1,63 @@
+/* ==================== SwayOSD 0.3.2 (GTK4) 悬浮胶囊样式 ====================
+ * 配色与质感严格对齐 Waybar / Niri / SwayNC：Catppuccin Mocha Teal 毛玻璃胶囊
+ * 配合 home/niri/config.kdl 的 layer-rule (namespace="^swayosd$"，圆角 24px + 真模糊)
+ * ========================================================================== */
+
+window#osd {
+  border-radius: 24px;
+  border: 1.5px solid rgba(148, 226, 213, 0.38);
+  background: rgba(30, 30, 46, 0.80);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+window#osd #container {
+  margin: 14px 20px;
+}
+
+window#osd image,
+window#osd label {
+  color: #cdd6f4;
+  font-family: "Maple Mono NF CN", "Noto Sans CJK SC", sans-serif;
+  font-weight: 600;
+}
+
+window#osd image {
+  color: #94e2d5;
+}
+
+window#osd progressbar:disabled,
+window#osd image:disabled {
+  opacity: 0.45;
+}
+
+window#osd progressbar,
+window#osd segmentedprogress {
+  min-height: 7px;
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+}
+
+window#osd trough,
+window#osd segment {
+  min-height: inherit;
+  border-radius: inherit;
+  border: none;
+  background: rgba(69, 71, 90, 0.85);
+}
+
+window#osd progress,
+window#osd segment.active {
+  min-height: inherit;
+  border-radius: inherit;
+  border: none;
+  background: linear-gradient(90deg, #94e2d5, #89b4fa);
+}
+
+window#osd segment {
+  margin-left: 8px;
+}
+
+window#osd segment:first-child {
+  margin-left: 0;
+}

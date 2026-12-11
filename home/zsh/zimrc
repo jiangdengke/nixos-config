@@ -18,11 +18,7 @@ zmodule @termtitle@ --name termtitle
 zmodule @utility@ --name utility
 
 # ==================== 提示符主题 ====================
-# magicmace 主题（简洁、快速、美观）
-# 需要 prompt-pwd 和 git-info 模块
-zmodule @prompt-pwd@ --name prompt-pwd
-zmodule @git-info@ --name git-info
-zmodule @magicmace@ --name magicmace --source magicmace.zsh-theme
+# 提示符已迁移至 Starship（见 home/zsh/starship.nix），在 zshrc-zim.zsh 中于 Zim 之后初始化。
 
 # ==================== 补全系统 ====================
 # ZSH 补全配置

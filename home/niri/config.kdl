@@ -28,8 +28,16 @@ output "eDP-1" {
     scale 1.0
 }
 
-// 概览模式（Mod+O）背景色：Catppuccin Mocha Crust，搭配下方壁纸 backdrop 图层规则呈现层次感
+// Niri 26.04 原生毛玻璃背景模糊（passes=2 兼顾 T480 Intel UHD 620 性能与细腻磨砂质感）
+blur {
+    passes 2
+    offset 3.0
+    noise 0.02
+}
+
+// 概览模式（Mod+O）缩放比例与背景色：Catppuccin Mocha Crust，搭配下方壁纸 backdrop 图层规则呈现层次感
 overview {
+    zoom 0.55
     backdrop-color "#11111b"
 }
 
@@ -54,10 +62,15 @@ layout {
     default-column-width { proportion 0.5; }
 
     focus-ring {
-        // 焦点窗口边框 - Catppuccin Mocha Teal（与全桌面统一）
+        // 焦点窗口边框 - Catppuccin Mocha Teal → Blue 45° 渐变
         width 2
-        active-color "#94e2d5"
-        inactive-color "#585b70"
+        active-gradient from="#94e2d5" to="#89b4fa" angle=45
+        inactive-color "#45475a"
+    }
+
+    insert-hint {
+        // 窗口拖拽/合并插入预览提示 - Catppuccin Mocha Teal → Blue 半透明渐变
+        gradient from="#94e2d580" to="#89b4fa80" angle=45
     }
 
     border {
@@ -184,6 +197,72 @@ layer-rule {
     place-within-backdrop true
 }
 
+// 以下系统浮层启用 Niri 26.04 原生真毛玻璃模糊（Waybar 因胶囊间存在透明留白，刻意不整行模糊）
+layer-rule {
+    match namespace="^rofi$"
+    geometry-corner-radius 16
+    background-effect {
+        blur true
+        xray false
+    }
+    shadow {
+        on
+        softness 28
+        spread 4
+        offset x=0 y=8
+        color "#00000077"
+    }
+}
+
+layer-rule {
+    match namespace="^swaync-control-center$"
+    geometry-corner-radius 16
+    background-effect {
+        blur true
+        xray false
+    }
+    shadow {
+        on
+        softness 28
+        spread 4
+        offset x=0 y=8
+        color "#00000077"
+    }
+}
+
+layer-rule {
+    match namespace="^swaync-notification-window$"
+    geometry-corner-radius 14
+    background-effect {
+        blur true
+        xray false
+    }
+    shadow {
+        on
+        softness 20
+        spread 2
+        offset x=0 y=6
+        color "#00000055"
+    }
+}
+
+layer-rule {
+    match namespace="^logout_dialog$"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+layer-rule {
+    match namespace="^swayosd$"
+    geometry-corner-radius 24
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
 // 优先让窗口由 niri 绘制装饰，避免各应用风格不一致
 prefer-no-csd
 
@@ -246,6 +325,23 @@ window-rule {
     clip-to-geometry true
 }
 
+// Kitty 终端（含浮动 btop）开启 Niri 26.04 原生真毛玻璃模糊，配合 background_opacity = 0.86
+window-rule {
+    match app-id=r#"^(kitty|floating-btop)$"#
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// 非聚焦平铺窗口轻微降透以增强焦点景深；排除视频、浏览器、会议及浮动窗口
+window-rule {
+    match is-focused=false
+    exclude is-floating=true
+    exclude app-id=r#"^(mpv|vlc|firefox|(?i)wemeet(app)?)$"#
+    opacity 0.96
+}
+
 binds {
     // 说明：Mod 一般对应 Super 键（TTY 下），以下按功能分组方便查找
 
@@ -254,22 +350,23 @@ binds {
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
     Mod+D hotkey-overlay-title="Run an Application: rofi" { spawn "toggle-rofi.sh"; }
     Mod+N hotkey-overlay-title="Toggle Notifications: swaync" { spawn "swaync-client" "-t" "-sw"; }
+    Mod+X hotkey-overlay-title="Power Menu: wlogout" { spawn "sh" "-c" "pkill wlogout || wlogout -b 6"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn "sh" "-c" "pkill orca || exec orca"; }
 
-    // 音频与媒体控制（限制音量上限 100%，与 Waybar 保持一致）
-    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "0.1+"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "0.1-"; }
-    XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
-    XF86AudioMicMute     allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    // 音频与媒体控制（经 SwayOSD 胶囊提示，限制音量上限 100%，与 Waybar 保持一致）
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "swayosd-client" "--output-volume" "raise" "--max-volume" "100"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "swayosd-client" "--output-volume" "lower" "--max-volume" "100"; }
+    XF86AudioMute        allow-when-locked=true { spawn "swayosd-client" "--output-volume" "mute-toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn "swayosd-client" "--input-volume" "mute-toggle"; }
     XF86AudioPlay        allow-when-locked=true { spawn "playerctl" "play-pause"; }
     XF86AudioStop        allow-when-locked=true { spawn "playerctl" "stop"; }
     XF86AudioPrev        allow-when-locked=true { spawn "playerctl" "previous"; }
     XF86AudioNext        allow-when-locked=true { spawn "playerctl" "next"; }
 
-    // 亮度调节
-    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+    // 亮度调节（经 brightnessctl 调光并用 SwayOSD custom-progress 显示，无需额外 root 后端）
+    XF86MonBrightnessUp allow-when-locked=true { spawn "swayosd-brightness" "+10%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "swayosd-brightness" "10%-"; }
 
     // 概览与窗口基本操作
     Mod+O repeat=false { toggle-overview; }

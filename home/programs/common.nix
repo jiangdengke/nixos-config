@@ -41,12 +41,24 @@
   ];
 
   programs = {
-    # tmux 终端复用器配置
+    # tmux 终端复用器配置（Catppuccin v2.x 圆角药丸选项见 home/theme.nix）
     tmux = {
       enable = true; # 启用 tmux
       clock24 = true; # 使用 24 小时制时钟
       keyMode = "vi"; # 使用 vi 按键模式
-      extraConfig = "mouse on"; # 启用鼠标支持
+      mouse = true; # 启用鼠标支持
+      terminal = "tmux-256color"; # 启用 256 色终端类型
+      # 以下配置在 catppuccin 插件加载之后生效，确保 #{E:@catppuccin_status_...} 已就绪
+      extraConfig = ''
+        # 为 Kitty 开启 24-bit 真彩透传
+        set -ag terminal-overrides ",xterm-kitty:RGB"
+
+        # 状态栏置顶，与 Kitty 底部斜切 Powerline 标签栏上下呼应
+        set -g status-position top
+        set -g status-left ""
+        set -g status-right-length 100
+        set -g status-right "#{E:@catppuccin_status_application}#{E:@catppuccin_status_session}#{E:@catppuccin_status_date_time}"
+      '';
     };
 
     # bat 是 cat 命令的增强版本，带有语法高亮
