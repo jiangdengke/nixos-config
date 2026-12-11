@@ -28,10 +28,10 @@ output "eDP-1" {
     scale 1.0
 }
 
-// Niri 26.04 原生毛玻璃背景模糊（passes=2 兼顾 T480 Intel UHD 620 性能与细腻磨砂质感）
+// Niri 26.04 原生毛玻璃背景模糊（passes=3 / offset=3.5 兼顾 T480 Intel UHD 620 性能，让 1080p 下磨砂玻璃效果更细腻明显）
 blur {
-    passes 2
-    offset 3.0
+    passes 3
+    offset 3.5
     noise 0.02
 }
 
@@ -332,8 +332,11 @@ window-rule {
 }
 
 // Kitty 终端（含浮动 btop）开启 Niri 26.04 原生真毛玻璃模糊，配合 background_opacity = 0.82
+// Kitty 启用 hide_window_decorations=true 未协商服务端装饰，prefer-no-csd 不会自动关闭其背景边框底板，
+// 需显式关闭 draw-border-with-background，消除聚焦时 focus-ring 在窗口背后绘制的实色遮挡底板
 window-rule {
     match app-id=r#"^(kitty|floating-btop)$"#
+    draw-border-with-background false
     background-effect {
         blur true
         xray false
