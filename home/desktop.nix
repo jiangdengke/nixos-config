@@ -92,6 +92,7 @@ in
 
   imports = [
     ./apps.nix
+    ./babry
     ./gtk
     ./niri
     ./polkit.nix

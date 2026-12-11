@@ -311,6 +311,12 @@ window-rule {
     default-window-height { fixed 640; }
 }
 
+// 提示：Babry GPUI 工作台与设置窗口默认以浮动弹窗打开，不打乱平铺列
+window-rule {
+    match app-id=r#"^io\.github\.kregonia\.Babry$"#
+    open-floating true
+}
+
 // 示例：阻止两个密码管理器被截图（保留注释，想用时去掉 /-）
 /-window-rule {
     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
@@ -502,10 +508,14 @@ binds {
     // 改法：Mod+Space { switch-layout "next"; }
     // 改法：Mod+Shift+Space { switch-layout "prev"; }
 
-    // 截图与会话控制
-    Print { screenshot; }
-    Ctrl+Print { screenshot-screen; }
-    Alt+Print { screenshot-window; }
+    // 截图（由 Babry 接管智能截图/全屏/贴图，保留 Mod+Print 作为 Niri 原生截图备用）
+    Print hotkey-overlay-title="Smart Screenshot: babry" { spawn "babry"; }
+    Mod+Shift+S hotkey-overlay-title="Smart Screenshot: babry" { spawn "babry"; }
+    Ctrl+Print hotkey-overlay-title="Fullscreen Screenshot: babry" { spawn "babry" "--screen"; }
+    Alt+Print hotkey-overlay-title="Pin Clipboard: babry" { spawn "babry" "--pin-clipboard"; }
+    Mod+Print hotkey-overlay-title="Niri Native Screenshot" { screenshot; }
+
+    // 会话控制
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
     Mod+Shift+E { quit; }
     Ctrl+Alt+Delete { quit; }
