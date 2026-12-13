@@ -73,6 +73,71 @@ update-kettu version="":
     echo "已更新 home/kettu.nix: v${current} -> v${ver} (${hash})"
     echo "接下来执行 'just switch' 切换配置，再从托盘彻底退出并重启 Kettu。"
 
+# 更新 Antigravity CLI（agy）版本、下载地址与哈希（读取 Google 官方 linux_amd64 manifest）
+update-agy:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    manifest_url="https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json"
+    manifest="$(curl -fsSL "$manifest_url")"
+    ver="$(jq -er '.version' <<<"$manifest")"
+    url="$(jq -er '.url' <<<"$manifest")"
+    sha512_hex="$(jq -er '.sha512' <<<"$manifest")"
+    current="$(sed -nE 's/^[[:space:]]*version = "([^"]+)";/\1/p' home/antigravity-cli.nix | head -n1)"
+    if [[ "$ver" == "$current" ]]; then
+      echo "Antigravity CLI 已是最新版本 ${ver}，无需更新。"
+      exit 0
+    fi
+    hash="$(nix hash convert --hash-algo sha512 --to sri "$sha512_hex")"
+    sed -i -E \
+      -e "s|^([[:space:]]*version = \")[^\"]+(\";)|\1${ver}\2|" \
+      -e "s|^([[:space:]]*url = \")[^\"]+(\";)|\1${url}\2|" \
+      -e "s|^([[:space:]]*hash = \")[^\"]+(\";)|\1${hash}\2|" \
+      home/antigravity-cli.nix
+    echo "已更新 home/antigravity-cli.nix: ${current} -> ${ver} (${hash})"
+    echo "接下来执行 'just switch' 切换配置。"
+
+# 更新 Codex CLI 版本与哈希（省略版本自动查最新 rust-v* 稳定 release，例如 `just update-codex` 或 `just update-codex 0.177.4`）
+update-codex version="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    asset="codex-x86_64-unknown-linux-musl.zst"
+    ver="{{ version }}"
+    release=""
+    if [[ -z "$ver" ]]; then
+      latest="$(curl -fsSL https://api.github.com/repos/openai/codex/releases/latest)"
+      if jq -e '.tag_name | startswith("rust-v")' >/dev/null <<<"$latest"; then
+        release="$latest"
+      else
+        release="$(curl -fsSL 'https://api.github.com/repos/openai/codex/releases?per_page=50' \
+          | jq -ec 'first(.[] | select((.draft | not) and (.prerelease | not) and (.tag_name | startswith("rust-v"))))')"
+      fi
+      ver="$(jq -er '.tag_name' <<<"$release")"
+    fi
+    ver="${ver#rust-v}"
+    ver="${ver#v}"
+    current="$(sed -nE 's/^[[:space:]]*version = "([^"]+)";/\1/p' home/codex.nix | head -n1)"
+    if [[ "$ver" == "$current" ]]; then
+      echo "Codex CLI 已是最新版本 ${ver}，无需更新。"
+      exit 0
+    fi
+    if [[ -z "$release" ]]; then
+      release="$(curl -fsSL "https://api.github.com/repos/openai/codex/releases/tags/rust-v${ver}" 2>/dev/null || echo '{}')"
+    fi
+    url="https://github.com/openai/codex/releases/download/rust-v${ver}/${asset}"
+    digest="$(jq -r --arg asset "$asset" '.assets[]? | select(.name == $asset) | .digest // empty' <<<"$release" | head -n1)"
+    if [[ "$digest" == sha256:* ]]; then
+      hash="$(nix hash convert --hash-algo sha256 --to sri "${digest#sha256:}")"
+    else
+      echo "正在拉取 Codex CLI ${ver} 并计算 Nix SRI 哈希..."
+      hash="$(nix store prefetch-file --json "$url" | jq -r '.hash')"
+    fi
+    sed -i -E \
+      -e "s|^([[:space:]]*version = \")[^\"]+(\";)|\1${ver}\2|" \
+      -e "s|^([[:space:]]*hash = \")[^\"]+(\";)|\1${hash}\2|" \
+      home/codex.nix
+    echo "已更新 home/codex.nix: ${current} -> ${ver} (${hash})"
+    echo "接下来执行 'just switch' 切换配置。"
+
 # 查看系统历史 generation
 history:
     nix profile history --profile /nix/var/nix/profiles/system

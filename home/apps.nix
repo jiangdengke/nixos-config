@@ -1,6 +1,7 @@
 { pkgs, ... }:
 
 let
+  antigravity-cli = pkgs.callPackage ./antigravity-cli.nix { };
   hermes-desktop = pkgs.callPackage ./hermes-desktop.nix { };
   kettu = pkgs.callPackage ./kettu.nix { };
 in
